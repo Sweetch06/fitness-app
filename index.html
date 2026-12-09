@@ -487,6 +487,37 @@ nav .plus span.p{background:var(--ink);color:var(--bg);box-shadow:none}
 .wo-row.setok .chk,.wo-row.setok .setno{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chart polyline{stroke:var(--ink)}.chart circle{fill:var(--ink)}
 </style>
+<script>
+/* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
+window.SF_ERR=[];
+function sfCrash(msg,where){
+  try{
+    var m=String(msg||'Unknown error').slice(0,400);window.SF_ERR.push(m);
+    var app=document.getElementById('app');if(!app)return;
+    if(where!=='render'&&app.children.length)return;
+    var esc=function(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var ua=navigator.userAgent.match(/OS ([\d_]+)/);
+    app.innerHTML='<div style="padding:24px 4px"><h1 style="font-size:26px;margin:0 0 8px">Something went wrong</h1>'+
+      '<p class="muted" style="margin:0 0 16px">Your workouts and data are safe on this phone. Try these in order, and if it still happens, send a screenshot of this screen.</p>'+
+      '<button class="btn" style="width:100%;margin-bottom:10px" onclick="location.reload()">Reload</button>'+
+      '<button class="btn secondary" style="width:100%;margin-bottom:10px" onclick="sfFresh()">Get the latest version</button>'+
+      (where==='render'?'<button class="btn secondary" style="width:100%;margin-bottom:10px" onclick="try{ui.tab=\'today\';closeSheet();render();}catch(e){}">Go to Today</button>':'')+
+      '<div class="card small" style="margin-top:10px;word-break:break-word;font-family:ui-monospace,Menlo,monospace;font-size:12px">'+esc(m)+'<br><span class="muted">'+esc(where||'start')+' · '+(ua?'iOS '+ua[1].replace(/_/g,'.'):'')+' · '+(window.SF_VER||'')+'</span></div></div>';
+    var nav=document.getElementById('nav');if(nav&&!nav.children.length)nav.hidden=true;
+  }catch(e){}
+}
+function sfFresh(){
+  var done=function(){location.reload();};
+  try{
+    var jobs=[];
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
+    if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+    Promise.all(jobs).then(done,done);
+  }catch(e){done();}
+}
+window.addEventListener('error',function(e){sfCrash((e.error&&e.error.stack)||e.message,'start');});
+window.addEventListener('load',function(){setTimeout(function(){var app=document.getElementById('app');if(app&&!app.children.length&&!window.SF_OK)sfCrash(window.SF_ERR[0]||'The app did not start','start');},1500);});
+</script>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -499,6 +530,7 @@ nav .plus span.p{background:var(--ink);color:var(--bg);box-shadow:none}
 
 <script src="videos.js"></script>
 <script>
+window.SF_VER='v15';
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -819,7 +851,7 @@ const KEY='shiftfit.v1';
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY));if(!S||!S.profiles)S=null;}catch(e){S=null;}
 function migrate(){if(!S)return;if(!S.backup?.code)S.backup={code:newRestoreCode(),at:0};S.myVideos=S.myVideos||{};S.custom=S.custom||[];S.routines=S.routines||[];
-  for(const p of Object.values(S.profiles)){p.logs=p.logs||[];p.favs=p.favs||[];p.moods=p.moods||{};p.sessions=p.sessions||[];p.posts=p.posts||[];p.likes=p.likes||{};if(p.active&&!p.active.items){p.active.items=[];p.active.name=p.active.name||'Workout';}}}
+  for(const [k,p] of Object.entries(S.profiles)){if(!p||typeof p!=='object'){delete S.profiles[k];continue;}p.logs=p.logs||[];p.favs=p.favs||[];p.moods=p.moods||{};p.sessions=p.sessions||[];p.posts=p.posts||[];p.likes=p.likes||{};if(p.active&&!p.active.items){p.active.items=[];p.active.name=p.active.name||'Workout';}}}
 migrate();
 const ui={tab:'today',q:'',cat:'all',logMode:'workout',chartM:'vol'};
 let draft=null;
@@ -1022,7 +1054,8 @@ function safariNote(){
     ${S?.pair?`<button class="btn secondary" data-act="copy-link">${ic('check')} Copy link for the app</button>`:''}
     <p class="small muted" style="margin:10px 0 0">Or move everything: copy your restore code from <b>Settings</b>, then use <b>Restore with your code</b> in the app.</p></div>`;
 }
-function render(){
+function render(){try{renderInner();window.SF_OK=1;}catch(e){console.error(e);sfCrash((e&&e.stack)||e,'render');}}
+function renderInner(){
   const app=$('#app'),nav=$('#nav');
   if(!S){nav.hidden=true;app.innerHTML=viewOnboard();return;}
   nav.hidden=false;
