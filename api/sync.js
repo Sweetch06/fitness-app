@@ -5,11 +5,17 @@
 // POST /api/sync  { op:'push', pair, member, data }  -> { v }
 // POST /api/sync  { op:'pull', pair, member, v }     -> { v, same } or { v, members:[data] }
 // POST /api/sync  { op:'leave', pair, member }       -> { ok }
+// POST /api/sync  { op:'backup', code, data }         -> { ok, at }   (data is encrypted on the phone)
+// POST /api/sync  { op:'restore', code }              -> { data } or 404
+// Backups are stored under a hash of the restore code, so the code itself is never stored.
+
+const crypto = require('crypto');
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const TTL = 60 * 60 * 24 * 400; // keep a pair alive ~13 months after its last update
 const MAX_BYTES = 900 * 1024;
+const MAX_BACKUP = 3 * 1024 * 1024;
 
 async function redis(cmds) {
   const r = await fetch(`${URL_}/pipeline`, {
@@ -36,6 +42,25 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
   if (!b || typeof b !== 'object') return send(res, 400, { error: 'bad body' });
   const { op, pair, member } = b;
+
+  if (op === 'backup' || op === 'restore') {
+    const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!/^[A-Z0-9]{16}$/.test(code)) return send(res, 400, { error: 'bad code' });
+    const key = 'sf:bk:' + crypto.createHash('sha256').update('shiftfit-backup:' + code).digest('hex');
+    try {
+      if (op === 'backup') {
+        const data = JSON.stringify(b.data || {});
+        if (data.length > MAX_BACKUP) return send(res, 413, { error: 'too big' });
+        const at = Date.now();
+        await redis([['SET', key, JSON.stringify({ at, data: b.data })], ['EXPIRE', key, TTL]]);
+        return send(res, 200, { ok: true, at });
+      }
+      const [v] = await redis([['GET', key]]);
+      if (!v) return send(res, 404, { error: 'not-found' });
+      return send(res, 200, JSON.parse(v));
+    } catch (e) { return send(res, 502, { error: 'store unavailable' }); }
+  }
+
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(pair || '')) return send(res, 400, { error: 'bad pair' });
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(member || '')) return send(res, 400, { error: 'bad member' });
   const K = `sf:${pair}`;

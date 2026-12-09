@@ -144,6 +144,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   padding:8px 16px calc(env(safe-area-inset-bottom) + 18px)}
 .sheet.open{transform:none}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.rcode{font:700 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:14px 8px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);user-select:all;-webkit-user-select:all}
 .sheet-bar{position:sticky;top:0;height:0;z-index:6}
 .sheet-x{position:absolute;right:-4px;top:2px;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .sheet-x .i{width:18px;height:18px}
@@ -604,13 +605,46 @@ const num = v=>{const n=parseFloat(v);return isFinite(n)?n:0;};
 const KEY='shiftfit.v1';
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY));if(!S||!S.profiles)S=null;}catch(e){S=null;}
-function migrate(){if(!S)return;S.myVideos=S.myVideos||{};S.custom=S.custom||[];S.routines=S.routines||[];
+function migrate(){if(!S)return;if(!S.backup?.code)S.backup={code:newRestoreCode(),at:0};S.myVideos=S.myVideos||{};S.custom=S.custom||[];S.routines=S.routines||[];
   for(const p of Object.values(S.profiles)){p.logs=p.logs||[];p.favs=p.favs||[];p.moods=p.moods||{};p.sessions=p.sessions||[];if(p.active&&!p.active.items){p.active.items=[];p.active.name=p.active.name||'Workout';}}}
 migrate();
 const ui={tab:'today',q:'',cat:'all',logMode:'workout',chartM:'vol'};
 let draft=null;
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Could not save on this device');}if(S?.pair)livePushSoon();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Could not save on this device');}if(S?.pair)livePushSoon();if(S)cloudBackupSoon();}
+
+/* ---- Cloud backup with a personal restore code ----
+   Each phone backs up all of its data (encrypted on the phone with the code) a few seconds after any change.
+   Enter the code on a new phone, the home-screen app or Safari to get everything back. */
+const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newRestoreCode=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,x=>CODE_ABC[x&31]).join('');};
+const fmtCode=c=>(c||'').match(/.{1,4}/g)?.join('-')||'';
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const BK={timer:null,last:'',busy:false};
+const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bkKey(code){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('shiftfit-key:'+code));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt','decrypt']);}
+async function bkSeal(code,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await bkKey(code),new TextEncoder().encode(JSON.stringify(obj)));return {v:1,iv:u8b64(iv),ct:u8b64(new Uint8Array(ct))};}
+async function bkOpen(code,box){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(box.iv)},await bkKey(code),b64u8(box.ct));return JSON.parse(new TextDecoder().decode(pt));}
+function cloudBackupSoon(){if(!S?.backup?.code||!window.crypto?.subtle)return;clearTimeout(BK.timer);BK.timer=setTimeout(cloudBackup,4000);}
+async function cloudBackup(){
+  if(!S?.backup?.code||BK.busy)return;const {at,...meta}=S.backup;const snap={...S,backup:meta},str=JSON.stringify(snap);if(str===BK.last)return;
+  BK.busy=true;
+  try{const data=await bkSeal(S.backup.code,snap);const j=await liveCall({op:'backup',code:S.backup.code,data});BK.last=str;S.backup.at=j.at;localStorage.setItem(KEY,JSON.stringify(S));
+    const el=document.getElementById('bkstat');if(el)el.textContent='Backed up '+fmtAgo(j.at);}
+  catch(e){}finally{BK.busy=false;}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S?.backup){clearTimeout(BK.timer);cloudBackup();}});
+window.addEventListener('online',()=>{if(S?.backup)cloudBackupSoon();});
+async function restoreFromCode(raw){
+  const code=normCode(raw);if(code.length!==16)return toast('A restore code has 16 letters and numbers');
+  let j;try{j=await liveCall({op:'restore',code});}catch(e){return toast(e.code==='not-found'?"No backup found for that code. Check it and try again":"Couldn't reach the backup. Check your connection");}
+  let d;try{d=await bkOpen(code,j.data);if(!d.profiles||!d.meId)throw 0;}catch(e){return toast("That backup couldn't be opened");}
+  const n=(d.profiles[d.meId]?.logs||[]).length;
+  if(S&&me().logs.length&&!confirm(`Replace everything on this phone with ${d.profiles[d.meId]?.name||'this'}'s backup (${n} logged exercises)?`))return;
+  clearInterval(LIVE.poll);S=d;S.backup={code,at:j.at};migrate();BK.last='';localStorage.setItem(KEY,JSON.stringify(S));
+  closeSheet();ui.tab='today';render();if(S.pair)liveStart();toast(`Welcome back, ${me().name}. Everything is restored`,'check');
+}
 const me=()=>S.profiles[S.meId];
 const partner=()=>S.partnerId?S.profiles[S.partnerId]:null;
 const allEx=()=>EX.concat(S?.custom||[]);
@@ -767,7 +801,8 @@ function safariNote(){
   return `<div class="card" style="margin:calc(env(safe-area-inset-top) + 10px) 0 0;border-color:var(--accent)">
     <div class="row between" style="align-items:flex-start"><b>${ic('bulb','',"color:var(--accent)")} You're in Safari, not the app</b><button class="x" data-act="safari-ok" aria-label="Dismiss">${ic('x')}</button></div>
     <p class="small muted" style="margin:6px 0 ${S?.pair?'12px':'0'}">On iPhone, the Shift Fit icon on your home screen keeps its own separate data. Use that instead so everything stays in one place.${S?.pair?' To link it to your partner too, copy the link below, open Shift Fit from your home screen and paste it in <b>Together</b>.':''}</p>
-    ${S?.pair?`<button class="btn secondary" data-act="copy-link">${ic('check')} Copy link for the app</button>`:''}</div>`;
+    ${S?.pair?`<button class="btn secondary" data-act="copy-link">${ic('check')} Copy link for the app</button>`:''}
+    <p class="small muted" style="margin:10px 0 0">Or move everything: copy your restore code from <b>Settings</b>, then use <b>Restore with your code</b> in the app.</p></div>`;
 }
 function render(){
   const app=$('#app'),nav=$('#nav');
@@ -814,8 +849,13 @@ function viewOnboard(){
       <p class="small muted" style="margin:8px 0 0">${window._obNew!==false?'You get Beginner Start: a 4-week beginner gym plan with machines and dumbbells that builds up slowly.':'You get a daily routine from the nurse-friendly library.'}</p>
     </div>
     <button class="btn" data-act="ob-go">Let's go</button>
+    <button class="linkbtn" style="display:block;margin:16px auto 0;color:var(--muted);text-decoration:underline" data-act="code-open">Used Shift Fit before? Restore with your code</button>
   </div>`;
 }
+function codeSheetHTML(){return `<div class="row between"><h2>Restore with a code</h2></div>
+  <p class="small muted">Enter the 16-character restore code from Settings on your other phone or app. Everything comes back: workouts, moods, routines, your plan and your partner link.</p>
+  <input class="field" id="rcode-in" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-align:center;font-size:20px;letter-spacing:.08em;font-weight:700;margin:6px 0 12px">
+  <button class="btn" data-act="code-restore">Restore</button>`;}
 
 function viewToday(){
   const p=me(),set=daysOf(p),st=streakOf(set),best=bestOf(set),t=today();
@@ -1048,7 +1088,8 @@ function viewGuide(){
     <p>Minimize the workout with the arrow; a bar at the bottom keeps the timer running. Tap <b>Finish</b> to save the ticked sets and see your summary, then update the routine with today's numbers if you like.</p></div></details>
   <details><summary>${ic('save')} Your data and backups</summary><div class="doc">
     <p>Everything is stored only on this phone. Nothing is uploaded.</p>
-    <p>To move to a new phone, or just to be safe, open <b>Settings</b> (gear icon) and tap <b>Back up</b>. Save the file to Files or iCloud Drive. Use <b>Restore</b> to load it back.</p>
+    <p><b>Restore code:</b> your data backs up to the cloud automatically. Your 16-character restore code is in <b>Settings</b>. On a new phone, the home-screen app or Safari, tap <b>Restore with your code</b> on the welcome screen (or in Settings) and everything comes back, including your partner link. Keep the code somewhere safe.</p>
+    <p>You can also save a backup file: open <b>Settings</b> (gear icon) and tap <b>Back up</b>. Save the file to Files or iCloud Drive. Use <b>Restore</b> to load it back.</p>
     <p class="muted small">Deleting the home-screen icon deletes its data, so back up first.</p></div></details>
   <details><summary>${ic('steth')} Tips for nurses</summary><div class="doc"><ul>
     <li>On shift days, 10–15 minutes counts. Try the <b>Pre-shift 15</b> or <b>Post-shift reset</b> routine.</li>
@@ -1389,8 +1430,13 @@ setInterval(()=>{
 
 function settingsHTML(){
   const p=me();
-  return `<div class="row between"><h2>Settings</h2><button class="x" data-act="close">Done</button></div>
-  <div class="setcard" style="margin-top:12px"><div class="lab">Name</div><input class="field" id="set-name" value="${esc(p.name)}" maxlength="24">
+  return `<div class="row between"><h2>Settings</h2></div>
+  <div class="setcard" style="margin-top:12px"><div class="lab">Your restore code</div>
+    <p class="small muted" style="margin:0 0 10px">Your data backs up to the cloud automatically. On a new phone, the home-screen app or Safari, tap <b>Restore with a code</b> and enter this. Keep it somewhere safe, like Notes.</p>
+    <div class="rcode">${fmtCode(S.backup?.code)}</div>
+    <div class="small muted" id="bkstat" style="margin:6px 0 10px">${S.backup?.at?'Backed up '+fmtAgo(S.backup.at):'Backing up…'}</div>
+    <div class="btns"><button class="btn secondary" data-act="code-copy">Copy code</button><button class="btn secondary" data-act="code-open">Restore with a code</button></div></div>
+  <div class="setcard"><div class="lab">Name</div><input class="field" id="set-name" value="${esc(p.name)}" maxlength="24">
     <div class="lab" style="margin-top:12px">Your color</div><div class="swatches">${AV_COLORS.map(c=>`<button class="${c===avColor(p)?'on':''}" style="background:${c}" data-act="set-color" data-c="${c}" aria-label="Color"></button>`).join('')}</div>
     <div class="lab" style="margin-top:12px">Units</div><div class="seg" style="box-shadow:none;background:var(--bg)"><button class="${S.units==='lb'?'on':''}" data-act="set-units" data-u="lb">lb · miles</button><button class="${S.units==='kg'?'on':''}" data-act="set-units" data-u="kg">kg · km</button></div>
     <div class="lab" style="margin-top:12px">Weekly goal (workout days)</div><div class="seg" style="box-shadow:none;background:var(--bg)">${[2,3,4,5,6,7].map(g=>`<button class="${(S.goal||4)===g?'on':''}" data-act="set-goal" data-g="${g}">${g}</button>`).join('')}</div>
@@ -1573,7 +1619,7 @@ const ACT={
     const name=$('#ob-name').value.trim();if(!name){toast('Add your name first');$('#ob-name').focus();return;}
     const id='u_'+uid();
     S={v:1,meId:id,partnerId:null,units:window._obUnits||'lb',custom:[],myVideos:{},plan:window._obNew!==false?{start:Date.now()}:null,goal:window._obNew!==false?3:4,profiles:{[id]:{id,name,color:window._obColor||AV_COLORS[0],logs:[],favs:[],moods:{},sessions:[]}}};
-    save();ui.tab='today';render();toast(`Welcome, ${name}!`,'heart');
+    migrate();save();ui.tab='today';render();toast(`Welcome, ${name}!`,'heart');
     const pj=sessionStorage.getItem('sf.join');if(pj){sessionStorage.removeItem('sf.join');joinPair(pj,true);ui.tab='together';render();}
   },
   cat:d=>{ui.cat=d.c;document.querySelectorAll('[data-act="cat"]').forEach(b=>b.classList.toggle('on',b.dataset.c===d.c));renderExList();},
@@ -1733,6 +1779,9 @@ const ACT={
   restore:()=>$('#restore-file').click(),
   unlink:async()=>{if(!confirm(`Unlink ${partner()?.name||'your partner'}? Live updates stop on both phones. You can invite them again any time.`))return;await leavePair();if(S.partnerId)delete S.profiles[S.partnerId];S.partnerId=null;save();closeSheet();render();},
   invite:()=>invitePartner(),
+  'code-open':()=>{openSheet(codeSheetHTML());setTimeout(()=>$('#rcode-in')?.focus(),350);},
+  'code-restore':async(d,t)=>{const v=$('#rcode-in')?.value;t.disabled=true;t.textContent='Restoring…';await restoreFromCode(v);if(t.isConnected){t.disabled=false;t.textContent='Restore';}},
+  'code-copy':async()=>{try{await navigator.clipboard.writeText(fmtCode(S.backup.code));toast('Restore code copied. Save it in Notes','check');}catch(e){toast(fmtCode(S.backup.code));}},
   'safari-ok':()=>{sessionStorage.setItem('sf.safariok','1');render();},
   'copy-link':async()=>{if(!S.pair)return;const l=inviteLink();try{await navigator.clipboard.writeText(l);toast('Link copied. Now open Shift Fit from your home screen','check');}catch(e){openSheet(`<div class="row between"><h2>Your link</h2></div><p class="small muted">Copy this, open Shift Fit from your home screen and paste it in Together:</p><textarea class="field" readonly>${esc(l)}</textarea>`);}},
   'join-paste':async()=>{let v=($('#joinlink')?.value||'').trim();if(!v){try{v=(await navigator.clipboard.readText()||'').trim();}catch(e){}}if(!v)return toast('Copy the invite link first, then tap Paste & join');const m=v.match(/join=([A-Za-z0-9_-]{20,64})/);joinPair(m?m[1]:v);if(S.pair)render();},
