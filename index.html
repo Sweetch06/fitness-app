@@ -1390,30 +1390,34 @@ Honey|304|0.3|82.4|0|21
 Dark chocolate 70–85%|598|7.8|45.9|42.6|20
 Orange juice|45|0.7|10.4|0.2|248`.split('\n').map(r=>{const [n,k,pp,c,f,g]=r.split('|');return {name:n,per:{kcal:+k,p:+pp,c:+c,f:+f},serving:+g,src:'usda'};});
 const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
-const foodDay=d=>(me().food||{})[d]||[];
-function foodTot(d){return foodDay(d).reduce((a,e)=>({kcal:a.kcal+num(e.kcal),p:a.p+num(e.p),c:a.c+num(e.c),f:a.f+num(e.f)}),{kcal:0,p:0,c:0,f:0});}
+const foodDay=(d,p=me())=>(p?.food||{})[d]||[];
+function foodTot(d,p=me()){return foodDay(d,p).reduce((a,e)=>({kcal:a.kcal+num(e.kcal),p:a.p+num(e.p),c:a.c+num(e.c),f:a.f+num(e.f)}),{kcal:0,p:0,c:0,f:0});}
 const r0=v=>Math.round(v),r1=v=>Math.round(v*10)/10;
-const kcalGoal=()=>S.kcalGoal||2000,protGoal=()=>S.protGoal||100;
+const kcalGoal=(p=me())=>p&&p.id!==S.meId?(p.fg?.kcal||2000):S.kcalGoal||2000,protGoal=(p=me())=>p&&p.id!==S.meId?(p.fg?.p||100):S.protGoal||100;
 function foodCardHTML(){
   const t=foodTot(today());if(!t.kcal&&!S.kcalGoal)return '';
   const pc=Math.min(100,t.kcal/kcalGoal()*100);
   return `<button class="card tap" style="width:100%;text-align:left" data-act="tab" data-t="food"><div class="row between"><b>${ic('apple')} Food today</b><span class="small muted">${r0(t.kcal).toLocaleString()} / ${kcalGoal().toLocaleString()} kcal</span></div><div class="fbar" style="margin-top:10px"><i style="width:${pc}%"></i></div><div class="small muted" style="margin-top:6px">Protein ${r0(t.p)} / ${protGoal()} g</div></button>`;
 }
 function viewFood(){
-  const d=ui.fday||today(),t=foodTot(d),g=kcalGoal(),left=g-t.kcal,items=foodDay(d);
+  const pr=partner(),who=pr&&ui.fwho==='pr'?pr:me(),mine=who===me();
+  const d=ui.fday||today(),t=foodTot(d,who),g=kcalGoal(who),left=g-t.kcal,items=foodDay(d,who);
   const mac=(n,v,goal,col)=>`<div class="mac"><div class="row between small"><span>${n}</span><b>${r0(v)}${goal?` / ${goal}`:''} g</b></div><div class="fbar thin"><i style="width:${goal?Math.min(100,v/goal*100):Math.min(100,v/2)}%;${col?`background:${col}`:''}"></i></div></div>`;
-  return `<div class="top"><div><h1>Food</h1><div class="sub">Calories and protein, simply</div></div>
-    <button class="iconbtn" data-act="food-goals" aria-label="Food goals">${ic('target')}</button></div>
+  return `<div class="top"><div><h1>Food</h1><div class="sub">${mine?'Calories and protein, simply':`${esc(who.name)}'s food`}</div></div>
+    ${mine?`<button class="iconbtn" data-act="food-goals" aria-label="Food goals">${ic('target')}</button>`:''}</div>
+  ${pr?`<div class="seg">${[['me','You'],['pr',esc(pr.name)]].map(([k,l])=>`<button class="${(mine?'me':'pr')===k?'on':''}" data-act="fwho" data-v="${k}">${l}</button>`).join('')}</div>`:''}
   <div class="calnav" style="margin-bottom:12px"><button class="iconbtn" data-act="food-nav" data-d="-1" aria-label="Previous day">${ic('left')}</button><b>${d===today()?'Today':fmtDate(d)}</b><button class="iconbtn" data-act="food-nav" data-d="1" aria-label="Next day" ${d>=today()?'disabled style="opacity:.3"':''}>${ic('right')}</button></div>
   <div class="card"><div class="row between" style="align-items:flex-end"><div><b style="font-size:30px">${r0(t.kcal).toLocaleString()}</b> <span class="muted">/ ${g.toLocaleString()} kcal</span></div><span class="small" style="color:${left<0?'var(--danger)':'var(--muted)'}">${left<0?`${r0(-left)} over`:`${r0(left)} left`}</span></div>
     <div class="fbar" style="margin:10px 0 14px"><i style="width:${Math.min(100,t.kcal/g*100)}%"></i></div>
-    ${mac('Protein',t.p,protGoal())}${mac('Carbs',t.c,0)}${mac('Fat',t.f,0)}</div>
-  <div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-scan">${ic('scan')} Scan barcode</button><button class="btn secondary" data-act="food-add" data-m="">${ic('search')} Search foods</button></div>
+    ${mac('Protein',t.p,protGoal(who))}${mac('Carbs',t.c,0)}${mac('Fat',t.f,0)}</div>
+  ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-scan">${ic('scan')} Scan barcode</button><button class="btn secondary" data-act="food-add" data-m="">${ic('search')} Search foods</button></div>`:''}
+  ${!mine&&!items.length?`<div class="card small muted" style="text-align:center">${esc(who.name)} hasn't logged food ${d===today()?'today':'this day'}${who.syncedAt?` · synced ${fmtAgo(who.syncedAt)}`:''}</div>`:''}
   ${MEALS.map(([m,n])=>{const es=items.filter(e=>e.meal===m),k=es.reduce((a,e)=>a+num(e.kcal),0);
+    if(!mine&&!es.length)return '';const row=e=>`<div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.g?`${r0(e.g)} g · `:''}P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</div></div><b class="small">${r0(e.kcal)}</b>`;
     return `<div class="card"><div class="row between"><h2 style="margin:0">${n}</h2><span class="small muted">${r0(k)} kcal</span></div>
-      ${es.map(e=>`<button class="entry tap" data-act="food-edit" data-id="${e.id}"><div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.g?`${r0(e.g)} g · `:''}P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</div></div><b class="small">${r0(e.kcal)}</b></button>`).join('')}
-      <button class="addset tap" style="margin-top:8px" data-act="food-add" data-m="${m}">${ic('plus')} Add to ${n.toLowerCase()}</button></div>`;}).join('')}
-  <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> (open database) and USDA averages. Values are estimates. Your food log stays private.</p>`;
+      ${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}
+      ${mine?`<button class="addset tap" style="margin-top:8px" data-act="food-add" data-m="${m}">${ic('plus')} Add to ${n.toLowerCase()}</button>`:''}</div>`;}).join('')}
+  <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> (open database) and USDA averages. Values are estimates. ${pr?`Your food log and goals are shared with ${esc(pr.name)}.`:'Once you link with your partner, you can see each other\'s food.'}</p>`;
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
 function foodAddHTML(){
@@ -1786,6 +1790,7 @@ function viewTogether(){
     <div class="person">${avatar(p,52)}<div class="nm">${esc(p.name)}</div><div class="sn">${ic('flame')} ${streakOf(a)}</div><div class="small muted">best ${bestOf(a)}</div></div>
     <div class="person">${avatar(pr,52)}<div class="nm">${esc(pr.name)}</div><div class="sn">${ic('flame')} ${streakOf(b)}</div><div class="small muted">best ${bestOf(b)}</div></div>
   </div>
+  ${(()=>{const ft=foodTot(today(),pr);if(!ft.kcal)return '';const g=kcalGoal(pr);return `<button class="card tap" style="width:100%;text-align:left" data-act="fwho-go"><div class="row between"><b>${ic('apple')} ${esc(pr.name)}'s food today</b><span class="small muted">${r0(ft.kcal).toLocaleString()} / ${g.toLocaleString()} kcal</span></div><div class="fbar" style="margin-top:10px"><i style="width:${Math.min(100,ft.kcal/g*100)}%"></i></div><div class="small muted" style="margin-top:6px">Protein ${r0(ft.p)} / ${protGoal(pr)} g</div></button>`;})()}
   ${ps?`<div class="card"><h2>${esc(pr.name)}'s ${lastDay===today()?'day today':'last workout day'} · ${fmtDate(lastDay)}</h2>
     ${pm?`<p class="small" style="margin:-4px 0 10px">Feeling ${moodE(pm.m)} ${MOODS.find(m=>m[0]===pm.m)?.[2]||''}${pm.tags?.length?` · ${esc(pm.tags.join(', '))}`:''}</p>`:''}
     ${statsHTML(ps,true)}${prListHTML(ps.prs)}</div>`:''}
@@ -1796,6 +1801,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 9','Food together',['Food is now shared with your partner: switch between <b>You</b> and their name on the Food tab to see their meals, calories and protein','Their food today also shows on the Together tab','Body measurements stay private']],
   ['Dec 9','Gym photos, your own exercises, muscle map',['<b>Gym feed</b> in Together: post up to 6 photos per session, link them to a workout, like each other\'s, grid view, full-screen viewer, save or share. Photos are encrypted and only you two can see them; set a post to "only me" any time','<b>Add your own exercise</b>: name, photo of the machine, equipment (machine, cable, dumbbell, barbell, bodyweight and more), what to track (weight & reps, reps only, time or cardio), kg or lb, default sets, reps and rest, main and helper muscles','<b>Hours trained</b> per week and month, with a 12-week chart','<b>Stats for every exercise</b>: personal bests, estimated max, progress chart, history','<b>Muscle map</b>: sets per week for shoulders, chest, back, biceps, core, quads, hamstrings, glutes and more, with a weekly target','Exercises are grouped by muscle, with an equipment filter']],
   ['Dec 9','Progress, body and food',['<b>Progress</b> tab: month and week calendar, tap any day for details','Charts: workouts per week, weekly volume, exercise progress, consistency map, muscle groups','<b>Body</b>: weight, body fat and tape measurements with charts (private)','<b>Food</b> (first version): calories, protein, carbs and fat; search, barcode scan or enter manually','Guide moved to the book icon on Today']],
   ['Dec 9','Restore codes and easier linking',['Automatic cloud backup with your own restore code (Settings)','Safari warning on iPhone, Copy link and Paste & join for linking the home-screen app']],
@@ -2296,12 +2302,13 @@ function myPayload(){
   const a=p.active,act=a?{start:a.start,name:a.name||'Workout',sets:woStats(a).sets}:null;
   const posts=(p.posts||[]).filter(x=>!x.priv&&x.date>=cut).map(({imgs,...x})=>({...x,imgs:imgs.map(({id,k,w,h,up})=>up?{id,k,w,h}:{id,k,w,h,wait:1})}));
   const likes={};const pp=new Set((partner()?.posts||[]).map(x=>x.id));for(const [k,v] of Object.entries(p.likes||{}))if(pp.has(k))likes[k]=v;
-  return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes};
+  const fcut=shiftD(today(),-30),food={};for(const [d,es] of Object.entries(p.food||{}))if(d>=fcut&&es.length)food[d]=es.slice(0,60).map(e=>({id:e.id,meal:e.meal,name:String(e.name||'').slice(0,80),g:e.g?r1(num(e.g)):0,kcal:r0(num(e.kcal)),p:r1(num(e.p)),c:r1(num(e.c)),f:r1(num(e.f))}));
+  return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes,food,fg:{kcal:S.kcalGoal||0,p:S.protGoal||0}};
 }
 function myCode(){return 'SHIFTFIT:'+b64e(JSON.stringify({...myPayload(),at:Date.now()}));}
 function applyPartner(d,at){
   const old=S.profiles[d.id];
-  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},syncedAt:at||d.at||Date.now()};
+  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},syncedAt:at||d.at||Date.now()};
   if(S.partnerId&&S.partnerId!==d.id)delete S.profiles[S.partnerId];
   S.partnerId=d.id;
   return !old;
@@ -2370,7 +2377,7 @@ async function livePull(){
 function liveRefresh(){
   // Re-draw only views that show partner data, and never while she's typing.
   const f=document.activeElement;if(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)&&f.closest('.app'))return;
-  if(['today','together','history'].includes(ui.tab)){const y=window.scrollY;render();window.scrollTo(0,y);}
+  if(['today','together','history'].includes(ui.tab)||(ui.tab==='food'&&ui.fwho==='pr')){const y=window.scrollY;render();window.scrollTo(0,y);}
 }
 function liveStart(){
   clearInterval(LIVE.poll);if(!S?.pair)return;
@@ -2422,7 +2429,7 @@ function restore(file){
 /* ============ Actions ============ */
 let toastT;
 function toast(m,icon){const t=$('#toast');t.innerHTML=(icon?ic(icon):'')+esc(m);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
-function setTab(t){ui.tab=t;render();window.scrollTo(0,0);}
+function setTab(t){if(t==='food'&&ui.tab!=='food')ui.fwho='me';ui.tab=t;render();window.scrollTo(0,0);}
 
 const ACT={
   tab:d=>setTab(d.t),
@@ -2682,6 +2689,8 @@ const ACT={
     for(const [k] of MEAS){const v=$('#meas-'+k).value.trim();m[k]=v===''?'':num(v);if(v!=='')any=true;}
     if(!any)return toast('Add at least one measurement');const p=me();p.meas=(p.meas||[]).filter(x=>x.id!==m.id);p.meas.push(m);save();closeSheet();ui.hv='body';render();toast('Measurements saved','check');},
   'meas-del':d=>{if(!confirm('Delete this entry?'))return;const p=me();p.meas=(p.meas||[]).filter(x=>x.id!==d.id);save();closeSheet();render();},
+  fwho:d=>{ui.fwho=d.v;render();},
+  'fwho-go':()=>{ui.fwho='pr';ui.fday=today();ui.tab='food';render();window.scrollTo(0,0);},
   'food-nav':d=>{const n=shiftD(ui.fday||today(),+d.d);if(n>today())return;ui.fday=n;render();},
   'food-day':d=>{ui.fday=d.d;ui.tab='food';render();window.scrollTo(0,0);},
   'food-add':d=>{if(d.m)ui.fmeal=d.m;openSheet(foodAddHTML());renderFoodResults();},

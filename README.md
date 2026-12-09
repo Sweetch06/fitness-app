@@ -83,7 +83,7 @@ Then open <http://localhost:8080>.
 
 - **Progress** tab: month and week calendar, charts (workouts per week, weekly volume, exercise progress, consistency map, muscle groups)
 - **Body**: weight, body fat and tape measurements with charts. Private, not shared with the partner
-- **Food** (first version): calories and macros per meal, search (USDA common foods + Open Food Facts), barcode scanning with ZXing (`vendor/zxing.min.js`, Apache-2.0, loaded only when scanning), manual entry and goals. Private
+- **Food** (first version): calories and macros per meal, search (USDA common foods + Open Food Facts), barcode scanning with ZXing (`vendor/zxing.min.js`, Apache-2.0, loaded only when scanning), manual entry and goals. Shared with the partner (last 30 days, read-only on their phone)
 ## Gym feed, custom exercises and stats (Dec 2026)
 
 - **Gym feed** (Together tab): photo posts encrypted on the phone with a per-photo key (AES-GCM) before upload. The server (`api/sync.js`, ops `img-put` / `img-get` / `img-del`) only stores ciphertext; delete needs a secret delete key

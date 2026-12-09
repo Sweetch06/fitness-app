@@ -18,7 +18,7 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Safety net | Cloud backup with a personal 16-character restore code (encrypted on the phone), backup file |
 | Progress | Month and week calendar, workouts per week, weekly volume, exercise progress line, consistency map, muscle-group split |
 | Body | Weight, body fat, waist, hips, chest, arm, thigh with history and charts (private) |
-| Food (draft) | Daily calories, protein, carbs and fat; meals; search (USDA common foods + Open Food Facts); barcode scan; manual entry; goals |
+| Food (draft) | Daily calories, protein, carbs and fat; meals; shared with the partner (read-only); search (USDA common foods + Open Food Facts); barcode scan; manual entry; goals |
 | Gym feed | Photo posts (up to 6), linked to workouts, likes, grid, full-screen viewer, private posts. End-to-end encrypted, synced to the partner |
 | Custom exercises | Build your own: photo, equipment, tracking type (weight & reps, reps only, time, cardio), kg/lb, default plan, main and helper muscles |
 | Stats | Weekly and monthly hours trained, per-exercise stats and personal bests, muscle map with sets per week and targets |
@@ -53,7 +53,7 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 
 ## Principles
 
-- Private by default. Measurements and food are never shared with the partner; only workouts, moods and streaks are.
+- Body measurements are never shared with the partner. Workouts, moods, streaks, gym photos (unless set to "only me") and food are.
 - Works offline. Anything that needs the internet (sync, backup, food search) catches up later.
 - Kind to shift workers. Rest days count, nights are expected, nothing punishes a busy week.
 - Quiet design. Black and ivory, one accent colour, no clutter.
