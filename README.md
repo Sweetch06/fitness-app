@@ -5,12 +5,13 @@ A workout tracker built for a nurse (and her partner). It installs on an iPhone 
 **Features**
 - Daily streaks, a best-streak record, and rest/shift days (2 per week) that protect the streak
 - Sets with reps (or seconds for holds), optional weight, and a 1–10 difficulty for each set
-- 83 popular exercises and cardio types, plus your own custom exercises and ★ favorites
+- 96 popular exercises and cardio types, plus your own custom exercises and ★ favorites
 - Form videos for every exercise, mostly from women coaches plus Built With Science. Videos play inside the app, with a button to open them in YouTube
 - A Videos tab with full follow-along workouts (Caroline Girvan, Natacha Océane, MadFit, Heather Robertson, Whitney Simmons, Krissy Cela, Built With Science, Yoga With Adriene, and a nurse-life section)
 - Start/end workout timer with mood before and after, and a summary at the end
 - Daily mood tracker with tags, and a 14-day mood history
 - Daily summary: time, sets, total reps, weight lifted, cardio minutes, and PRs (personal records)
+- **Beginner Start**: a 4-week, 12-workout, no-equipment plan for someone new to training (3 rotating workouts that get a little harder every 3 sessions), with 13 beginner exercises and form videos
 - **Today's workout**: a daily routine suggestion. It picks the gentle post-shift reset on tired, sore or night-shift days. Shuffle for another
 - Hevy-style **Workout** tab: Start Empty Workout, your own routines (New Routine, edit, duplicate) and Explore (nurse routines you can copy)
 - **Live workout screen**: live duration, volume and sets; per exercise a Set · Previous · Weight · Reps · RPE · ✓ table, a per-exercise rest timer and notes. Minimize it to a bar and come back later

@@ -301,6 +301,7 @@ body.wo-open{overflow:hidden}
 #sessbar .in{cursor:pointer}
 
 /* ===== Premium monochrome layer ===== */
+.progress{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);border-radius:4px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .live.ok i{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
@@ -526,7 +527,21 @@ calf-stretch|Calf Stretch|mobility|t|Hands on a wall, back heel down, lean in. F
 wall-angels|Wall Angels|mobility|s|Back against a wall, slide arms up and down keeping contact. Undoes hunching over charts.
 neck-shoulder|Neck & Shoulder Rolls|mobility|t|Slow circles in both directions to release tension.
 foam-roll|Foam Rolling|mobility|c|Roll slowly over tight spots: calves, quads, upper back.
-legs-up-wall|Legs Up the Wall|mobility|t|Lie with your legs resting up a wall for a few minutes. Feels amazing post-shift.`;
+legs-up-wall|Legs Up the Wall|mobility|t|Lie with your legs resting up a wall for a few minutes. Feels amazing post-shift.
+wall-push-up|Wall Push-Up|chest|s|Hands on a wall at shoulder height, body in one straight line. Bend your elbows to bring your chest toward the wall, then press back. Step further back to make it harder.
+incline-push-up|Incline Push-Up|chest|s|Hands on a counter, bench or sturdy table. Body straight from head to heels, lower your chest to the edge and press away. Use a lower surface as you get stronger.
+box-squat|Box Squat (Sit-to-Stand)|legs|s|Stand in front of a chair. Reach your arms forward, sit back until you lightly touch the seat, then push through your heels to stand tall. No plopping down.
+wall-sit|Wall Sit|legs|t|Back flat against a wall, slide down until your knees are bent (aim for 90° over time) with knees over ankles. Go higher if it burns too much.
+clamshell|Clamshell|legs|s|Lie on your side with knees bent and feet together. Lift the top knee like a clamshell opening, without rolling your hips back. Do both sides.
+side-leg-raise|Side-Lying Leg Raise|legs|s|Lie on your side, bottom knee bent. Lift the top leg straight up and slightly behind you, toes pointing forward, then lower slowly. Do both sides.
+band-row|Resistance Band Row|back|s|Anchor a band at chest height or loop it around your feet. Pull your elbows back past your ribs and squeeze your shoulder blades together. Great for nursing posture.
+band-pull-apart|Band Pull-Apart|back|s|Hold a light band at shoulder height with straight arms. Pull it apart until it touches your chest, then return slowly. Undoes hours of leaning over beds.
+seated-db-press|Seated Dumbbell Shoulder Press|shoulders|s|Sit tall with back support. Press light dumbbells from shoulder height straight overhead without arching your lower back.
+knee-plank|Knee Plank|core|t|Forearms under shoulders, knees down, straight line from head to knees. Squeeze your glutes and brace like someone is about to poke your belly.
+heel-taps|Heel Taps|core|s|Lie on your back, knees bent, shoulders lifted slightly. Reach side to side to tap each heel. Each tap counts as one.
+march-in-place|Low-Impact Cardio (No Jumping)|cardio|c|Marching, step-touches, knee lifts and arm swings. Gets your heart rate up without jumping, so it's kind to knees and feet after a shift.
+arm-circles|Arm Circles|mobility|t|Arms out to the sides. Small circles forward, then backward, getting bigger. A quick shoulder warm-up.
+`;
 const EX = EX_RAW.trim().split('\n').map(l=>{const [id,n,cat,k,tip]=l.split('|');return {id,n,cat,k,tip};});
 
 const ROUTINES = [
@@ -757,11 +772,14 @@ function viewOnboard(){
     <p class="muted">Track workouts, keep a daily streak, and train together. Everything stays on this phone and works offline.</p>
     <div class="card" style="margin-top:10px">
       <div class="lab">Your name</div>
-      <input class="field" id="ob-name" placeholder="e.g. Ada" autocomplete="given-name" maxlength="24">
+      <input class="field" id="ob-name" placeholder="e.g. Ife" autocomplete="given-name" maxlength="24">
       <div class="lab" style="margin-top:14px">Pick your color</div>
       <div class="swatches">${AV_COLORS.map(c=>`<button class="${c===col?'on':''}" style="background:${c}" data-act="ob-color" data-c="${c}" aria-label="Color"></button>`).join('')}</div>
       <div class="lab" style="margin-top:14px">Units</div>
       <div class="seg" style="box-shadow:none;background:var(--bg)"><button class="${(window._obUnits||'lb')==='lb'?'on':''}" data-act="ob-units" data-u="lb">lb · miles</button><button class="${window._obUnits==='kg'?'on':''}" data-act="ob-units" data-u="kg">kg · km</button></div>
+      <div class="lab" style="margin-top:14px">Experience</div>
+      <div class="seg" style="box-shadow:none;background:var(--bg)"><button class="${window._obNew!==false?'on':''}" data-act="ob-new" data-v="1">New to this</button><button class="${window._obNew===false?'on':''}" data-act="ob-new" data-v="0">I train already</button></div>
+      <p class="small muted" style="margin:8px 0 0">${window._obNew!==false?'You get Beginner Start: 12 short, no-equipment workouts that build up slowly.':'You get a daily routine from the nurse-friendly library.'}</p>
     </div>
     <button class="btn" data-act="ob-go">Let's go</button>
   </div>`;
@@ -810,7 +828,7 @@ function viewToday(){
     ${todays.length?`${statsHTML(sum,true)}${prListHTML(sum.prs)}
       ${sum.sess.map(s=>`<button class="entry tap" data-act="sess" data-id="${s.id}"><div class="ico">${ic('timer')}</div><div class="grow"><div class="t">Workout · ${Math.round((s.end-s.start)/60000)} min</div><div class="s">${new Date(s.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}–${new Date(s.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${s.moodBefore||s.moodAfter?` · mood ${moodE(s.moodBefore)||'–'} → ${moodE(s.moodAfter)||'–'}`:''}</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}
       <div style="margin-top:6px">${todays.map(l=>entryRow(l,p,true)).join('')}</div>`
-    :`<div class="empty"><div class="big">${ic('run')}</div>Nothing logged yet today.<br>Tap <b>Start workout</b> to time a session, or just log an exercise.</div>`}
+    :`<div class="empty"><div class="big">${ic('run')}</div>Nothing logged yet today.<br>Tap <b>Start</b> on today's workout, or log any exercise.</div>`}
   </div>
   ${recent.length?`<div class="card"><h2>Quick log</h2><div class="wrapchips">${recent.map(id=>`<button class="chip tap" data-act="pick" data-id="${id}">${esc(exById(id).n)}</button>`).join('')}</div></div>`:''}`;
 }
@@ -836,6 +854,8 @@ function viewLog(){
     <div class="btns" style="margin-bottom:16px"><button class="bigrow tap" data-act="rt-new">${ic('clip')} New Routine</button><button class="bigrow tap" data-act="rt-explore">${ic('search')} Explore</button></div>
     ${mine.length?`<div class="daylabel">My routines (${mine.length})</div>${mine.map(routineCard).join('')}`
       :`<div class="card small muted">No routines of your own yet. Tap <b>New Routine</b>, or save one from Explore below and edit it.</div>`}
+    ${planOn()&&planDone()<12?`<div class="daylabel">Beginner Start · week ${planWeek()} of 4</div>${['A','B','C'].map(L=>routineCard(beginnerRoutine(L))).join('')}`
+      :`<div class="card"><h2>${ic('leaf','',"color:var(--accent)")} New to working out?</h2><p class="small muted" style="margin:-4px 0 12px">Beginner Start is 12 short, no-equipment workouts over about 4 weeks. It gets a little harder each week.</p><button class="btn secondary" data-act="plan-start">Start Beginner Start</button></div>`}
     <div class="daylabel" id="explore">Explore · nurse-friendly routines</div>${built.map(routineCard).join('')}`;
   }
   return `<div class="top"><div><h1>Exercises</h1><div class="sub">${allEx().length} exercises and cardio. Tap one to ${me().active?'add it to your workout':'log it'}</div></div>
@@ -951,7 +971,7 @@ function viewGuide(){
     <li>Tap <b>Save</b>. Next time, your last session is prefilled so you can try to beat it.</li></ol>
     <p>Log the same exercise twice in a day (morning and evening) and both are kept. Change the date on an entry to backfill a missed day.</p></div></details>
   <details><summary>${ic('timer')} Workout start and end tracker</summary><div class="doc">
-    <p>Tap <b>Start workout</b> on Today and pick how you feel going in. A timer bar stays at the bottom of every screen while you train.</p>
+    <p>Tap <b>Start</b> on Today's workout (or <b>Empty workout</b>) and pick how you feel going in. A timer bar stays at the bottom of every screen while you train.</p>
     <p>Log each exercise as you go. When you finish, tap <b>End</b>, rate how you feel after, and adjust the minutes if you forgot to stop the timer.</p>
     <p>You get a <b>workout summary</b>: time, exercises, sets, total reps, weight lifted, PRs, and your mood before → after. Find past summaries on the History tab (timer rows).</p>
     <p class="muted small">Timing is optional. You can log exercises without starting a workout and they still count toward your streak.</p></div></details>
@@ -977,6 +997,14 @@ function viewGuide(){
     <p>You'll see each other's streaks, a side-by-side week, their recent workouts, and a <b>together streak</b>: days you both logged something.</p>
     <p>Updates are <b>live</b>: logs, moods and streaks show up on the other phone within a few seconds while the app is open, and you'll see when your partner is mid-workout. Offline? Everything still works and catches up when you're back online.</p>
     <p class="small muted">Only what's shown on the Together tab is shared (workouts, moods, names). Notes stay on your phone. Unlink any time in Settings.</p></div></details>
+  <details><summary>${ic('leaf')} Beginner Start (new to working out)</summary><div class="doc">
+    <p>A gentle 4-week plan: <b>12 short workouts</b>, about 20–25 minutes each, with <b>no equipment</b>. It rotates three workouts:</p>
+    <ul><li><b>A · Full-body basics:</b> sit-to-stand squats, wall push-ups, glute bridges, supermans, knee plank and a 10-minute walk.</li>
+    <li><b>B · Glutes & core:</b> bridges, clamshells, side leg raises, bird dogs, dead bugs and heel taps. All on a mat.</li>
+    <li><b>C · Low-impact cardio + stretch:</b> no-jumping cardio, wall sit, incline push-ups and stretches for tired legs and back.</li></ul>
+    <p>It counts workouts, not calendar days, so a busy week of shifts doesn't put you behind. Every 3 workouts the next week unlocks: weeks 1–2 are 2 sets, weeks 3–4 are 3 sets, and week 4 swaps in harder versions (wall push-up → incline, sit-to-stand → full squat, knee plank → full plank).</p>
+    <p><b>How hard?</b> Aim for <b>RPE 5–6</b>: you finish each set feeling you could do about 4 more. Rest a day between workouts if you're sore. On days you tag <i>Post-shift</i>, <i>Tired</i> or <i>Sore</i>, Today suggests the gentle workout C.</p>
+    <p>Turn it on or off in Settings, or on the Workout tab.</p></div></details>
   <details><summary>${ic('list')} Daily workout and routines</summary><div class="doc">
     <p><b>Today's workout</b> on the Today tab suggests a routine every day. Tap the shuffle icon for a different one. On days tagged <i>Post-shift</i>, <i>Night shift</i>, <i>Tired</i> or <i>Sore</i>, it suggests the gentle Post-shift reset. Once you make your own routines, it rotates through those.</p>
     <p>The <b>Workout</b> tab has <b>Start Empty Workout</b>, <b>New Routine</b> and <b>Explore</b> (ready-made nurse-friendly routines you can copy and edit). Open a routine to see its exercises, rest timers, set targets and a progress chart for volume, reps and duration.</p>
@@ -1063,7 +1091,32 @@ function tmplSets(id){
 }
 function builtinRoutines(){return ROUTINES.map((r,i)=>({id:'b'+i,name:r.n,desc:r.d,builtin:true,items:r.ex.map(ex=>({ex,rest:defRest(ex)}))}));}
 const myRoutines=()=>S.routines||[];
-const routineById=id=>myRoutines().find(r=>r.id===id)||builtinRoutines().find(r=>r.id===id);
+const routineById=id=>myRoutines().find(r=>r.id===id)||builtinRoutines().find(r=>r.id===id)||(/^beg-[ABC]$/.test(id||'')?beginnerRoutine(id.slice(4)):null);
+/* ---- Beginner Start: a 4-week, 12-workout plan for someone new to training ---- */
+const BEGIN={
+  A:{n:'Full-body basics',d:'Squat, push, back, core and a short walk.',items:[['box-squat',10],['wall-push-up',10],['glute-bridge',12],['superman',8],['knee-plank',20],['walking',10]]},
+  B:{n:'Glutes & core',d:'Gentle hip and core strength, all on the floor.',items:[['glute-bridge',12],['clamshell',12],['side-leg-raise',10],['bird-dog',8],['dead-bug',8],['heel-taps',16]]},
+  C:{n:'Low-impact cardio + stretch',d:'No jumping. Kind to feet after a shift.',items:[['march-in-place',10],['wall-sit',20],['incline-push-up',8],['arm-circles',30],['cat-cow',30],['hip-flexor',30],['childs-pose',45]]},
+};
+const BEGIN_UP={'box-squat':'bw-squat','wall-push-up':'incline-push-up','incline-push-up':'knee-push-up','knee-plank':'plank'};
+const planOn=()=>!!(S.plan&&!S.plan.off);
+const planDone=()=>S.plan?me().sessions.filter(x=>/^beg-/.test(x.routineId||'')&&(x.end||x.start)>=S.plan.start).length:0;
+const planWeek=()=>Math.min(4,Math.floor(planDone()/3)+1);
+function beginnerRoutine(L,week){
+  const b=BEGIN[L];if(!b)return null;week=week||planWeek();
+  const sets=week>=3?3:2,bump=week%2===0?2:0;
+  return {id:'beg-'+L,name:`Starter ${L}: ${b.n}`,desc:`${b.d} Week ${week} of 4.`,builtin:true,beginner:true,
+    items:b.items.map(([id,amt])=>{
+      const eid=week===4&&BEGIN_UP[id]?BEGIN_UP[id]:id,ex=exById(eid);
+      const n=ex.cat==='mobility'||ex.k==='c'?1:sets;
+      const set=ex.k==='c'?{min:amt+(week-1)*2,dist:''}:ex.k==='t'?{sec:amt+(week-1)*5}:{reps:amt+bump,w:''};
+      return {ex:eid,rest:ex.k==='s'?60:ex.k==='t'?30:0,sets:Array.from({length:n},()=>({...set}))};})};
+}
+function planNext(){
+  const tags=me().moods[today()]?.tags||[];
+  if(!ui.dailyShift&&tags.some(t=>['Post-shift','Night shift','Tired','Sore'].includes(t)))return 'C';
+  return 'ABC'[(planDone()+(ui.dailyShift||0))%3];
+}
 function estMin(r){
   const m=r.items.reduce((a,it)=>{const ex=exById(it.ex),sets=it.sets||tmplSets(it.ex);
     if(ex.k==='c')return a+num(sets[0]?.min||20);
@@ -1077,8 +1130,26 @@ function dailyRoutine(){
   const day=Math.floor(parseD(today()).getTime()/864e5);
   return list[((day+(ui.dailyShift||0))%list.length+list.length)%list.length];
 }
+function planCardHTML(p){
+  const done=planDone();
+  if(done>=12)return `<div class="card daily"><div class="lab" style="margin:0">Beginner Start</div><h2 style="font-size:21px;margin:3px 0 6px">${ic('trophy','',"color:var(--accent)")} Plan complete</h2>
+    <p class="small muted" style="margin:0 0 12px">12 workouts done. You've built the habit. Keep going with the regular daily workout, or run the plan again.</p>
+    <div class="btns"><button class="btn" data-act="plan-stop">Next level</button><button class="btn secondary" data-act="plan-start">Repeat plan</button></div></div>`;
+  const L=planNext(),r=beginnerRoutine(L),wk=planWeek(),tired=L==='C'&&!ui.dailyShift&&(p.moods[today()]?.tags||[]).some(t=>['Post-shift','Night shift','Tired','Sore'].includes(t));
+  const doneToday=p.sessions.some(x=>x.date===today()&&/^beg-/.test(x.routineId||''));
+  return `<div class="card daily"><div class="row between" style="align-items:flex-start"><div class="grow"><div class="lab" style="margin:0">Beginner Start · Week ${wk} of 4</div>
+      <h2 style="font-size:21px;margin:3px 0 0">${esc(r.name)}</h2></div>
+      <button class="iconbtn sm" data-act="daily-next" aria-label="Show a different workout">${ic('shuffle')}</button></div>
+    <div class="progress" style="margin:10px 0 4px"><i style="width:${Math.round(done/12*100)}%"></i></div>
+    <div class="small muted">Workout ${done+1} of 12${doneToday?' · one done today, nice!':''}</div>
+    ${tired?`<div class="small" style="color:var(--accent);margin-top:6px">Gentle one today because you tagged a long or tiring day.</div>`:''}
+    <div class="rt-names" style="margin-top:8px">${esc(r.items.map(it=>exById(it.ex).n).join(', '))}</div>
+    <div class="pills"><span>${ic('timer')} ~${estMin(r)} min</span><span>${r.items.length} exercises</span><span>No equipment</span></div>
+    <div class="btns" style="grid-template-columns:2fr 1fr;margin-top:10px"><button class="btn" data-act="rt-start" data-id="${r.id}">Start</button><button class="btn secondary" data-act="rt-view" data-id="${r.id}">View</button></div></div>`;
+}
 function dailyCardHTML(p){
   if(p.active)return `<button class="btn startbtn" data-act="wo-open" style="margin-bottom:10px">${ic('play')} Resume ${esc(p.active.name||'workout')}</button>`;
+  if(planOn())return planCardHTML(p);
   const r=dailyRoutine(),done=p.sessions.some(x=>x.date===today()&&x.routineId===r.id);
   const tags=p.moods[today()]?.tags||[];
   const why=!myRoutines().length&&!ui.dailyShift&&r.id==='b1'&&tags.length?'Picked because you tagged today as '+tags.filter(t=>['Post-shift','Night shift','Tired','Sore'].includes(t)).join(', ').toLowerCase():'';
@@ -1191,7 +1262,7 @@ function renderWorkout(){
     <div class="grow"><div class="wo-title">${esc(a.name)}</div><div class="small muted">Log Workout</div></div>
     <button class="iconbtn" data-act="wo-timer" aria-label="Rest timer">${ic('timer')}</button><button class="finish tap" data-act="end">Finish</button></div>
   <div class="wo-stats"><div><span>Duration</span><b id="wo-dur" style="color:var(--brand)">${durTxt(Date.now()-a.start)}</b></div><div><span>Volume</span><b id="wo-vol">${st.vol.toLocaleString()} ${unitW()}</b></div><div><span>Sets</span><b id="wo-sets">${st.sets}</b></div></div>
-  <div class="wo-in">${a.items.length?a.items.map(woItemHTML).join(''):`<div class="empty"><div class="big">${ic('dumbbell')}</div>Empty workout. Add your first exercise.</div>`}
+  <div class="wo-in">${/^beg-/.test(a.routineId||'')?`<div class="tip" style="margin-top:14px">${ic('bulb')} <b>Beginner tip:</b> finish each set feeling you could do about 4 more (RPE 5–6). Good form beats more reps. Tap the exercise name to watch how.</div>`:''}${a.items.length?a.items.map(woItemHTML).join(''):`<div class="empty"><div class="big">${ic('dumbbell')}</div>Empty workout. Add your first exercise.</div>`}
     <button class="btn" data-act="wo-addex" style="margin-top:16px">${ic('plus')} Add Exercise</button>
     <div class="btns" style="margin-top:10px"><button class="btn secondary" data-act="wo-save-rt">Save as routine</button><button class="btn danger" data-act="discard">Discard</button></div></div>
   <div class="wo-rest" id="restslot">${restHTML()}</div>`;
@@ -1282,6 +1353,9 @@ function settingsHTML(){
     <div class="lab" style="margin-top:12px">Weekly goal (workout days)</div><div class="seg" style="box-shadow:none;background:var(--bg)">${[2,3,4,5,6,7].map(g=>`<button class="${(S.goal||4)===g?'on':''}" data-act="set-goal" data-g="${g}">${g}</button>`).join('')}</div>
     <div class="lab">Rest timer between sets</div><div class="seg" style="box-shadow:none;background:var(--bg)">${[60,90,120,180].map(s=>`<button class="${(S.restSec||90)===s?'on':''}" data-act="set-restsec" data-s="${s}">${s<120?s+'s':s/60+' min'}</button>`).join('')}</div>
     <button class="btn" data-act="set-save">Save profile</button></div>
+  <div class="setcard"><div class="lab">Beginner Start</div>
+    ${planOn()?`<p class="small muted" style="margin:0 0 10px">Week ${planWeek()} of 4 · ${Math.min(12,planDone())} of 12 workouts done.</p><div class="btns"><button class="btn secondary" data-act="plan-start">Restart</button><button class="btn danger" data-act="plan-stop">Turn off</button></div>`
+      :`<p class="small muted" style="margin:0 0 10px">12 short, no-equipment workouts over about 4 weeks for anyone new to training.</p><button class="btn secondary" data-act="plan-start">Start the plan</button>`}</div>
   <div class="setcard"><div class="lab">Backup</div><p class="small muted" style="margin:0 0 10px">Save a file with all your data. Use it to restore or move to a new phone.</p>
     <div class="btns"><button class="btn secondary" data-act="backup">Back up</button><button class="btn secondary" data-act="restore">Restore</button></div>
     <input type="file" id="restore-file" accept=".json,application/json" hidden></div>
@@ -1446,11 +1520,14 @@ const ACT={
   close:()=>closeSheet(),
   settings:()=>openSheet(settingsHTML()),
   'ob-color':d=>{window._obColor=d.c;const n=$('#ob-name')?.value;render();if(n)$('#ob-name').value=n;},
+  'ob-new':d=>{window._obNew=d.v==='1';const n=$('#ob-name')?.value;render();if(n)$('#ob-name').value=n;},
+  'plan-start':()=>{S.plan={start:Date.now()};save();closeSheet();ui.dailyShift=0;render();toast('Beginner Start is on. Your first workout is on Today','leaf');},
+  'plan-stop':()=>{if(S.plan&&planDone()<12&&!confirm('Turn off Beginner Start? Your logged workouts stay.'))return;S.plan={...(S.plan||{}),off:true};save();closeSheet();render();},
   'ob-units':d=>{window._obUnits=d.u;const n=$('#ob-name')?.value;render();if(n)$('#ob-name').value=n;},
   'ob-go':()=>{
     const name=$('#ob-name').value.trim();if(!name){toast('Add your name first');$('#ob-name').focus();return;}
     const id='u_'+uid();
-    S={v:1,meId:id,partnerId:null,units:window._obUnits||'lb',custom:[],myVideos:{},profiles:{[id]:{id,name,color:window._obColor||AV_COLORS[0],logs:[],favs:[],moods:{},sessions:[]}}};
+    S={v:1,meId:id,partnerId:null,units:window._obUnits||'lb',custom:[],myVideos:{},plan:window._obNew!==false?{start:Date.now()}:null,goal:window._obNew!==false?3:4,profiles:{[id]:{id,name,color:window._obColor||AV_COLORS[0],logs:[],favs:[],moods:{},sessions:[]}}};
     save();ui.tab='today';render();toast(`Welcome, ${name}!`,'heart');
     const pj=sessionStorage.getItem('sf.join');if(pj){sessionStorage.removeItem('sf.join');joinPair(pj,true);ui.tab='together';render();}
   },
@@ -1531,6 +1608,7 @@ const ACT={
     p.sessions.push(s);p.active=null;ui.rest=null;
     if(ui.emood&&!p.moods[today()])p.moods[today()]={m:ui.emood,tags:[],ts:Date.now()};
     save();closeWorkout();ui.tab='today';render();window.scrollTo(0,0);openSheet(sessionHTML(s,p));
+    if(/^beg-/.test(s.routineId||'')&&planOn()){const d=planDone();setTimeout(()=>toast(d>=12?'Beginner Start complete! So proud of you':d%3===0?`Week ${d/3} done! Next week gets a little harder`:`${d} of 12 done`,'trophy'),400);}
   },
   discard:()=>{if(!confirm('Discard this workout? Ticked sets will not be saved.'))return;me().active=null;ui.rest=null;save();closeSheet();closeWorkout();render();},
   'wo-open':()=>openWorkout(),
