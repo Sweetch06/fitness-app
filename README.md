@@ -79,6 +79,13 @@ cd "/Users/samueladeyemo/Claude Code/App" && python3 -m http.server 8080
 ```
 Then open <http://localhost:8080>.
 
+## Progress, body and food (Dec 2026)
+
+- **Progress** tab: month and week calendar, charts (workouts per week, weekly volume, exercise progress, consistency map, muscle groups)
+- **Body**: weight, body fat and tape measurements with charts. Private, not shared with the partner
+- **Food** (first version): calories and macros per meal, search (USDA common foods + Open Food Facts), barcode scanning with ZXing (`vendor/zxing.min.js`, Apache-2.0, loaded only when scanning), manual entry and goals. Private
+- See [ROADMAP.md](ROADMAP.md) for what's next
+
 ## Credits
 
 Exercise photos in `img/ex/` come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain, Unlicense).

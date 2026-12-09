@@ -1,0 +1,63 @@
+# Shift Fit roadmap
+
+Shift Fit is a training app for two people, built around nurse shift work: short sessions, a streak that respects rest days, and live sync between partners. This roadmap is the working plan. The in-app version lives in **Guide → What's new**.
+
+Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned, roughly in order) · **Later** (ideas worth doing, not scheduled)
+
+---
+
+## Shipped
+
+| Area | What's live |
+|---|---|
+| Core logging | 96 exercises with photos and women-led form videos, sets / reps / weight / RPE slider, swipe to delete, PR detection |
+| Workouts | Daily workout, routines, live workout screen with rest timer, start/end times, workout summary |
+| Beginner Start | 4-week, 12-session beginner gym plan that progresses every 3 sessions |
+| Mood | Daily mood + shift tags (post-shift, night shift, tired, sore) |
+| Together | Invite link, live partner sync (about 5 seconds), "working out now" banner, together streak |
+| Safety net | Cloud backup with a personal 16-character restore code (encrypted on the phone), backup file |
+| Progress | Month and week calendar, workouts per week, weekly volume, exercise progress line, consistency map, muscle-group split |
+| Body | Weight, body fat, waist, hips, chest, arm, thigh with history and charts (private) |
+| Food (draft) | Daily calories, protein, carbs and fat; meals; search (USDA common foods + Open Food Facts); barcode scan; manual entry; goals |
+| App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
+
+## Now: polish the food draft
+
+- Test barcode scanning on real iPhones in different light; tune the scan area
+- Favourites and "copy yesterday's breakfast"
+- Saved meals (for example "my usual lunch")
+- Better portions: pieces, cups, tablespoons as well as grams
+- Food quality: hide Open Food Facts results with missing nutrition, prefer local (UK, EU, Nigeria) products
+
+## Next
+
+1. **Progress photos**: private front/side photos stored on the phone, side-by-side compare by date
+2. **Goals and targets**: goal weight or measurement with a trend line and a projected date
+3. **Shift-aware planning**: enter the rota (days, nights, off) and the app suggests which days to train and keeps the streak fair on night-shift weeks
+4. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
+5. **Partner reactions**: tap to cheer a partner's workout or PR; weekly joint summary
+6. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
+7. **Exports**: CSV of workouts, measurements and food for a coach or doctor
+
+## Later
+
+- Apple Health bridge through an Apple Shortcut (steps, workouts, weight). A web app can't read Health directly
+- A native iPhone app wrapper if Health sync or widgets become essential
+- Coach mode: share a read-only link with a trainer
+- More plans: Beginner Start part 2 (upper/lower split), a home-only plan for weeks with no gym time
+- Water and sleep tracking tied to shift patterns
+- Nigerian and West African food list (jollof, egusi, moi moi, plantain and more) with portion photos
+
+## Principles
+
+- Private by default. Measurements and food are never shared with the partner; only workouts, moods and streaks are.
+- Works offline. Anything that needs the internet (sync, backup, food search) catches up later.
+- Kind to shift workers. Rest days count, nights are expected, nothing punishes a busy week.
+- Quiet design. Black and ivory, one accent colour, no clutter.
+
+## Data sources and credits
+
+- Exercise photos: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), public domain (Unlicense)
+- Packaged foods and barcodes: [Open Food Facts](https://world.openfoodfacts.org), Open Database License
+- Common foods: USDA FoodData Central averages, public domain
+- Barcode reading: [ZXing](https://github.com/zxing-js/library), Apache-2.0
