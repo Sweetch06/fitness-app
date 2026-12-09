@@ -78,3 +78,7 @@ Edit the files, bump `VERSION` in `sw.js` (e.g. `shiftfit-v2`), and re-upload. P
 cd "/Users/samueladeyemo/Claude Code/App" && python3 -m http.server 8080
 ```
 Then open <http://localhost:8080>.
+
+## Credits
+
+Exercise photos in `img/ex/` come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain, Unlicense).

@@ -144,6 +144,27 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   padding:8px 16px calc(env(safe-area-inset-bottom) + 18px)}
 .sheet.open{transform:none}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet-bar{position:sticky;top:0;height:0;z-index:6}
+.sheet-x{position:absolute;right:-4px;top:2px;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.sheet-x .i{width:18px;height:18px}
+#sb>.row.between:first-child{padding-right:42px;min-height:36px}
+.ico{overflow:hidden}.ico img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.06)}
+.ico:has(img){border-color:transparent;background:var(--card)}
+.swipe{position:relative;border-radius:10px;overflow:hidden}
+.swipe-bg{position:absolute;inset:0;display:none;align-items:center;justify-content:space-between;padding:0 14px;background:var(--danger,#c0392b);color:#fff;font-weight:700;font-size:13px;border-radius:10px}
+.swipe.swiping .swipe-bg{display:flex}.swipe.swiping .wo-row{background:var(--bg)}
+.swipe.arm .swipe-bg{filter:brightness(1.15)}
+.swipe[data-dir=l] .swipe-bg span:first-child,.swipe[data-dir=r] .swipe-bg span:last-child{visibility:hidden}
+.wo-row{touch-action:pan-y}
+.rpebtn{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:700;width:100%}
+.rpe-pane{margin:4px 0 8px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.rpes input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0}
+.rpes input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 20%,transparent),var(--accent))}
+.rpes input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.4);margin-top:-11px}
+.rpes input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 20%,transparent),var(--accent))}
+.rpes input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.rpes input.unset::-webkit-slider-thumb{background:var(--muted)}
+.rpe-ticks{display:flex;justify-content:space-between;padding:0 9px;font-size:11px;color:var(--muted);font-weight:600}
 .sheet h2{font-size:22px}
 .setcard{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .setcard .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
@@ -553,6 +574,8 @@ const ROUTINES = [
   {n:'Together session',d:'Do it as a couple: walk, then a circuit side by side.',ex:['walking','bw-squat','push-up','plank','burpee']},
 ];
 
+const EX_IMG=new Set('abduction arm-circles arnold assisted-pull-up back-squat band-pull-apart bench bicep-curl bicycle bulgarian bw-squat cable-row calf-raise calf-stretch cat-cow chest-fly childs-pose crunch cycling db-bench db-row dead-bug deadlift donkey-kick elliptical face-pull foam-roll front-raise glute-bridge goblet-squat ham-curl hammer-curl hamstring-stretch hiking hip-flexor hip-thrust incline-db incline-push-up incline-walk jump-rope jump-squat kb-swing kickback knee-plank lat-pulldown lateral-raise leg-ext leg-press leg-raise mountain-climber neck-shoulder ohp plank pull-up push-up rdl reverse-lunge rowing running russian-twist seated-db-press side-leg-raise side-plank skull-crusher spin stairmaster step-up sumo-squat superman thruster treadmill-walk tricep-dip tricep-pushdown walking-lunge walking'.split(' '));
+const exPic=e=>e&&EX_IMG.has(e.id)?`<img src="img/ex/${e.id}.jpg" alt="" loading="lazy" decoding="async">`:ic(CATS[e?.cat]?.[1]||'dumbbell');
 const DIFF_LABEL = d => d<=2?'Very easy':d<=4?'Easy':d<=6?'Moderate':d<=8?'Hard':d===9?'Very hard':'All-out';
 const diffColor = d => `color-mix(in srgb, var(--ink) ${Math.round(28+d*7.2)}%, var(--card))`;
 const MOODS = [[1,1,'Drained'],[2,2,'Low'],[3,3,'Okay'],[4,4,'Good'],[5,5,'Great']];
@@ -872,7 +895,7 @@ function renderExList(){
   const list=allEx().filter(e=>(ui.cat==='all'||(ui.cat==='fav'?favs.has(e.id):e.cat===ui.cat))&&(!q||e.n.toLowerCase().includes(q)||CATS[e.cat][0].toLowerCase().includes(q)));
   const kind={s:'Reps',t:'Timed hold',c:'Cardio · minutes'};
   el.innerHTML=list.length?list.map(e=>`<div class="entry">
-      <button class="row grow tap" style="text-align:left" data-act="pick" data-id="${e.id}"><div class="ico">${ic(CATS[e.cat][1])}</div>
+      <button class="row grow tap" style="text-align:left" data-act="pick" data-id="${e.id}"><div class="ico">${exPic(e)}</div>
       <div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${CATS[e.cat][0]} · ${kind[e.k]}${videosFor(e.id).length?` · ${videosFor(e.id).length} videos`:''}</div></div></button>
       <button class="star ${favs.has(e.id)?'on':''}" data-act="fav" data-id="${e.id}" aria-label="Favorite">${ic('star')}</button></div>`).join('')
     :`<div class="empty">${ui.cat==='fav'?`Tap the ${ic('star')} next to any exercise to save favorites here.`:'No matches. Add it as your own exercise below.'}</div>`;
@@ -990,7 +1013,7 @@ function viewGuide(){
     <li>The <b>Videos</b> tab (on Log) has full follow-along workouts from Caroline Girvan, Natacha Océane, MadFit, Heather Robertson, Whitney Simmons, Krissy Cela, Built With Science and Yoga With Adriene, plus a nurse-life section.</li></ul>
     <p class="muted small">Videos need an internet connection. Everything else works offline.</p></div></details>
   <details><summary>${ic('sliders')} The 1–10 difficulty scale</summary><div class="doc"><p>Based on the "rate of perceived exertion" (RPE) scale. Rate how hard the set felt, not how heavy it was.</p>
-    <div class="rpe">${rpe.map(([d,t])=>`<b style="background:${diffColor(d)}">${d}</b><span>${t}</span>`).join('')}</div>
+    <div class="rpes">${rpe.map(([d,t])=>`<b style="background:${diffColor(d)}">${d}</b><span>${t}</span>`).join('')}</div>
     <p style="margin-top:10px">Most working sets should land around 6–8. If a weight drops to 5 or below for all sets, it's time to go heavier.</p></div></details>
   <details><summary>${ic('heart')} Training together</summary><div class="doc">
     <p>Each of you uses your own phone. On the <b>Together</b> tab, tap <b>Invite partner</b> and text the link. Your partner opens it in Safari, adds Shift Fit to the home screen and opens it. You're linked for good.</p>
@@ -1029,7 +1052,7 @@ function viewGuide(){
 /* ============ Sheets ============ */
 // The sheet has a video slot (#sv) that survives re-renders of the body (#sb), so tapping steppers never restarts a playing video.
 let sheetT;
-function openSheet(html,video=''){clearTimeout(sheetT);const s=$('#sheet');s.innerHTML=`<div class="grab"></div><div id="sv">${video}</div><div id="sb">${html}</div>`;s.scrollTop=0;s.classList.add('open');$('#scrim').classList.add('open');}
+function openSheet(html,video=''){clearTimeout(sheetT);const s=$('#sheet');s.innerHTML=`<div class="sheet-bar"><button class="sheet-x tap" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="grab"></div><div id="sv">${video}</div><div id="sb">${html}</div>`;s.scrollTop=0;s.classList.add('open');$('#scrim').classList.add('open');}
 function closeSheet(){ui.rest=null;const s=$("#sheet");s.classList.remove('open');$('#scrim').classList.remove('open');draft=null;sheetT=setTimeout(()=>{if(!s.classList.contains('open'))s.innerHTML='';},320);}
 function updateSheet(html){const s=$('#sheet'),y=s.scrollTop;const b=$('#sb');if(b)b.innerHTML=html;s.scrollTop=y;}
 function setVideo(html){const v=$('#sv');if(v){v.innerHTML=html;$('#sheet').scrollTo({top:0,behavior:'smooth'});}}
@@ -1044,7 +1067,7 @@ function watchHTML(v,exId){
 
 function startHTML(){
   const ps=ui.pendingStart||{name:'Workout',items:[]};
-  return `<div class="row between"><h2>${ps.items.length?esc(ps.name):'Empty workout'}</h2><button class="x" data-act="close">Cancel</button></div>
+  return `<div class="row between"><h2>${ps.items.length?esc(ps.name):'Empty workout'}</h2></div>
   <p class="muted small">${ps.items.length?`${ps.items.length} exercises · about ${estMin(ps)} min. `:''}The timer starts now. Tick each set as you finish it, then tap <b>Finish</b>.</p>
   <div class="lab">How do you feel going in?</div>
   <div class="moods" style="margin-bottom:16px">${MOODS.map(([v,e,l])=>`<button class="${ui.smood===v?'on':''}" data-act="smood" data-v="${v}"><b>${moodIcon(e,'30px')}</b>${l}</button>`).join('')}</div>
@@ -1189,18 +1212,18 @@ function chartHTML(r){
     <div class="row" style="gap:8px;margin-top:10px">${Object.entries(M).map(([k,[l]])=>`<button class="chip ${ui.chartM===k?'on':''}" style="box-shadow:none" data-act="chart" data-m="${k}">${l}</button>`).join('')}</div></div>`;
 }
 function rtViewHTML(r){
-  return `<div class="row between"><h2>${esc(r.name)}</h2><button class="x" data-act="close">Close</button></div>
+  return `<div class="row between"><h2>${esc(r.name)}</h2></div>
   <p class="small muted" style="margin:4px 0 12px">${r.builtin?'Shift Fit routine':'Your routine'} · ~${estMin(r)} min${r.desc?` · ${esc(r.desc)}`:''}</p>
   <button class="btn" data-act="rt-start" data-id="${r.id}">Start Routine</button>
   ${chartHTML(r)}
   <div class="row between" style="margin:18px 0 4px"><h2 style="font-size:18px">Exercises</h2><button class="linkbtn" style="font-size:15px" data-act="rt-edit" data-id="${r.id}">${r.builtin?'Copy & edit':'Edit Routine'}</button></div>
-  ${r.items.map(it=>{const ex=exById(it.ex);return `<div class="rt-ex"><div class="row"><div class="ico">${ic(CATS[ex.cat][1])}</div><b class="grow" style="color:var(--brand)">${esc(ex.n)}</b>
+  ${r.items.map(it=>{const ex=exById(it.ex);return `<div class="rt-ex"><div class="row"><div class="ico">${exPic(ex)}</div><b class="grow" style="color:var(--brand)">${esc(ex.n)}</b>
      ${videosFor(it.ex).length?`<button class="linkbtn" data-act="watch" data-v="${videosFor(it.ex)[0][0]}" data-ex="${it.ex}">${ic('play')} Form</button>`:''}</div>
     <div class="small muted" style="margin:8px 0">${ic('timer')} Rest timer: ${fmtRest(it.rest??defRest(it.ex))}</div>${setTable(ex,it.sets||tmplSets(it.ex))}</div>`;}).join('')}`;
 }
 function rtEditHTML(){
   const r=ui.rt;
-  return `<div class="row between"><button class="x" data-act="close">Cancel</button><h2 style="font-size:18px">${r.id?'Edit':'New'} Routine</h2><button class="x" style="color:var(--brand);font-weight:700;font-size:16px" data-act="rt-save">Save</button></div>
+  return `<div class="row between"><h2 style="font-size:18px">${r.id?'Edit':'New'} Routine</h2><button class="x" style="color:var(--brand);font-weight:700;font-size:16px" data-act="rt-save">Save</button></div>
   <input class="field" data-rt="name" value="${esc(r.name)}" placeholder="Routine name, e.g. Lower body" maxlength="40" style="margin:12px 0">
   ${r.items.map((it,i)=>{const ex=exById(it.ex);const f=ex.k==='c'?[['min','MIN'],['dist',unitD().toUpperCase()]]:ex.k==='t'?[['sec','SEC']]:[['w',unitW().toUpperCase()],['reps','REPS']];
     return `<div class="setcard"><div class="row" style="gap:6px"><b class="grow" style="color:var(--brand)">${esc(ex.n)}</b>
@@ -1220,7 +1243,7 @@ function pickerHTML(){
 function renderPickList(){
   const el=$('#plist');if(!el)return;const q=($('#pq')?.value||'').trim().toLowerCase(),favs=new Set(me().favs);
   const list=allEx().filter(e=>!q||e.n.toLowerCase().includes(q)||CATS[e.cat][0].toLowerCase().includes(q)).sort((a,b)=>favs.has(b.id)-favs.has(a.id));
-  el.innerHTML=list.map(e=>`<button class="entry tap" data-act="pick-add" data-id="${e.id}"><div class="ico">${ic(CATS[e.cat][1])}</div><div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${CATS[e.cat][0]}</div></div><span style="color:var(--brand)">${ic('plus')}</span></button>`).join('')||'<div class="empty">No matches.</div>';
+  el.innerHTML=list.map(e=>`<button class="entry tap" data-act="pick-add" data-id="${e.id}"><div class="ico">${exPic(e)}</div><div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${CATS[e.cat][0]}</div></div><span style="color:var(--brand)">${ic('plus')}</span></button>`).join('')||'<div class="empty">No matches.</div>';
 }
 function startWorkout(cfg){
   const p=me();
@@ -1240,7 +1263,7 @@ function woItemHTML(it,i){
   const ex=exById(it.ex);
   const f=ex.k==='c'?[['min','MIN'],['dist',unitD().toUpperCase()]]:ex.k==='t'?[['sec','SEC']]:[['w',unitW().toUpperCase()],['reps','REPS']];
   const cls=ex.k==='c'?'c':ex.k==='t'?'t':'s';
-  return `<div class="wo-ex"><div class="wo-exh"><button class="ico tap" data-act="wo-form" data-i="${i}" aria-label="Watch form">${ic(CATS[ex.cat][1])}</button>
+  return `<div class="wo-ex"><div class="wo-exh"><button class="ico tap" data-act="wo-form" data-i="${i}" aria-label="Watch form">${exPic(ex)}</button>
     <button class="wo-name tap" data-act="wo-form" data-i="${i}">${esc(ex.n)}</button>
     <button class="iconbtn sm" data-act="wo-menu" data-i="${i}" aria-label="Exercise options">${ic('dots')}</button></div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="pillbtn tap" data-act="wo-rest" data-i="${i}">${ic('timer')} Rest: ${fmtRest(it.rest)}</button>
@@ -1248,12 +1271,13 @@ function woItemHTML(it,i){
     ${videosFor(it.ex).length?`<button class="pillbtn tap" data-act="wo-form" data-i="${i}">${ic('play')} Form</button>`:''}</div>
   ${it.showNote||it.note?`<textarea class="field" data-wo="note" data-i="${i}" placeholder="Note for this exercise" style="margin-top:10px;min-height:56px">${esc(it.note||'')}</textarea>`:''}
   <div class="wo-grid ${cls}"><div class="wo-head">Set</div><div class="wo-head">Previous</div>${f.map(([,l])=>`<div class="wo-head">${l}</div>`).join('')}<div class="wo-head">RPE</div><div class="wo-head">${ic('check')}</div></div>
-  ${it.sets.map((x,j)=>{const pv=prevSet(it.ex,j);return `<div class="wo-grid wo-row ${cls} ${x.done?'setok':''}">
+  ${it.sets.map((x,j)=>{const pv=prevSet(it.ex,j);return `<div class="swipe" data-i="${i}" data-j="${j}"><div class="swipe-bg"><span>${ic('trash')} Delete</span><span>Delete ${ic('trash')}</span></div><div class="wo-grid wo-row ${cls} ${x.done?'setok':''}">
     <button class="setno tap" data-act="wo-rmset" data-i="${i}" data-j="${j}" aria-label="Remove set ${j+1}">${j+1}</button>
     <button class="prev tap" data-act="wo-prev" data-i="${i}" data-j="${j}" aria-label="Copy previous">${esc(prevTxt(ex,pv))}</button>
     ${f.map(([k])=>`<input type="number" inputmode="decimal" data-wo="${k}" data-i="${i}" data-j="${j}" value="${esc(x[k]??'')}" placeholder="${esc(pv?.[k]??'')}">`).join('')}
-    <select data-wo="diff" data-i="${i}" data-j="${j}" aria-label="Difficulty (RPE)" style="${x.diff?`background:${diffColor(+x.diff)};color:var(--bg);border-color:transparent`:''}"><option value="">–</option>${[1,2,3,4,5,6,7,8,9,10].map(d=>`<option value="${d}" ${+x.diff===d?'selected':''}>${d}</option>`).join('')}</select>
-    <button class="chk tap" data-act="wo-done" data-i="${i}" data-j="${j}" aria-label="Set done">${ic('check')}</button></div>`;}).join('')}
+    <button class="rpebtn tap" data-act="wo-rpe" data-i="${i}" data-j="${j}" aria-label="Difficulty (RPE)" style="${rpeStyle(+x.diff)}">${x.diff||'–'}</button>
+    <button class="chk tap" data-act="wo-done" data-i="${i}" data-j="${j}" aria-label="Set done">${ic('check')}</button></div></div>
+    ${ui.rpe===i+'-'+j?`<div class="rpe-pane">${rpeSlider(`data-wo="diff" data-i="${i}" data-j="${j}"`,x.diff)}<div class="row between" style="margin-top:4px"><button class="x" data-act="wo-rpe-clear" data-i="${i}" data-j="${j}">Clear</button><button class="x" style="color:var(--ink);font-weight:700" data-act="wo-rpe" data-i="${i}" data-j="${j}">Done</button></div></div>`:''}`;}).join('')}
   <button class="addset tap" data-act="wo-addset" data-i="${i}">${ic('plus')} Add Set</button></div>`;
 }
 function renderWorkout(){
@@ -1272,7 +1296,7 @@ function updateWoStats(){const a=me().active;if(!a)return;const st=woStats(a);co
 function openWorkout(){if(!me().active)return;ui.wo=true;const w=$('#wo');w.hidden=false;document.body.classList.add('wo-open');renderWorkout();}
 function closeWorkout(){ui.wo=false;const w=$('#wo');w.hidden=true;w.innerHTML='';document.body.classList.remove('wo-open');render();}
 function woMenuHTML(i){const it=me().active.items[i],ex=exById(it.ex);
-  return `<div class="row between"><h2>${esc(ex.n)}</h2><button class="x" data-act="close">Close</button></div><div style="display:grid;gap:10px;margin-top:12px">
+  return `<div class="row between"><h2>${esc(ex.n)}</h2></div><div style="display:grid;gap:10px;margin-top:12px">
   ${videosFor(it.ex).length?`<button class="btn secondary" data-act="wo-form" data-i="${i}">${ic('play')} Watch form video</button>`:''}
   <button class="btn secondary" data-act="wo-move" data-i="${i}" data-d="-1">${ic('up')} Move up</button>
   <button class="btn secondary" data-act="wo-move" data-i="${i}" data-d="1">${ic('down')} Move down</button>
@@ -1293,7 +1317,14 @@ function openLogger(exId,entryId){
   if($('#sheet').classList.contains('open')&&$('#sb')){updateSheet(loggerHTML());}
   else openSheet(loggerHTML());
 }
-function diffPicker(i,val){
+const rpeTxt=v=>v?`${v}/10 · ${DIFF_LABEL(v)}`:'Slide to rate how hard it felt';
+const rpeStyle=v=>v?`background:${diffColor(v)};color:var(--bg);border-color:transparent`:'';
+function rpeSlider(attrs,val){val=+val||0;
+  return `<div class="rpes"><input type="range" min="1" max="10" step="1" value="${val||5}" class="${val?'':'unset'}" data-rpe ${attrs} aria-label="Difficulty (RPE)">
+  <div class="rpe-ticks">${Array.from({length:10},(_,k)=>`<span>${k+1}</span>`).join('')}</div>
+  <div class="difflbl" data-rpelbl style="color:${val?diffColor(val):'var(--muted)'}">${rpeTxt(val)}</div></div>`;}
+function diffPicker(i,val){return rpeSlider(`data-bind="diff" data-i="${i}"`,val);}
+function diffPickerOld(i,val){
   return `<div class="diff">${Array.from({length:10},(_,k)=>k+1).map(d=>`<button class="${val===d?'on':''}" style="${val===d?`background:${diffColor(d)}`:''}" data-act="diff" data-i="${i}" data-v="${d}">${d}</button>`).join('')}</div>
   <div class="difflbl" style="color:${diffColor(val)}">${val}/10 · ${DIFF_LABEL(val)}</div>`;
 }
@@ -1316,7 +1347,7 @@ function loggerHTML(){
       <div class="lab">Difficulty</div>${diffPicker(i,s.diff)}</div>`).join('')
       +`<button class="btn secondary" data-act="addset" style="margin-bottom:12px">+ Add set</button>`;
   }
-  return `<div class="row between"><h2>${esc(ex.n)}</h2><button class="x" data-act="close">Cancel</button></div>
+  return `<div class="row between"><h2>${esc(ex.n)}</h2></div>
     ${ex.tip?`<div class="tip">${ic('bulb','',"color:var(--brand)")} ${esc(ex.tip)}</div>`:'<div style="height:12px"></div>'}
     ${videoChips(draft.ex)}
     ${draft._prefill?'<div class="small muted" style="margin:-6px 0 10px">Prefilled from last time. Try to beat it!</div>':''}
@@ -1364,7 +1395,7 @@ function settingsHTML(){
 }
 
 function importHTML(){
-  return `<div class="row between"><h2>Add partner's code</h2><button class="x" data-act="close">Cancel</button></div>
+  return `<div class="row between"><h2>Add partner's code</h2></div>
   <p class="small muted">Paste the whole message they sent you. The app finds the code inside it.</p>
   <textarea class="field" id="imp" placeholder="SHIFTFIT:…" style="min-height:140px;margin-bottom:10px"></textarea>
   ${navigator.clipboard?.readText?'<button class="btn secondary" data-act="paste" style="margin-bottom:10px">Paste from clipboard</button>':''}
@@ -1372,7 +1403,7 @@ function importHTML(){
 }
 
 function customHTML(){
-  return `<div class="row between"><h2>New exercise</h2><button class="x" data-act="close">Cancel</button></div>
+  return `<div class="row between"><h2>New exercise</h2></div>
   <div class="setcard" style="margin-top:12px"><div class="lab">Name</div><input class="field" id="cx-name" placeholder="e.g. Cable Crunch" maxlength="40">
   <div class="lab" style="margin-top:12px">Body part</div><select class="field" id="cx-cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
   <div class="lab" style="margin-top:12px">Tracked by</div><select class="field" id="cx-k"><option value="s">Reps + weight</option><option value="t">Seconds (holds)</option><option value="c">Minutes (cardio)</option></select></div>
@@ -1613,6 +1644,9 @@ const ACT={
   discard:()=>{if(!confirm('Discard this workout? Ticked sets will not be saved.'))return;me().active=null;ui.rest=null;save();closeSheet();closeWorkout();render();},
   'wo-open':()=>openWorkout(),
   'wo-min':()=>closeWorkout(),
+  'wo-rpe':d=>{const k=d.i+'-'+d.j;ui.rpe=ui.rpe===k?null:k;renderWorkout();},
+  'wo-rpe-clear':d=>{me().active.items[+d.i].sets[+d.j].diff='';ui.rpe=null;save();renderWorkout();},
+  'undo-set':()=>{const u=ui.undoSet;if(!u||!me().active)return;const it=me().active.items[u.i];if(it){it.sets.splice(u.j,0,u.set);save();renderWorkout();}ui.undoSet=null;$('#toast').classList.remove('show');},
   'wo-done':d=>{const it=me().active.items[+d.i],x=it.sets[+d.j];x.done=!x.done;
     if(x.done){const pv=prevSet(it.ex,+d.j);for(const f of ['reps','w','sec','min'])if((x[f]===''||x[f]==null)&&pv&&pv[f]!=null&&pv[f]!=='')x[f]=pv[f];
       if(it.rest)ui.rest={end:Date.now()+it.rest*1000};}
@@ -1627,7 +1661,7 @@ const ACT={
   'wo-form':d=>{const it=me().active.items[+d.i],v=videosFor(it.ex)[0];if(v)openSheet(watchHTML(v,it.ex),playerHTML(v,it.ex));else toast('No video for this one yet');},
   'wo-move':d=>{const a=me().active,i=+d.i,j=i+(+d.d);if(j<0||j>=a.items.length)return;[a.items[i],a.items[j]]=[a.items[j],a.items[i]];save();closeSheet();renderWorkout();},
   'wo-rmex':d=>{const a=me().active;if(!confirm('Remove this exercise from the workout?'))return;a.items.splice(+d.i,1);save();closeSheet();renderWorkout();},
-  'wo-timer':()=>openSheet(`<div class="row between"><h2>Rest timer</h2><button class="x" data-act="close">Close</button></div><div class="btns" style="grid-template-columns:repeat(3,1fr);margin-top:12px">${[30,60,90,120,180,240].map(t=>`<button class="btn secondary" data-act="timer-go" data-t="${t}">${fmtRest(t)}</button>`).join('')}</div>`),
+  'wo-timer':()=>openSheet(`<div class="row between"><h2>Rest timer</h2></div><div class="btns" style="grid-template-columns:repeat(3,1fr);margin-top:12px">${[30,60,90,120,180,240].map(t=>`<button class="btn secondary" data-act="timer-go" data-t="${t}">${fmtRest(t)}</button>`).join('')}</div>`),
   'timer-go':d=>{ui.rest={end:Date.now()+(+d.t)*1000};closeSheet();if(ui.wo)renderWorkout();},
   'wo-save-rt':()=>{const a=me().active;if(!a.items.length)return toast('Add an exercise first');const n=prompt('Name this routine:',a.name&&a.name!=='Workout'?a.name:'My routine');if(!n)return;
     S.routines.push({id:'r_'+uid(),name:n.trim().slice(0,40),items:a.items.map(it=>({ex:it.ex,rest:it.rest,sets:it.sets.map(cleanSet)}))});a.name=n.trim().slice(0,40);save();renderWorkout();toast('Routine saved','check');},
@@ -1642,7 +1676,7 @@ const ACT={
   'rt-explore':()=>document.getElementById('explore')?.scrollIntoView({behavior:'smooth'}),
   'rt-new':()=>{ui.rt={id:null,name:'',items:[]};openSheet(rtEditHTML());},
   'rt-edit':d=>{const r=routineById(d.id);if(!r)return;ui.rt=JSON.parse(JSON.stringify({id:r.builtin?null:r.id,name:r.name,items:r.items.map(it=>({ex:it.ex,rest:it.rest??defRest(it.ex),sets:it.sets||tmplSets(it.ex)}))}));if(r.builtin)ui.rt.name+=' (my version)';openSheet(rtEditHTML());},
-  'rt-menu':d=>{const r=routineById(d.id);if(!r)return;openSheet(`<div class="row between"><h2>${esc(r.name)}</h2><button class="x" data-act="close">Close</button></div><div style="display:grid;gap:10px;margin-top:12px">
+  'rt-menu':d=>{const r=routineById(d.id);if(!r)return;openSheet(`<div class="row between"><h2>${esc(r.name)}</h2></div><div style="display:grid;gap:10px;margin-top:12px">
     <button class="btn secondary" data-act="rt-view" data-id="${r.id}">View routine</button>
     <button class="btn secondary" data-act="rt-edit" data-id="${r.id}">${r.builtin?'Save a copy and edit':'Edit routine'}</button>
     ${r.builtin?'':`<button class="btn secondary" data-act="rt-dup" data-id="${r.id}">Duplicate</button><button class="btn danger" data-act="rt-del" data-id="${r.id}">Delete routine</button>`}</div>`);},
@@ -1691,6 +1725,7 @@ const ACT={
 };
 
 document.addEventListener('click',e=>{
+  if(ui.swipedAt&&Date.now()-ui.swipedAt<350){e.preventDefault();return;}
   const t=e.target.closest('[data-act]');if(!t||t.disabled)return;
   const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t,e);}
 });
@@ -1698,9 +1733,11 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='q'){ui.q=t.value;renderExList();return;}
   if(t.id==='pq'){renderPickList();return;}
+  if(t.hasAttribute&&t.hasAttribute('data-rpe')){const v=+t.value;t.classList.remove('unset');const l=t.parentNode.querySelector('[data-rpelbl]');if(l){l.textContent=rpeTxt(v);l.style.color=diffColor(v);}
+    if(t.dataset.bind==='diff'&&draft){const i=+t.dataset.i;(i<0?draft.c:draft.sets[i]).diff=v;return;}}
   if(t.dataset.wo&&me().active){const it=me().active.items[+t.dataset.i];if(!it)return;
     if(t.dataset.wo==='note')it.note=t.value;else{it.sets[+t.dataset.j][t.dataset.wo]=t.value;
-      if(t.dataset.wo==='diff'){const v=+t.value;t.style.cssText=v?`background:${diffColor(v)};color:var(--bg);border-color:transparent`:'';}}
+      if(t.dataset.wo==='diff'){const b=document.querySelector(`.rpebtn[data-i="${t.dataset.i}"][data-j="${t.dataset.j}"]`);if(b){b.textContent=t.value;b.style.cssText=rpeStyle(+t.value);}}}
     clearTimeout(window._woT);window._woT=setTimeout(save,300);updateWoStats();return;}
   if(t.dataset.rt&&ui.rt){const f=t.dataset.rt;if(f==='name')ui.rt.name=t.value;else if(f==='rest')ui.rt.items[+t.dataset.i].rest=+t.value;else ui.rt.items[+t.dataset.i].sets[+t.dataset.j][f]=t.value;return;}
   if(!draft||!t.dataset.bind)return;
@@ -1708,6 +1745,32 @@ document.addEventListener('input',e=>{
   if(f==='note'||f==='date'){draft[f]=t.value;return;}
   (i<0?draft.c:draft.sets[i])[f]=t.value;
 });
+/* Swipe a set row left or right to delete it */
+function removeSet(i,j){const a=me().active;if(!a||!a.items[i])return;const [set]=a.items[i].sets.splice(j,1);ui.undoSet={i,j,set};if(ui.rpe)ui.rpe=null;save();renderWorkout();
+  toast('Set removed','trash');const t=$('#toast');t.insertAdjacentHTML('beforeend',' <button class="linkbtn" data-act="undo-set" style="color:var(--bg);font-weight:800;text-decoration:underline;margin-left:8px">Undo</button>');}
+(()=>{let s=null;
+  document.addEventListener('pointerdown',e=>{const row=e.target.closest('.swipe>.wo-row');if(!row||e.button>0){s=null;return;}s={row,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId};},{passive:true});
+  document.addEventListener('pointermove',e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+    if(!s.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){s=null;return;}if(Math.abs(dx)<12)return;s.on=true;s.row.style.transition='none';s.row.parentNode.classList.add('swiping');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}
+    s.dx=dx;s.row.style.transform=`translateX(${dx}px)`;const sw=s.row.parentNode;sw.dataset.dir=dx<0?'l':'r';sw.classList.toggle('arm',Math.abs(dx)>s.row.offsetWidth*.33);});
+  const end=()=>{if(!s)return;const {row,dx,on}=s;s=null;if(!on)return;ui.swipedAt=Date.now();const sw=row.parentNode,w=row.offsetWidth;row.style.transition='transform .2s ease';
+    if(Math.abs(dx)>w*.33){row.style.transform=`translateX(${dx<0?-w:w}px)`;sw.style.height=sw.offsetHeight+'px';
+      setTimeout(()=>{sw.style.transition='height .18s ease,opacity .18s';sw.style.height='0';sw.style.opacity='0';},170);
+      setTimeout(()=>removeSet(+sw.dataset.i,+sw.dataset.j),370);}
+    else{row.style.transform='';setTimeout(()=>sw.classList.remove('swiping','arm'),200);}};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+})();
+/* Pull down to close: sheets close, the workout screen minimizes */
+function pullToClose(el,close,canStart){let y0=null,dy=0,on=false;
+  el.addEventListener('touchstart',e=>{if(e.touches.length!==1||el.scrollTop>0||e.target.closest('input[type=range],.swipe,textarea')||(canStart&&!canStart(e))){y0=null;return;}y0=e.touches[0].clientY;dy=0;on=false;},{passive:true});
+  el.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;
+    if(!on){if(dy<-4||el.scrollTop>0){y0=null;return;}if(dy<8)return;on=true;el.style.transition='none';}
+    e.preventDefault();el.style.transform=`translateY(${Math.max(0,dy)}px)`;},{passive:false});
+  el.addEventListener('touchend',()=>{if(y0===null)return;y0=null;if(!on)return;on=false;el.style.transition='';
+    if(dy>110){if(el.id==='wo'){el.style.transition='transform .22s ease';el.style.transform='translateY(100%)';setTimeout(()=>{el.style.transition='';el.style.transform='';close();},220);}else{el.style.transform='';close();}}
+    else el.style.transform='';});}
+pullToClose($('#sheet'),closeSheet);
+pullToClose($('#wo'),closeWorkout,e=>!!e.target.closest('.wo-top'));
 document.addEventListener('change',e=>{if(e.target.id==='restore-file'&&e.target.files[0])restore(e.target.files[0]);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='ob-name')ACT['ob-go']();});
 
