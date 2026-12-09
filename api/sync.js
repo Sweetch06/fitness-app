@@ -45,7 +45,16 @@ module.exports = async (req, res) => {
       const data = JSON.stringify(b.data || {});
       if (data.length > MAX_BYTES) return send(res, 413, { error: 'too big' });
       const [isMember, count] = await redis([['SISMEMBER', `${K}:members`, member], ['SCARD', `${K}:members`]]);
-      if (!isMember && count >= 2) return send(res, 403, { error: 'full' });
+      if (!isMember && count >= 2) {
+        // Full. If one member is an older copy of the same person (same name, e.g. Safari vs the
+        // home-screen app, or a new phone), the new copy takes over that slot.
+        const name = String((b.data && b.data.name) || '').trim().toLowerCase();
+        const [members] = await redis([['SMEMBERS', `${K}:members`]]);
+        const vals = (await redis([['MGET', ...members.map(m => `${K}:m:${m}`)]]))[0] || [];
+        const i = name ? vals.findIndex(v => { try { return String(JSON.parse(v).name || '').trim().toLowerCase() === name; } catch { return false; } }) : -1;
+        if (i < 0) return send(res, 403, { error: 'full' });
+        await redis([['SREM', `${K}:members`, members[i]], ['DEL', `${K}:m:${members[i]}`]]);
+      }
       const out = await redis([
         ['SET', `${K}:m:${member}`, data, 'EX', TTL],
         ['SADD', `${K}:members`, member], ['EXPIRE', `${K}:members`, TTL],

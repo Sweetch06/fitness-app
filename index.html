@@ -1506,8 +1506,10 @@ window.addEventListener('online',()=>{if(S?.pair){livePush(true);livePull();}});
 function joinPair(id,quiet){
   if(!/^[A-Za-z0-9_-]{20,64}$/.test(id||''))return toast("That link doesn't look like a Shift Fit invite");
   if(S.pair?.id===id)return quiet||toast('You are already linked through this invite');
-  if(quiet&&(S.pair||(S.leftPairs||[]).includes(id)))return; // an old install link never overrides a newer choice
-  if(S.pair&&!confirm('Switch to this new invite? Your current partner link will be replaced.'))return;
+  // An old install link never overrides a link that already has a partner, or one she chose to leave.
+  if(quiet&&((S.pair&&S.partnerId)||(S.leftPairs||[]).includes(id)))return;
+  if(S.pair&&S.partnerId&&!confirm(`Switch to this new invite? Your link with ${partner()?.name||'your partner'} will be replaced.`))return;
+  if(S.pair){const old=S.pair.id;liveCall({op:'leave',pair:old,member:S.meId}).catch(()=>{});}
   S.leftPairs=(S.leftPairs||[]).filter(x=>x!==id);
   S.pair={id,v:0};save();liveStart();toast('Joining your partner…','heart');
 }
