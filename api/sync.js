@@ -7,7 +7,12 @@
 // POST /api/sync  { op:'leave', pair, member }       -> { ok }
 // POST /api/sync  { op:'backup', code, data }         -> { ok, at }   (data is encrypted on the phone)
 // POST /api/sync  { op:'restore', code }              -> { data } or 404
+// POST /api/sync  { op:'img-put', id, dk, data }      -> { ok }    (photo, encrypted on the phone)
+// POST /api/sync  { op:'img-get', id }                -> { data } or 404
+// POST /api/sync  { op:'img-del', id, dk }            -> { ok }
 // Backups are stored under a hash of the restore code, so the code itself is never stored.
+// Photos are stored encrypted with a random per-photo key that only the owner, their partner
+// and their encrypted backup know. dk is a random delete key; only its hash is stored.
 
 const crypto = require('crypto');
 
@@ -16,6 +21,9 @@ const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TO
 const TTL = 60 * 60 * 24 * 400; // keep a pair alive ~13 months after its last update
 const MAX_BYTES = 900 * 1024;
 const MAX_BACKUP = 3 * 1024 * 1024;
+const MAX_IMG = 900 * 1024;               // base64 of an encrypted, already-compressed JPEG
+const IMG_TTL = 60 * 60 * 24 * 365 * 3;   // photos are kept 3 years
+const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 async function redis(cmds) {
   const r = await fetch(`${URL_}/pipeline`, {
@@ -42,6 +50,37 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
   if (!b || typeof b !== 'object') return send(res, 400, { error: 'bad body' });
   const { op, pair, member } = b;
+
+  if (op === 'img-put' || op === 'img-get' || op === 'img-del') {
+    const id = String(b.id || '');
+    if (!/^[A-Za-z0-9_-]{20,64}$/.test(id)) return send(res, 400, { error: 'bad id' });
+    const key = 'sf:img:' + id;
+    try {
+      if (op === 'img-get') {
+        const [v] = await redis([['GET', key]]);
+        if (!v) return send(res, 404, { error: 'not-found' });
+        res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
+        return send(res, 200, { data: v });
+      }
+      const dk = String(b.dk || '');
+      if (!/^[A-Za-z0-9_-]{16,64}$/.test(dk)) return send(res, 400, { error: 'bad key' });
+      if (op === 'img-put') {
+        const data = String(b.data || '');
+        if (!data || data.length > MAX_IMG || !/^[A-Za-z0-9+/=]+$/.test(data)) return send(res, 413, { error: 'too big' });
+        const [ok] = await redis([['SET', key, data, 'NX', 'EX', IMG_TTL], ['SET', key + ':dk', sha('dk:' + dk), 'NX', 'EX', IMG_TTL]]);
+        if (ok !== 'OK') {
+          // already there: fine if it is the owner retrying the same upload
+          const [h] = await redis([['GET', key + ':dk']]);
+          if (h !== sha('dk:' + dk)) return send(res, 409, { error: 'exists' });
+        }
+        return send(res, 200, { ok: true });
+      }
+      const [h] = await redis([['GET', key + ':dk']]);
+      if (h && h !== sha('dk:' + dk)) return send(res, 403, { error: 'not yours' });
+      await redis([['DEL', key, key + ':dk']]);
+      return send(res, 200, { ok: true });
+    } catch (e) { return send(res, 502, { error: 'store unavailable' }); }
+  }
 
   if (op === 'backup' || op === 'restore') {
     const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

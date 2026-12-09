@@ -19,6 +19,9 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Progress | Month and week calendar, workouts per week, weekly volume, exercise progress line, consistency map, muscle-group split |
 | Body | Weight, body fat, waist, hips, chest, arm, thigh with history and charts (private) |
 | Food (draft) | Daily calories, protein, carbs and fat; meals; search (USDA common foods + Open Food Facts); barcode scan; manual entry; goals |
+| Gym feed | Photo posts (up to 6), linked to workouts, likes, grid, full-screen viewer, private posts. End-to-end encrypted, synced to the partner |
+| Custom exercises | Build your own: photo, equipment, tracking type (weight & reps, reps only, time, cardio), kg/lb, default plan, main and helper muscles |
+| Stats | Weekly and monthly hours trained, per-exercise stats and personal bests, muscle map with sets per week and targets |
 | App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
 
 ## Now: polish the food draft
@@ -31,7 +34,7 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 
 ## Next
 
-1. **Progress photos**: private front/side photos stored on the phone, side-by-side compare by date
+1. **Progress photos**: private front/side body photos (the gym feed is live; this is the private compare view) stored on the phone, side-by-side compare by date
 2. **Goals and targets**: goal weight or measurement with a trend line and a projected date
 3. **Shift-aware planning**: enter the rota (days, nights, off) and the app suggests which days to train and keeps the streak fair on night-shift weeks
 4. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
