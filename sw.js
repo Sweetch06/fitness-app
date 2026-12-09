@@ -1,6 +1,6 @@
 // Shift Fit service worker: makes the app open instantly and work with no signal.
 // Bump VERSION whenever you change files so phones pick up the update.
-const VERSION = 'shiftfit-v4';
+const VERSION = 'shiftfit-v5';
 const FILES = ['./', './index.html', './videos.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 // Anything else (YouTube videos and thumbnails) goes to the network as normal.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/api/')) return;
   e.respondWith(caches.open(VERSION).then(async cache => {
     const cached = await cache.match(e.request, { ignoreSearch: true });
     const fresh = fetch(e.request).then(res => {

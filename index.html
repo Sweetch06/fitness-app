@@ -301,6 +301,13 @@ body.wo-open{overflow:hidden}
 #sessbar .in{cursor:pointer}
 
 /* ===== Premium monochrome layer ===== */
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.live.ok i{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.live.err i,.live.off i{background:var(--danger)}
+.livewo{display:flex;align-items:center;gap:12px}
+.livewo .pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;animation:lp 1.6s infinite}
+@keyframes lp{50%{opacity:.35}}
 .btns .btn{font-size:15px;padding:14px 8px;white-space:nowrap}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;letter-spacing:-.005em}
 h1,h2,h3,.top h1,.streak .num,.stat b,.together .num,.wo-stats b,.person .sn{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;font-feature-settings:"tnum";letter-spacing:-.025em}
@@ -565,7 +572,7 @@ migrate();
 const ui={tab:'today',q:'',cat:'all',logMode:'workout',chartM:'vol'};
 let draft=null;
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Could not save on this device');}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Could not save on this device');}if(S?.pair)livePushSoon();}
 const me=()=>S.profiles[S.meId];
 const partner=()=>S.partnerId?S.profiles[S.partnerId]:null;
 const allEx=()=>EX.concat(S?.custom||[]);
@@ -744,6 +751,9 @@ function viewOnboard(){
   return `<div class="onboard">
     <img class="logo" src="icons/icon-192.png" alt="">
     <h1 style="font-size:30px">Welcome to Shift Fit</h1>
+    ${sessionStorage.getItem('sf.join')&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone?`<div class="card" style="margin:12px 0 4px;border-color:var(--accent)">
+      <b>${ic('heart','',"color:var(--accent)")} You've been invited</b>
+      <p class="small muted" style="margin:6px 0 0">First tap <b>Share</b> ${ic('save','',"transform:rotate(180deg)")} below, then <b>Add to Home Screen</b>. Open Shift Fit from the new icon and you'll be linked automatically.</p></div>`:''}
     <p class="muted">Track workouts, keep a daily streak, and train together. Everything stays on this phone and works offline.</p>
     <div class="card" style="margin-top:10px">
       <div class="lab">Your name</div>
@@ -769,7 +779,7 @@ function viewToday(){
     const ps=streakOf(daysOf(pr));const pd=pr.logs.some(l=>l.date===t);
     partnerCard=`<button class="card row tap" style="width:100%;text-align:left" data-act="tab" data-t="together">
       ${avatar(pr,42)}<div class="grow"><div class="t" style="font-weight:600">${esc(pr.name)} · ${ic('flame','',"color:var(--accent)")} ${ps}</div>
-      <div class="small muted">${pd?'Trained today':'Not logged today yet'} · synced ${fmtAgo(pr.syncedAt)}</div></div>
+      <div class="small muted">${pd?'Trained today':'Not logged today yet'} · ${pr.active&&Date.now()-pr.active.start<6*3600e3?'working out now':S.pair?'live':'synced '+fmtAgo(pr.syncedAt)}</div></div>
       <svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;
   }
   const recent=[...new Set([...p.favs,...p.logs.slice().sort((a,b)=>b.ts-a.ts).map(l=>l.ex)])].filter(id=>id!=='rest').slice(0,8);
@@ -881,13 +891,16 @@ function fmtAgo(ts){if(!ts)return 'never';const m=Math.round((Date.now()-ts)/600
 
 function viewTogether(){
   const p=me(),pr=partner();
-  const shareBtns=`<div class="btns"><button class="btn" data-act="share">Send my code</button><button class="btn secondary" data-act="import">Add their code</button></div>`;
   if(!pr) return `<div class="top"><div><h1>Together</h1><div class="sub">Train as a team</div></div></div>
     <div class="card"><h2>${ic('heart','',"color:var(--accent)")} Link up with your partner</h2>
-    <p class="muted small">Each of you installs Shift Fit on your own phone. Then swap sync codes by text message. You'll see each other's streaks, this week's workouts and your shared "together streak".</p>
-    <ol class="small" style="padding-left:20px;margin:0 0 14px"><li>Tap <b>Send my code</b> and text it to your partner.</li><li>They tap <b>Add their code</b> and paste it in.</li><li>They send theirs back and you do the same.</li></ol>
-    ${shareBtns}</div>
-    <div class="card small muted">No accounts or servers. Codes only contain workout logs, names and avatars. Swap again any time to refresh.</div>`;
+    ${S.pair?`<p class="small" style="margin:-4px 0 12px">${liveBadge()} Waiting for your partner to open the invite.</p>`:''}
+    <p class="muted small">Send one invite link. Once your partner opens it, you'll both see each other's workouts, streaks and moods update live. No codes, no accounts.</p>
+    <ol class="small" style="padding-left:20px;margin:0 0 14px"><li>Tap <b>Invite partner</b> and text the link.</li><li>They open it in Safari, tap Share → <b>Add to Home Screen</b>, and open the icon.</li><li>That's it. You're linked.</li></ol>
+    <button class="btn" data-act="invite">${ic('heart')} ${S.pair?'Send the invite again':'Invite partner'}</button></div>
+    <details><summary>${ic('list')} Already have Shift Fit and got an invite?</summary><div class="doc">
+      <p class="small muted">If the link opened in Safari instead of your home-screen app, paste it here.</p>
+      <input class="field" id="joinlink" placeholder="Paste the invite link" autocomplete="off" style="margin-bottom:10px">
+      <button class="btn secondary" data-act="join-paste">Join</button></div></details>`;
   const a=daysOf(p),b=daysOf(pr),both=new Set([...a].filter(d=>b.has(d)));
   const ts=streakOf(both),tb=bestOf(both);
   const t=today();
@@ -899,7 +912,9 @@ function viewTogether(){
   const lastDay=pr.logs.map(l=>l.date).sort().pop();
   const ps=lastDay?daySum(pr,lastDay):null;
   const pm=pr.moods?.[today()]||pr.moods?.[lastDay];
-  return `<div class="top"><div><h1>Together</h1><div class="sub">${esc(pr.name)} last synced ${fmtAgo(pr.syncedAt)}</div></div></div>
+  const pa=pr.active&&Date.now()-pr.active.start<6*3600e3?pr.active:null;
+  return `<div class="top"><div><h1>Together</h1><div class="sub">${S.pair?liveBadge():`${esc(pr.name)} last synced ${fmtAgo(pr.syncedAt)}`}</div></div></div>
+  ${pa?`<div class="card livewo"><span class="pulse"></span><div class="grow"><b>${esc(pr.name)} is working out</b><div class="small muted">${esc(pa.name)} · ${durTxt(Date.now()-pa.start)} · ${pa.sets} set${pa.sets!==1?'s':''} done</div></div></div>`:''}
   <div class="together"><div>${ic('heart','',"width:30px;height:30px")}</div><div class="num">${ts}</div><div style="font-weight:600">day together streak</div>
     <div class="small" style="opacity:.9;margin-top:4px">Days you both trained or rested. Best: ${tb}</div></div>
   <div class="duo">
@@ -911,7 +926,8 @@ function viewTogether(){
     ${statsHTML(ps,true)}${prListHTML(ps.prs)}</div>`:''}
   <div class="card weekplain"><h2>This week</h2><div class="mini-week">${head}${row(p)}${row(pr)}</div></div>
   <div class="card"><h2>${esc(pr.name)}'s recent workouts</h2>${recent.length?recent.map(l=>`<div class="small muted" style="margin-top:8px">${fmtDate(l.date)}</div>`+entryRow(l,pr,false)).join(''):'<div class="empty">Nothing yet.</div>'}</div>
-  <div class="card"><h2>Refresh</h2><p class="small muted" style="margin-top:-4px">Codes are snapshots. Swap new ones whenever you want to catch up.</p>${shareBtns}</div>`;
+  ${S.pair?`<p class="small muted" style="text-align:center">Updates arrive within a few seconds while the app is open.</p>`
+    :`<div class="card"><h2>Go live</h2><p class="small muted" style="margin-top:-4px">You're linked with an old sync code. Send a live invite so updates happen automatically.</p><button class="btn" data-act="invite">${ic('heart')} Invite ${esc(pr.name)}</button></div>`}`;
 }
 
 function viewGuide(){
@@ -957,9 +973,10 @@ function viewGuide(){
     <div class="rpe">${rpe.map(([d,t])=>`<b style="background:${diffColor(d)}">${d}</b><span>${t}</span>`).join('')}</div>
     <p style="margin-top:10px">Most working sets should land around 6–8. If a weight drops to 5 or below for all sets, it's time to go heavier.</p></div></details>
   <details><summary>${ic('heart')} Training together</summary><div class="doc">
-    <p>Each of you uses your own phone. On the <b>Together</b> tab, tap <b>Send my code</b> and text it to your partner; they tap <b>Add their code</b> and paste it. Then swap back.</p>
+    <p>Each of you uses your own phone. On the <b>Together</b> tab, tap <b>Invite partner</b> and text the link. Your partner opens it in Safari, adds Shift Fit to the home screen and opens it. You're linked for good.</p>
     <p>You'll see each other's streaks, a side-by-side week, their recent workouts, and a <b>together streak</b>: days you both logged something.</p>
-    <p>There are no accounts or servers, so codes are snapshots. Swap new ones whenever you want to catch up (once a day works well).</p></div></details>
+    <p>Updates are <b>live</b>: logs, moods and streaks show up on the other phone within a few seconds while the app is open, and you'll see when your partner is mid-workout. Offline? Everything still works and catches up when you're back online.</p>
+    <p class="small muted">Only what's shown on the Together tab is shared (workouts, moods, names). Notes stay on your phone. Unlink any time in Settings.</p></div></details>
   <details><summary>${ic('list')} Daily workout and routines</summary><div class="doc">
     <p><b>Today's workout</b> on the Today tab suggests a routine every day. Tap the shuffle icon for a different one. On days tagged <i>Post-shift</i>, <i>Night shift</i>, <i>Tired</i> or <i>Sore</i>, it suggests the gentle Post-shift reset. Once you make your own routines, it rotates through those.</p>
     <p>The <b>Workout</b> tab has <b>Start Empty Workout</b>, <b>New Routine</b> and <b>Explore</b> (ready-made nurse-friendly routines you can copy and edit). Open a routine to see its exercises, rest timers, set targets and a progress chart for volume, reps and duration.</p>
@@ -1291,13 +1308,22 @@ function customHTML(){
 /* ============ Sync + backup ============ */
 const b64e=s=>btoa(unescape(encodeURIComponent(s)));
 const b64d=s=>decodeURIComponent(escape(atob(s)));
-function myCode(){
+function myPayload(){
   const p=me(),cut=shiftD(today(),-120);
   const logs=p.logs.filter(l=>l.date>=cut).map(({note,...l})=>l);
   const exNames={};for(const l of logs){const c=(S.custom||[]).find(x=>x.id===l.ex);if(c)exNames[c.id]={n:c.n,cat:c.cat,k:c.k};}
   const moods={};for(const [d,m] of Object.entries(p.moods))if(d>=cut)moods[d]={m:m.m,tags:m.tags||[]};
   const sessions=p.sessions.filter(s=>s.date>=cut).map(({note,...s})=>s);
-  return 'SHIFTFIT:'+b64e(JSON.stringify({v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,at:Date.now()}));
+  const a=p.active,act=a?{start:a.start,name:a.name||'Workout',sets:woStats(a).sets}:null;
+  return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act};
+}
+function myCode(){return 'SHIFTFIT:'+b64e(JSON.stringify({...myPayload(),at:Date.now()}));}
+function applyPartner(d,at){
+  const old=S.profiles[d.id];
+  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,syncedAt:at||d.at||Date.now()};
+  if(S.partnerId&&S.partnerId!==d.id)delete S.profiles[S.partnerId];
+  S.partnerId=d.id;
+  return !old;
 }
 async function shareCode(){
   const code=myCode();
@@ -1314,9 +1340,86 @@ function doImport(text){
   if(d.id===S.meId) return toast("That's your own code. Paste your partner's");
   if(S.partnerId&&S.partnerId!==d.id&&!confirm(`Replace ${partner().name} with ${d.name}?`)) return;
   if(S.partnerId&&S.partnerId!==d.id) delete S.profiles[S.partnerId];
-  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:d.logs,favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],syncedAt:d.at||Date.now()};
-  S.partnerId=d.id;save();closeSheet();ui.tab='together';render();toast(`Linked with ${d.name}`,'heart');
+  applyPartner(d);save();closeSheet();ui.tab='together';render();toast(`Linked with ${d.name}`,'heart');
 }
+/* ============ Live sync (Vercel function + Upstash Redis) ============ */
+const LIVE={timer:null,poll:null,busy:false,lastPushed:'',lastOk:0,state:'idle'};
+const newPairId=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const inviteLink=()=>`${location.origin}${location.pathname.replace(/index\.html$/,'')}?join=${S.pair.id}`;
+async function liveCall(body){
+  const r=await fetch('api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error||r.status});
+  return j;
+}
+function setLive(st){if(LIVE.state===st)return;LIVE.state=st;const el=document.getElementById('livestat');if(el)el.outerHTML=liveBadge();}
+function liveBadge(){
+  const st=LIVE.state,txt=st==='ok'?'Live':st==='off'?'Offline, will catch up':st==='err'?'Sync paused':'Connecting…';
+  return `<span id="livestat" class="live ${st}"><i></i>${txt}</span>`;
+}
+function livePushSoon(){clearTimeout(LIVE.timer);LIVE.timer=setTimeout(livePush,900);}
+async function livePush(force){
+  if(!S?.pair)return;
+  const data=myPayload(),str=JSON.stringify(data);
+  if(!force&&str===LIVE.lastPushed)return;
+  try{await liveCall({op:'push',pair:S.pair.id,member:S.meId,data:{...data,at:Date.now()}});LIVE.lastPushed=str;LIVE.lastOk=Date.now();setLive('ok');}
+  catch(e){
+    if(e.code==='full'){toast('That invite is already used by two people','heart');S.pair=null;localStorage.setItem(KEY,JSON.stringify(S));render();return;}
+    setLive(navigator.onLine===false||e instanceof TypeError?'off':'err');
+  }
+}
+async function livePull(){
+  if(!S?.pair||LIVE.busy||document.hidden)return;LIVE.busy=true;
+  try{
+    const j=await liveCall({op:'pull',pair:S.pair.id,member:S.meId,v:S.pair.v||0});
+    LIVE.lastOk=Date.now();setLive('ok');
+    if(!j.joined)LIVE.lastPushed='',await livePush(true);
+    if(!j.same){
+      S.pair.v=j.v;const d=(j.members||[])[0];
+      if(d&&d.id&&d.id!==S.meId){
+        const prevName=partner()?.name,isNew=applyPartner(d,d.at);
+        localStorage.setItem(KEY,JSON.stringify(S));
+        if(isNew&&!prevName)toast(`You're linked with ${d.name}. Updates are live now`,'heart');
+        liveRefresh();
+      }else localStorage.setItem(KEY,JSON.stringify(S));
+    }
+  }catch(e){setLive(navigator.onLine===false||e instanceof TypeError?'off':'err');}
+  finally{LIVE.busy=false;}
+}
+function liveRefresh(){
+  // Re-draw only views that show partner data, and never while she's typing.
+  const f=document.activeElement;if(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)&&f.closest('.app'))return;
+  if(['today','together','history'].includes(ui.tab)){const y=window.scrollY;render();window.scrollTo(0,y);}
+}
+function liveStart(){
+  clearInterval(LIVE.poll);if(!S?.pair)return;
+  livePush(true);livePull();
+  LIVE.poll=setInterval(livePull,5000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S?.pair){livePull();livePush();}});
+window.addEventListener('online',()=>{if(S?.pair){livePush(true);livePull();}});
+function joinPair(id,quiet){
+  if(!/^[A-Za-z0-9_-]{20,64}$/.test(id||''))return toast("That link doesn't look like a Shift Fit invite");
+  if(S.pair?.id===id)return quiet||toast('You are already linked through this invite');
+  if(quiet&&(S.pair||(S.leftPairs||[]).includes(id)))return; // an old install link never overrides a newer choice
+  if(S.pair&&!confirm('Switch to this new invite? Your current partner link will be replaced.'))return;
+  S.leftPairs=(S.leftPairs||[]).filter(x=>x!==id);
+  S.pair={id,v:0};save();liveStart();toast('Joining your partner…','heart');
+}
+async function invitePartner(){
+  if(!S.pair){S.pair={id:newPairId(),v:0};save();liveStart();}
+  const link=inviteLink();
+  const text=`Train with me on Shift Fit. Open this on your iPhone in Safari, tap Share → Add to Home Screen, then open it from the icon:\n${link}`;
+  if(navigator.share){try{await navigator.share({title:'Shift Fit invite',text});return;}catch(e){if(e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(link);toast('Invite link copied. Text it to your partner','check');}
+  catch(e){openSheet(`<div class="row between"><h2>Invite link</h2><button class="x" data-act="close">Done</button></div><p class="small muted">Copy this and text it to your partner:</p><textarea class="field" readonly>${esc(link)}</textarea>`);}
+}
+async function leavePair(){
+  if(!S.pair)return;const id=S.pair.id;
+  try{await liveCall({op:'leave',pair:id,member:S.meId});}catch(e){}
+  S.leftPairs=[...(S.leftPairs||[]),id].slice(-5);S.pair=null;clearInterval(LIVE.poll);
+}
+
 async function backup(){
   const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
   const name=`shiftfit-backup-${today()}.json`;
@@ -1349,6 +1452,7 @@ const ACT={
     const id='u_'+uid();
     S={v:1,meId:id,partnerId:null,units:window._obUnits||'lb',custom:[],myVideos:{},profiles:{[id]:{id,name,color:window._obColor||AV_COLORS[0],logs:[],favs:[],moods:{},sessions:[]}}};
     save();ui.tab='today';render();toast(`Welcome, ${name}!`,'heart');
+    const pj=sessionStorage.getItem('sf.join');if(pj){sessionStorage.removeItem('sf.join');joinPair(pj,true);ui.tab='together';render();}
   },
   cat:d=>{ui.cat=d.c;document.querySelectorAll('[data-act="cat"]').forEach(b=>b.classList.toggle('on',b.dataset.c===d.c));renderExList();},
   logmode:d=>{ui.logMode=d.m;render();},
@@ -1501,7 +1605,9 @@ const ACT={
   'set-save':()=>{const n=$('#set-name').value.trim();if(n)me().name=n;save();closeSheet();render();toast('Saved');},
   backup:()=>backup(),
   restore:()=>$('#restore-file').click(),
-  unlink:()=>{if(!confirm(`Remove ${partner().name}? You can add them back with a new code.`))return;delete S.profiles[S.partnerId];S.partnerId=null;save();closeSheet();render();},
+  unlink:async()=>{if(!confirm(`Unlink ${partner()?.name||'your partner'}? Live updates stop on both phones. You can invite them again any time.`))return;await leavePair();if(S.partnerId)delete S.profiles[S.partnerId];S.partnerId=null;save();closeSheet();render();},
+  invite:()=>invitePartner(),
+  'join-paste':()=>{const v=($('#joinlink')?.value||'').trim();const m=v.match(/join=([A-Za-z0-9_-]{20,64})/);joinPair(m?m[1]:v);if(S.pair)render();},
   reset:()=>{if(!confirm('Erase all workouts and settings on this phone? This cannot be undone unless you have a backup.'))return;
     localStorage.removeItem(KEY);S=null;closeSheet();render();},
 };
@@ -1531,6 +1637,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.ke
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();if(!draft)render();}});
 
+(function(){const q=new URLSearchParams(location.search),j=q.get('join');
+  if(j){if(S){joinPair(j,true);if(S.pair?.id===j&&!S.partnerId)ui.tab='together';}else sessionStorage.setItem('sf.join',j);
+    // Keep ?join= in Safari so "Add to Home Screen" carries the invite into the installed app.
+    if(S&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))history.replaceState(null,'',location.pathname);}
+  if(S?.pair)liveStart();})();
 render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage?.persist) navigator.storage.persist().catch(()=>{});

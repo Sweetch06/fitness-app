@@ -15,7 +15,7 @@ A workout tracker built for a nurse (and her partner). It installs on an iPhone 
 - Hevy-style **Workout** tab: Start Empty Workout, your own routines (New Routine, edit, duplicate) and Explore (nurse routines you can copy)
 - **Live workout screen**: live duration, volume and sets; per exercise a Set · Previous · Weight · Reps · RPE · ✓ table, a per-exercise rest timer and notes. Minimize it to a bar and come back later
 - Routine page with set targets, rest times and a progress chart (volume, reps, duration)
-- Together tab: swap sync codes by text to see each other's streaks, week, moods and PRs, plus a shared "together streak"
+- **Live Together tab**: send one invite link and both phones update automatically (workouts, moods, streaks, and "working out now"), plus a shared "together streak". Works offline and catches up later
 - A built-in Guide (documentation) page and backup/restore
 
 ## Files
@@ -27,6 +27,7 @@ A workout tracker built for a nurse (and her partner). It installs on an iPhone 
 | `sw.js` | Service worker that makes it work offline |
 | `manifest.webmanifest` | App name, colors and icon for the home screen |
 | `icons/` | App icons |
+| `api/sync.js` | Live partner sync (Vercel function + Upstash Redis) |
 | `vercel.json` | Tells Vercel never to cache the app shell, so updates reach the phone |
 
 ## 1. Put it online (free, about 5 minutes)
@@ -50,6 +51,14 @@ Or deploy straight from this folder: `npx vercel` (log in when asked), then `npx
 1. Create a new repository on GitHub and upload these files.
 2. Repository **Settings → Pages → Branch: main / root → Save**.
 3. Your app is at `https://<your-username>.github.io/<repo-name>/`.
+
+### Live sync setup (one time)
+Live partner updates need a small free database:
+1. Vercel → your **fitness-app** project → **Storage** → **Create Database** → **Upstash for Redis** (free plan).
+2. Connect it to **fitness-app** (all environments). Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
+3. **Deployments → Redeploy** the latest deployment so the app sees the database.
+
+Without it everything else still works; the Together tab just shows "Sync paused".
 
 ## 2. Install on her iPhone
 1. Open the link in **Safari** (not Chrome).
