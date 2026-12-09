@@ -779,7 +779,7 @@ function viewOnboard(){
       <div class="seg" style="box-shadow:none;background:var(--bg)"><button class="${(window._obUnits||'lb')==='lb'?'on':''}" data-act="ob-units" data-u="lb">lb · miles</button><button class="${window._obUnits==='kg'?'on':''}" data-act="ob-units" data-u="kg">kg · km</button></div>
       <div class="lab" style="margin-top:14px">Experience</div>
       <div class="seg" style="box-shadow:none;background:var(--bg)"><button class="${window._obNew!==false?'on':''}" data-act="ob-new" data-v="1">New to this</button><button class="${window._obNew===false?'on':''}" data-act="ob-new" data-v="0">I train already</button></div>
-      <p class="small muted" style="margin:8px 0 0">${window._obNew!==false?'You get Beginner Start: 12 short, no-equipment workouts that build up slowly.':'You get a daily routine from the nurse-friendly library.'}</p>
+      <p class="small muted" style="margin:8px 0 0">${window._obNew!==false?'You get Beginner Start: a 4-week beginner gym plan with machines and dumbbells that builds up slowly.':'You get a daily routine from the nurse-friendly library.'}</p>
     </div>
     <button class="btn" data-act="ob-go">Let's go</button>
   </div>`;
@@ -855,7 +855,7 @@ function viewLog(){
     ${mine.length?`<div class="daylabel">My routines (${mine.length})</div>${mine.map(routineCard).join('')}`
       :`<div class="card small muted">No routines of your own yet. Tap <b>New Routine</b>, or save one from Explore below and edit it.</div>`}
     ${planOn()&&planDone()<12?`<div class="daylabel">Beginner Start · week ${planWeek()} of 4</div>${['A','B','C'].map(L=>routineCard(beginnerRoutine(L))).join('')}`
-      :`<div class="card"><h2>${ic('leaf','',"color:var(--accent)")} New to working out?</h2><p class="small muted" style="margin:-4px 0 12px">Beginner Start is 12 short, no-equipment workouts over about 4 weeks. It gets a little harder each week.</p><button class="btn secondary" data-act="plan-start">Start Beginner Start</button></div>`}
+      :`<div class="card"><h2>${ic('leaf','',"color:var(--accent)")} New to working out?</h2><p class="small muted" style="margin:-4px 0 12px">Beginner Start is a 4-week beginner gym plan: 12 full-body sessions with machines, dumbbells and cables. It gets a little harder each week.</p><button class="btn secondary" data-act="plan-start">Start Beginner Start</button></div>`}
     <div class="daylabel" id="explore">Explore · nurse-friendly routines</div>${built.map(routineCard).join('')}`;
   }
   return `<div class="top"><div><h1>Exercises</h1><div class="sub">${allEx().length} exercises and cardio. Tap one to ${me().active?'add it to your workout':'log it'}</div></div>
@@ -998,12 +998,13 @@ function viewGuide(){
     <p>Updates are <b>live</b>: logs, moods and streaks show up on the other phone within a few seconds while the app is open, and you'll see when your partner is mid-workout. Offline? Everything still works and catches up when you're back online.</p>
     <p class="small muted">Only what's shown on the Together tab is shared (workouts, moods, names). Notes stay on your phone. Unlink any time in Settings.</p></div></details>
   <details><summary>${ic('leaf')} Beginner Start (new to working out)</summary><div class="doc">
-    <p>A gentle 4-week plan: <b>12 short workouts</b>, about 20–25 minutes each, with <b>no equipment</b>. It rotates three workouts:</p>
-    <ul><li><b>A · Full-body basics:</b> sit-to-stand squats, wall push-ups, glute bridges, supermans, knee plank and a 10-minute walk.</li>
-    <li><b>B · Glutes & core:</b> bridges, clamshells, side leg raises, bird dogs, dead bugs and heel taps. All on a mat.</li>
-    <li><b>C · Low-impact cardio + stretch:</b> no-jumping cardio, wall sit, incline push-ups and stretches for tired legs and back.</li></ul>
-    <p>It counts workouts, not calendar days, so a busy week of shifts doesn't put you behind. Every 3 workouts the next week unlocks: weeks 1–2 are 2 sets, weeks 3–4 are 3 sets, and week 4 swaps in harder versions (wall push-up → incline, sit-to-stand → full squat, knee plank → full plank).</p>
-    <p><b>How hard?</b> Aim for <b>RPE 5–6</b>: you finish each set feeling you could do about 4 more. Rest a day between workouts if you're sore. On days you tag <i>Post-shift</i>, <i>Tired</i> or <i>Sore</i>, Today suggests the gentle workout C.</p>
+    <p>A beginner <b>gym</b> plan: <b>12 full-body sessions</b> over about 4 weeks, about 35–50 minutes each, using machines, dumbbells and cables. Every session starts with a 5-minute incline walk to warm up.</p>
+    <ul><li><b>A · Legs, push & pull:</b> leg press, dumbbell bench press, lat pulldown, Romanian deadlift, lateral raises, plank.</li>
+    <li><b>B · Squat, row & press:</b> goblet squat, seated cable row, seated dumbbell shoulder press, leg extension, cable glute kickback, dead bug.</li>
+    <li><b>C · Glutes, back & arms:</b> hip thrust, incline dumbbell press, assisted pull-up, hamstring curl, hip abduction, bicep curl, tricep pushdown.</li></ul>
+    <p><b>Progression:</b> week 1 is 2 light sets of 12 to learn the moves. Week 2 adds a third set. Weeks 3 and 4 drop to 10 then 9 reps so you can go a little heavier. Your last weight is filled in for you, and "Previous" shows what you did last time.</p>
+    <p><b>Picking a weight:</b> choose one you could lift about 15 times, then do the reps shown. Finish each set feeling you could do 3–4 more (RPE 6–7). When all sets feel easy, add the smallest step (2.5–5 lb) next session.</p>
+    <p>It counts sessions, not calendar days, so a busy run of shifts never puts you behind. Rest at least a day between sessions. On a rough day, Today offers the 10-minute post-shift stretch instead.</p>
     <p>Turn it on or off in Settings, or on the Workout tab.</p></div></details>
   <details><summary>${ic('list')} Daily workout and routines</summary><div class="doc">
     <p><b>Today's workout</b> on the Today tab suggests a routine every day. Tap the shuffle icon for a different one. On days tagged <i>Post-shift</i>, <i>Night shift</i>, <i>Tired</i> or <i>Sore</i>, it suggests the gentle Post-shift reset. Once you make your own routines, it rotates through those.</p>
@@ -1093,30 +1094,29 @@ function builtinRoutines(){return ROUTINES.map((r,i)=>({id:'b'+i,name:r.n,desc:r
 const myRoutines=()=>S.routines||[];
 const routineById=id=>myRoutines().find(r=>r.id===id)||builtinRoutines().find(r=>r.id===id)||(/^beg-[ABC]$/.test(id||'')?beginnerRoutine(id.slice(4)):null);
 /* ---- Beginner Start: a 4-week, 12-workout plan for someone new to training ---- */
+/* ---- Beginner Start: a 4-week, 12-session beginner GYM program (machines, dumbbells, cables) ----
+   Full body 3x a week, A/B/C rotation. Machines first because they're the easiest to learn safely. */
 const BEGIN={
-  A:{n:'Full-body basics',d:'Squat, push, back, core and a short walk.',items:[['box-squat',10],['wall-push-up',10],['glute-bridge',12],['superman',8],['knee-plank',20],['walking',10]]},
-  B:{n:'Glutes & core',d:'Gentle hip and core strength, all on the floor.',items:[['glute-bridge',12],['clamshell',12],['side-leg-raise',10],['bird-dog',8],['dead-bug',8],['heel-taps',16]]},
-  C:{n:'Low-impact cardio + stretch',d:'No jumping. Kind to feet after a shift.',items:[['march-in-place',10],['wall-sit',20],['incline-push-up',8],['arm-circles',30],['cat-cow',30],['hip-flexor',30],['childs-pose',45]]},
+  A:{n:'Legs, push & pull',d:'Leg press, chest press, lat pulldown and a hip hinge.',items:[['incline-walk',5],['leg-press',12],['db-bench',12],['lat-pulldown',12],['rdl',12],['lateral-raise',12],['plank',20]]},
+  B:{n:'Squat, row & press',d:'Goblet squat, cable row, shoulder press and glute work.',items:[['incline-walk',5],['goblet-squat',12],['cable-row',12],['seated-db-press',12],['leg-ext',12],['kickback',12],['dead-bug',8]]},
+  C:{n:'Glutes, back & arms',d:'Hip thrust, incline press, assisted pull-up, curls and pushdowns.',items:[['incline-walk',5],['hip-thrust',12],['incline-db',12],['assisted-pull-up',8],['ham-curl',12],['abduction',15],['bicep-curl',12],['tricep-pushdown',12]]},
 };
-const BEGIN_UP={'box-squat':'bw-squat','wall-push-up':'incline-push-up','incline-push-up':'knee-push-up','knee-plank':'plank'};
+// Weeks: 1 learn the moves (2 light sets), 2 add a set, 3 heavier (fewer reps), 4 heavier again.
+const BEGIN_WEEK={1:{sets:2,rep:0},2:{sets:3,rep:0},3:{sets:3,rep:-2},4:{sets:3,rep:-3}};
 const planOn=()=>!!(S.plan&&!S.plan.off);
 const planDone=()=>S.plan?me().sessions.filter(x=>/^beg-/.test(x.routineId||'')&&(x.end||x.start)>=S.plan.start).length:0;
 const planWeek=()=>Math.min(4,Math.floor(planDone()/3)+1);
+function lastWeight(id){const l=lastEntry(id);if(!l?.sets)return '';const w=Math.max(0,...l.sets.map(x=>num(x.w)));return w||'';}
 function beginnerRoutine(L,week){
-  const b=BEGIN[L];if(!b)return null;week=week||planWeek();
-  const sets=week>=3?3:2,bump=week%2===0?2:0;
+  const b=BEGIN[L];if(!b)return null;week=week||planWeek();const W=BEGIN_WEEK[week];
   return {id:'beg-'+L,name:`Starter ${L}: ${b.n}`,desc:`${b.d} Week ${week} of 4.`,builtin:true,beginner:true,
     items:b.items.map(([id,amt])=>{
-      const eid=week===4&&BEGIN_UP[id]?BEGIN_UP[id]:id,ex=exById(eid);
-      const n=ex.cat==='mobility'||ex.k==='c'?1:sets;
-      const set=ex.k==='c'?{min:amt+(week-1)*2,dist:''}:ex.k==='t'?{sec:amt+(week-1)*5}:{reps:amt+bump,w:''};
-      return {ex:eid,rest:ex.k==='s'?60:ex.k==='t'?30:0,sets:Array.from({length:n},()=>({...set}))};})};
+      const ex=exById(id),warm=ex.k==='c';
+      const n=warm?1:ex.k==='t'?2:(amt<=8?Math.min(W.sets,3):W.sets);
+      const set=warm?{min:amt,dist:''}:ex.k==='t'?{sec:amt+(week-1)*5}:{reps:Math.max(6,amt+W.rep),w:lastWeight(id)};
+      return {ex:id,rest:warm?0:ex.k==='t'?45:90,sets:Array.from({length:n},()=>({...set}))};})};
 }
-function planNext(){
-  const tags=me().moods[today()]?.tags||[];
-  if(!ui.dailyShift&&tags.some(t=>['Post-shift','Night shift','Tired','Sore'].includes(t)))return 'C';
-  return 'ABC'[(planDone()+(ui.dailyShift||0))%3];
-}
+function planNext(){return 'ABC'[(planDone()+(ui.dailyShift||0))%3];}
 function estMin(r){
   const m=r.items.reduce((a,it)=>{const ex=exById(it.ex),sets=it.sets||tmplSets(it.ex);
     if(ex.k==='c')return a+num(sets[0]?.min||20);
@@ -1135,16 +1135,16 @@ function planCardHTML(p){
   if(done>=12)return `<div class="card daily"><div class="lab" style="margin:0">Beginner Start</div><h2 style="font-size:21px;margin:3px 0 6px">${ic('trophy','',"color:var(--accent)")} Plan complete</h2>
     <p class="small muted" style="margin:0 0 12px">12 workouts done. You've built the habit. Keep going with the regular daily workout, or run the plan again.</p>
     <div class="btns"><button class="btn" data-act="plan-stop">Next level</button><button class="btn secondary" data-act="plan-start">Repeat plan</button></div></div>`;
-  const L=planNext(),r=beginnerRoutine(L),wk=planWeek(),tired=L==='C'&&!ui.dailyShift&&(p.moods[today()]?.tags||[]).some(t=>['Post-shift','Night shift','Tired','Sore'].includes(t));
+  const L=planNext(),r=beginnerRoutine(L),wk=planWeek(),tired=(p.moods[today()]?.tags||[]).some(t=>['Post-shift','Night shift','Tired','Sore'].includes(t));
   const doneToday=p.sessions.some(x=>x.date===today()&&/^beg-/.test(x.routineId||''));
   return `<div class="card daily"><div class="row between" style="align-items:flex-start"><div class="grow"><div class="lab" style="margin:0">Beginner Start · Week ${wk} of 4</div>
       <h2 style="font-size:21px;margin:3px 0 0">${esc(r.name)}</h2></div>
       <button class="iconbtn sm" data-act="daily-next" aria-label="Show a different workout">${ic('shuffle')}</button></div>
     <div class="progress" style="margin:10px 0 4px"><i style="width:${Math.round(done/12*100)}%"></i></div>
     <div class="small muted">Workout ${done+1} of 12${doneToday?' · one done today, nice!':''}</div>
-    ${tired?`<div class="small" style="color:var(--accent);margin-top:6px">Gentle one today because you tagged a long or tiring day.</div>`:''}
+    ${tired?`<div class="small" style="margin-top:8px">Rough day? <button class="linkbtn" style="font-size:13px;text-decoration:underline" data-act="rt-start" data-id="b1">Do the 10-min post-shift stretch instead</button></div>`:''}
     <div class="rt-names" style="margin-top:8px">${esc(r.items.map(it=>exById(it.ex).n).join(', '))}</div>
-    <div class="pills"><span>${ic('timer')} ~${estMin(r)} min</span><span>${r.items.length} exercises</span><span>No equipment</span></div>
+    <div class="pills"><span>${ic('timer')} ~${estMin(r)} min</span><span>${r.items.length} exercises</span><span>${ic('dumbbell')} Gym</span></div>
     <div class="btns" style="grid-template-columns:2fr 1fr;margin-top:10px"><button class="btn" data-act="rt-start" data-id="${r.id}">Start</button><button class="btn secondary" data-act="rt-view" data-id="${r.id}">View</button></div></div>`;
 }
 function dailyCardHTML(p){
@@ -1262,7 +1262,7 @@ function renderWorkout(){
     <div class="grow"><div class="wo-title">${esc(a.name)}</div><div class="small muted">Log Workout</div></div>
     <button class="iconbtn" data-act="wo-timer" aria-label="Rest timer">${ic('timer')}</button><button class="finish tap" data-act="end">Finish</button></div>
   <div class="wo-stats"><div><span>Duration</span><b id="wo-dur" style="color:var(--brand)">${durTxt(Date.now()-a.start)}</b></div><div><span>Volume</span><b id="wo-vol">${st.vol.toLocaleString()} ${unitW()}</b></div><div><span>Sets</span><b id="wo-sets">${st.sets}</b></div></div>
-  <div class="wo-in">${/^beg-/.test(a.routineId||'')?`<div class="tip" style="margin-top:14px">${ic('bulb')} <b>Beginner tip:</b> finish each set feeling you could do about 4 more (RPE 5–6). Good form beats more reps. Tap the exercise name to watch how.</div>`:''}${a.items.length?a.items.map(woItemHTML).join(''):`<div class="empty"><div class="big">${ic('dumbbell')}</div>Empty workout. Add your first exercise.</div>`}
+  <div class="wo-in">${/^beg-/.test(a.routineId||'')?`<div class="tip" style="margin-top:14px">${ic('bulb')} <b>Beginner tip:</b> pick a weight you could lift about 15 times and do the reps shown (RPE 6–7). When every set feels easy, go up the smallest step next time. Machines: set the seat first. Tap an exercise name to watch the form video.</div>`:''}${a.items.length?a.items.map(woItemHTML).join(''):`<div class="empty"><div class="big">${ic('dumbbell')}</div>Empty workout. Add your first exercise.</div>`}
     <button class="btn" data-act="wo-addex" style="margin-top:16px">${ic('plus')} Add Exercise</button>
     <div class="btns" style="margin-top:10px"><button class="btn secondary" data-act="wo-save-rt">Save as routine</button><button class="btn danger" data-act="discard">Discard</button></div></div>
   <div class="wo-rest" id="restslot">${restHTML()}</div>`;
@@ -1355,7 +1355,7 @@ function settingsHTML(){
     <button class="btn" data-act="set-save">Save profile</button></div>
   <div class="setcard"><div class="lab">Beginner Start</div>
     ${planOn()?`<p class="small muted" style="margin:0 0 10px">Week ${planWeek()} of 4 · ${Math.min(12,planDone())} of 12 workouts done.</p><div class="btns"><button class="btn secondary" data-act="plan-start">Restart</button><button class="btn danger" data-act="plan-stop">Turn off</button></div>`
-      :`<p class="small muted" style="margin:0 0 10px">12 short, no-equipment workouts over about 4 weeks for anyone new to training.</p><button class="btn secondary" data-act="plan-start">Start the plan</button>`}</div>
+      :`<p class="small muted" style="margin:0 0 10px">A 4-week beginner gym plan: 12 full-body sessions with machines, dumbbells and cables.</p><button class="btn secondary" data-act="plan-start">Start the plan</button>`}</div>
   <div class="setcard"><div class="lab">Backup</div><p class="small muted" style="margin:0 0 10px">Save a file with all your data. Use it to restore or move to a new phone.</p>
     <div class="btns"><button class="btn secondary" data-act="backup">Back up</button><button class="btn secondary" data-act="restore">Restore</button></div>
     <input type="file" id="restore-file" accept=".json,application/json" hidden></div>

@@ -11,7 +11,7 @@ A workout tracker built for a nurse (and her partner). It installs on an iPhone 
 - Start/end workout timer with mood before and after, and a summary at the end
 - Daily mood tracker with tags, and a 14-day mood history
 - Daily summary: time, sets, total reps, weight lifted, cardio minutes, and PRs (personal records)
-- **Beginner Start**: a 4-week, 12-workout, no-equipment plan for someone new to training (3 rotating workouts that get a little harder every 3 sessions), with 13 beginner exercises and form videos
+- **Beginner Start**: a 4-week beginner gym plan (12 full-body sessions with machines, dumbbells and cables: leg press, chest press, lat pulldown, hip thrust and more). Sets and reps progress every 3 sessions and last weights are prefilled
 - **Today's workout**: a daily routine suggestion. It picks the gentle post-shift reset on tired, sore or night-shift days. Shuffle for another
 - Hevy-style **Workout** tab: Start Empty Workout, your own routines (New Routine, edit, duplicate) and Explore (nurse routines you can copy)
 - **Live workout screen**: live duration, volume and sets; per exercise a Set · Previous · Weight · Reps · RPE · ✓ table, a per-exercise rest timer and notes. Minimize it to a bar and come back later

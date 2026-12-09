@@ -1,6 +1,6 @@
 // Shift Fit service worker: makes the app open instantly and work with no signal.
 // Bump VERSION whenever you change files so phones pick up the update.
-const VERSION = 'shiftfit-v6';
+const VERSION = 'shiftfit-v7';
 const FILES = ['./', './index.html', './videos.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
