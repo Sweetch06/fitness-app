@@ -24,7 +24,7 @@ A workout tracker built for a nurse (and her partner). It installs on an iPhone 
 | File | What it is |
 |---|---|
 | `index.html` | The whole app |
-| `videos.js` | Form and follow-along video list (all checked to allow embedding) |
+| (inside `index.html`) | Form and follow-along video list (all checked to allow embedding), kept inline so the app never waits on a second file to start |
 | `sw.js` | Service worker that makes it work offline |
 | `manifest.webmanifest` | App name, colors and icon for the home screen |
 | `icons/` | App icons |
