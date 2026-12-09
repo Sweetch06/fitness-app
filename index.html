@@ -760,6 +760,15 @@ const I={
 };
 
 /* ============ Views ============ */
+// iPhone keeps a home-screen app's data separate from Safari's, so warn when she's using the Safari copy.
+const inIosSafari=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
+function safariNote(){
+  if(!inIosSafari()||sessionStorage.getItem('sf.safariok'))return '';
+  return `<div class="card" style="margin:calc(env(safe-area-inset-top) + 10px) 0 0;border-color:var(--accent)">
+    <div class="row between" style="align-items:flex-start"><b>${ic('bulb','',"color:var(--accent)")} You're in Safari, not the app</b><button class="x" data-act="safari-ok" aria-label="Dismiss">${ic('x')}</button></div>
+    <p class="small muted" style="margin:6px 0 ${S?.pair?'12px':'0'}">On iPhone, the Shift Fit icon on your home screen keeps its own separate data. Use that instead so everything stays in one place.${S?.pair?' To link it to your partner too, copy the link below, open Shift Fit from your home screen and paste it in <b>Together</b>.':''}</p>
+    ${S?.pair?`<button class="btn secondary" data-act="copy-link">${ic('check')} Copy link for the app</button>`:''}</div>`;
+}
 function render(){
   const app=$('#app'),nav=$('#nav');
   if(!S){nav.hidden=true;app.innerHTML=viewOnboard();return;}
@@ -768,7 +777,7 @@ function render(){
   nav.innerHTML=`<div class="in">${tabs.map(([k,l,ic])=>k==='log'
     ?`<button class="plus ${ui.tab===k?'on':''}" data-act="tab" data-t="${k}" aria-label="Log a workout"><span class="p">${ic}</span>${l}</button>`
     :`<button class="${ui.tab===k?'on':''}" data-act="tab" data-t="${k}">${ic}${l}</button>`).join('')}</div>`;
-  app.innerHTML={today:viewToday,log:viewLog,history:viewHistory,together:viewTogether,guide:viewGuide}[ui.tab]();
+  app.innerHTML=(['today','together'].includes(ui.tab)?safariNote():'')+{today:viewToday,log:viewLog,history:viewHistory,together:viewTogether,guide:viewGuide}[ui.tab]();
   if(ui.tab==='log'&&ui.logMode==='ex') renderExList();
   renderSessBar();
 }
@@ -941,9 +950,9 @@ function viewTogether(){
     <ol class="small" style="padding-left:20px;margin:0 0 14px"><li>Tap <b>Invite partner</b> and text the link.</li><li>They open it in Safari, tap Share → <b>Add to Home Screen</b>, and open the icon.</li><li>That's it. You're linked.</li></ol>
     <button class="btn" data-act="invite">${ic('heart')} ${S.pair?'Send the invite again':'Invite partner'}</button></div>
     <details><summary>${ic('list')} Already have Shift Fit and got an invite?</summary><div class="doc">
-      <p class="small muted">If the link opened in Safari instead of your home-screen app, paste it here.</p>
-      <input class="field" id="joinlink" placeholder="Paste the invite link" autocomplete="off" style="margin-bottom:10px">
-      <button class="btn secondary" data-act="join-paste">Join</button></div></details>`;
+      <p class="small muted">If the link opened in Safari instead of your home-screen app, copy it, then tap <b>Paste & join</b>.</p>
+      <input class="field" id="joinlink" placeholder="Invite link (or leave empty to paste)" autocomplete="off" style="margin-bottom:10px">
+      <button class="btn secondary" data-act="join-paste">Paste & join</button></div></details>`;
   const a=daysOf(p),b=daysOf(pr),both=new Set([...a].filter(d=>b.has(d)));
   const ts=streakOf(both),tb=bestOf(both);
   const t=today();
@@ -956,6 +965,9 @@ function viewTogether(){
   const ps=lastDay?daySum(pr,lastDay):null;
   const pm=pr.moods?.[today()]||pr.moods?.[lastDay];
   const pa=pr.active&&Date.now()-pr.active.start<6*3600e3?pr.active:null;
+  const moreDev=S.pair?`<details style="margin-top:14px"><summary>${ic('list')} Use Shift Fit on another phone or the home-screen app</summary><div class="doc">
+      <p class="small muted">Copy your link, open Shift Fit there, and paste it in <b>Together</b>. That copy takes over from this one.</p>
+      <button class="btn secondary" data-act="copy-link">${ic('check')} Copy my link</button></div></details>`:'';
   return `<div class="top"><div><h1>Together</h1><div class="sub">${S.pair?liveBadge():`${esc(pr.name)} last synced ${fmtAgo(pr.syncedAt)}`}</div></div></div>
   ${pa?`<div class="card livewo"><span class="pulse"></span><div class="grow"><b>${esc(pr.name)} is working out</b><div class="small muted">${esc(pa.name)} · ${durTxt(Date.now()-pa.start)} · ${pa.sets} set${pa.sets!==1?'s':''} done</div></div></div>`:''}
   <div class="together"><div>${ic('heart','',"width:30px;height:30px")}</div><div class="num">${ts}</div><div style="font-weight:600">day together streak</div>
@@ -969,7 +981,7 @@ function viewTogether(){
     ${statsHTML(ps,true)}${prListHTML(ps.prs)}</div>`:''}
   <div class="card weekplain"><h2>This week</h2><div class="mini-week">${head}${row(p)}${row(pr)}</div></div>
   <div class="card"><h2>${esc(pr.name)}'s recent workouts</h2>${recent.length?recent.map(l=>`<div class="small muted" style="margin-top:8px">${fmtDate(l.date)}</div>`+entryRow(l,pr,false)).join(''):'<div class="empty">Nothing yet.</div>'}</div>
-  ${S.pair?`<p class="small muted" style="text-align:center">Updates arrive within a few seconds while the app is open.</p>`
+  ${S.pair?`<p class="small muted" style="text-align:center">Updates arrive within a few seconds while the app is open.</p>${moreDev}`
     :`<div class="card"><h2>Go live</h2><p class="small muted" style="margin-top:-4px">You're linked with an old sync code. Send a live invite so updates happen automatically.</p><button class="btn" data-act="invite">${ic('heart')} Invite ${esc(pr.name)}</button></div>`}`;
 }
 
@@ -1721,7 +1733,9 @@ const ACT={
   restore:()=>$('#restore-file').click(),
   unlink:async()=>{if(!confirm(`Unlink ${partner()?.name||'your partner'}? Live updates stop on both phones. You can invite them again any time.`))return;await leavePair();if(S.partnerId)delete S.profiles[S.partnerId];S.partnerId=null;save();closeSheet();render();},
   invite:()=>invitePartner(),
-  'join-paste':()=>{const v=($('#joinlink')?.value||'').trim();const m=v.match(/join=([A-Za-z0-9_-]{20,64})/);joinPair(m?m[1]:v);if(S.pair)render();},
+  'safari-ok':()=>{sessionStorage.setItem('sf.safariok','1');render();},
+  'copy-link':async()=>{if(!S.pair)return;const l=inviteLink();try{await navigator.clipboard.writeText(l);toast('Link copied. Now open Shift Fit from your home screen','check');}catch(e){openSheet(`<div class="row between"><h2>Your link</h2></div><p class="small muted">Copy this, open Shift Fit from your home screen and paste it in Together:</p><textarea class="field" readonly>${esc(l)}</textarea>`);}},
+  'join-paste':async()=>{let v=($('#joinlink')?.value||'').trim();if(!v){try{v=(await navigator.clipboard.readText()||'').trim();}catch(e){}}if(!v)return toast('Copy the invite link first, then tap Paste & join');const m=v.match(/join=([A-Za-z0-9_-]{20,64})/);joinPair(m?m[1]:v);if(S.pair)render();},
   reset:()=>{if(!confirm('Erase all workouts and settings on this phone? This cannot be undone unless you have a backup.'))return;
     localStorage.removeItem(KEY);S=null;closeSheet();render();},
 };
