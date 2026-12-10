@@ -32,7 +32,7 @@ async function off(q, cc) {
       let k = m['energy-kcal_100g']; if (k == null && m['energy-kj_100g'] != null) k = m['energy-kj_100g'] / 4.184; if (k == null && m.energy_100g != null) k = m.energy_100g / 4.184;
       const name = String(p.product_name || p.generic_name || '').trim();
       if (k == null || !name) return null;
-      return { name, brand: cleanBrand(p.brands), code: p.code || '', local: cc ? 1 : 0, per: { kcal: n(k), p: n(m.proteins_100g), c: n(m.carbohydrates_100g), f: n(m.fat_100g) }, serving: n(p.serving_quantity), src: 'off' };
+      return { name, brand: cleanBrand(p.brands), code: p.code || '', local: cc ? 1 : 0, cty: cc || undefined, per: { kcal: n(k), p: n(m.proteins_100g), c: n(m.carbohydrates_100g), f: n(m.fat_100g) }, serving: n(p.serving_quantity), src: 'off' };
     }).filter(Boolean);
   } finally { t.done(); }
 }
@@ -65,14 +65,18 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   if (q.length < 2) { res.statusCode = 400; return res.end(JSON.stringify({ error: 'q too short' })); }
   const cc = String((req.query && req.query.cc) || '').toLowerCase();
-  const country = /^[a-z][a-z-]{1,30}$/.test(cc) ? cc : '';
-  const [a, b, c] = await Promise.allSettled([off(q), usda(q), country ? off(q, country) : Promise.resolve([])]);
+  // Up to two countries, e.g. cc=portugal,united-kingdom
+  const ctys = [...new Set(cc.split(',').filter(x => /^[a-z][a-z-]{1,30}$/.test(x)))].slice(0, 2);
+  const country = ctys.join(',');
+  const [a, b, ...cs] = await Promise.allSettled([off(q), usda(q), ...ctys.map(x => off(q, x))]);
   const offItems = a.status === 'fulfilled' ? a.value : [], usdaItems = b.status === 'fulfilled' ? b.value : [];
-  const localItems = c.status === 'fulfilled' ? c.value : [];
+  // Interleave the countries' results so each gets a fair share of the top 12.
+  const per = cs.map(c => c.status === 'fulfilled' ? c.value : []), localItems = [];
+  for (let i = 0; i < 25; i++) for (const l of per) if (l[i]) localItems.push(l[i]);
   // Interleave so both sources show near the top; drop exact duplicates.
   const seen = new Set(), items = [];
   // Products from the user's country first (up to 10), then the rest interleaved.
-  for (const x of localItems.slice(0, 10)) { const key = (x.name + '|' + x.brand).toLowerCase(); if (!seen.has(key)) { seen.add(key); items.push(x); } }
+  for (const x of localItems.slice(0, ctys.length > 1 ? 14 : 10)) { const key = (x.name + '|' + x.brand).toLowerCase(); if (!seen.has(key)) { seen.add(key); items.push(x); } }
   for (let i = 0; i < Math.max(offItems.length, usdaItems.length); i++) for (const x of [usdaItems[i], offItems[i]]) {
     if (!x) continue; const key = (x.name + '|' + x.brand).toLowerCase(); if (seen.has(key)) continue; seen.add(key); items.push(x);
   }
