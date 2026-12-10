@@ -143,6 +143,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
   padding:8px 16px calc(env(safe-area-inset-bottom) + 18px)}
 .sheet.open{transform:none}
+.sheet.tall{height:min(92vh,760px)}
+.sheet.kb{border-radius:18px 18px 0 0;padding-bottom:12px}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .rcode{font:700 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:14px 8px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);user-select:all;-webkit-user-select:all}
 .seg5 button{font-size:13px;padding-left:2px;padding-right:2px;min-width:0}
@@ -399,6 +401,20 @@ body.wo-open{overflow:hidden}
 .prev{font-size:12px;color:var(--muted);text-align:center;line-height:1.15;min-height:36px;overflow:hidden}
 .wo-row input,.wo-row select{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;font-size:16px;font-weight:600;outline:none;padding:0;-webkit-appearance:none;appearance:none;min-width:0}
 .wo-row input:focus{border-color:var(--brand)}
+.numcell{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600;padding:0;font-variant-numeric:tabular-nums}
+.numcell.ph{color:var(--muted);font-weight:500}.numcell.on{border-color:var(--ink)}
+.setpad{margin:4px 0 10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.spr{display:grid;grid-template-columns:44px 64px 1fr 64px;gap:8px;align-items:center;margin-bottom:8px}
+.splab{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.spb{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700}
+.spb:active{transform:scale(.96)}
+.spr input{height:48px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;font-size:22px;font-weight:800;outline:none;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+.spr input:focus{border-color:var(--ink)}
+.rpechips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.rpechips button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;padding:0}
+.rpechips button.on{border-color:transparent}
+.btn.sm{min-height:40px;height:40px;font-size:15px;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.rpechips-l{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;font-size:11px;color:var(--muted);margin-top:4px;padding:0 2px}
 .wo-row select{text-align-last:center;font-size:15px}
 .chk{height:36px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
 .wo-row.setok .chk{background:#22c55e;border-color:#22c55e;color:#fff}
@@ -549,7 +565,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v16';sfStep('script');
+window.SF_VER='v17';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -863,7 +879,7 @@ function fmtDate(s){
   if(s===shiftD(today(),-1)) return 'Yesterday';
   return parseD(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 }
-const num = v=>{const n=parseFloat(v);return isFinite(n)?n:0;};
+const num = v=>{const n=parseFloat(typeof v==='string'?v.replace(',','.'):v);return isFinite(n)?n:0;};
 
 /* ============ State ============ */
 const KEY='shiftfit.v1';
@@ -881,7 +897,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(
    Each phone backs up all of its data (encrypted on the phone with the code) a few seconds after any change.
    Enter the code on a new phone, the home-screen app or Safari to get everything back. */
 const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const newRestoreCode=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,x=>CODE_ABC[x&31]).join('');};
+function newRestoreCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,x=>A[x&31]).join('');}
 const fmtCode=c=>(c||'').match(/.{1,4}/g)?.join('-')||'';
 const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const BK={timer:null,last:'',busy:false};
@@ -1390,7 +1406,7 @@ function measSheetHTML(m){
   m=m||{date:today()};
   return `<div class="row between"><h2>${m.id?'Edit':'Log'} measurements</h2></div>
   <div class="lab">Date</div><input class="field" type="date" id="meas-date" value="${m.date}" max="${today()}" style="margin-bottom:12px">
-  <div class="measgrid">${MEAS.map(([k,n,u])=>`<label><span class="lab">${n} (${u()})</span><input class="field" type="number" inputmode="decimal" step="0.1" id="meas-${k}" value="${esc(m[k]??'')}" placeholder="–"></label>`).join('')}</div>
+  <div class="measgrid">${MEAS.map(([k,n,u])=>`<label><span class="lab">${n} (${u()})</span><input class="field" type="text" inputmode="decimal" autocomplete="off" step="0.1" id="meas-${k}" value="${esc(m[k]??'')}" placeholder="–"></label>`).join('')}</div>
   <p class="small muted">Fill in only what you measured.</p>
   <button class="btn" data-act="meas-save" data-id="${m.id||''}">Save</button>
   ${m.id?`<button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="meas-del" data-id="${m.id}">Delete this entry</button>`:''}`;
@@ -1440,7 +1456,179 @@ Olive oil|884|0|0|100|14
 Butter|717|0.9|0.1|81|14
 Honey|304|0.3|82.4|0|21
 Dark chocolate 70–85%|598|7.8|45.9|42.6|20
-Orange juice|45|0.7|10.4|0.2|248`.split('\n').map(r=>{const [n,k,pp,c,f,g]=r.split('|');return {name:n,per:{kcal:+k,p:+pp,c:+c,f:+f},serving:+g,src:'usda'};});
+Orange juice|45|0.7|10.4|0.2|248
+Chicken thigh, skinless, cooked|209|26|0|10.9|120
+Chicken wings, cooked|254|24|0|16.9|100
+Turkey breast, cooked|135|30|0|1|120
+Turkey mince, cooked|203|27|0|10|100
+Beef steak, sirloin, cooked|206|29|0|9|150
+Beef mince 80/20, cooked|254|26|0|17|100
+Pork chop, cooked|231|27|0|13|150
+Pork loin, roasted|242|27|0|14|120
+Bacon, cooked (1 rasher ≈ 8 g)|541|37|1.4|42|16
+Ham, sliced|145|21|1.5|6|30
+Sausage, pork, cooked|301|19|1.5|24|50
+Lamb, cooked|294|25|0|21|120
+Goat meat, cooked|143|27|0|3|120
+Liver, beef, cooked|191|29|5|5.3|100
+Shrimp / prawns, cooked|99|24|0.2|0.3|100
+Cod, cooked|105|23|0|0.9|150
+Tilapia, cooked|128|26|0|2.7|150
+Mackerel, cooked|262|24|0|18|120
+Sardines, canned in oil|208|25|0|11|90
+Salted cod (bacalhau), soaked & cooked|136|30|0|1|150
+Octopus, cooked|164|30|4.4|2.1|150
+Squid, cooked|175|18|7.8|7.5|100
+Tempeh|192|20|7.6|11|100
+Seitan|370|75|14|1.9|100
+Edamame|121|12|8.9|5.2|100
+Quark, low-fat|67|12|4|0.2|150
+Skyr, plain|63|11|4|0.2|150
+Yogurt, plain whole|61|3.5|4.7|3.3|150
+Kefir|41|3.4|4.5|1|250
+Mozzarella|280|28|3.1|17|30
+Feta|264|14|4.1|21|30
+Parmesan|431|38|4.1|29|10
+Cream cheese|342|6|4.1|34|30
+Milk, skimmed|34|3.4|5|0.1|250
+Oat milk|46|1|6.7|1.5|250
+Almond milk, unsweetened|15|0.6|0.3|1.2|250
+Soy milk|54|3.3|6|1.8|250
+Casein protein powder|360|80|8|1.5|33
+Protein bar|370|30|40|10|60
+Couscous, cooked|112|3.8|23|0.2|150
+Quinoa, cooked|120|4.4|21|1.9|150
+Bulgur, cooked|83|3.1|19|0.2|150
+Basmati rice, cooked|121|3.5|25|0.4|150
+Jasmine rice, cooked|129|2.7|28|0.3|150
+Noodles, egg, cooked|138|4.5|25|2.1|150
+Rice noodles, cooked|108|1.8|24|0.2|150
+Spaghetti, wholewheat, cooked|149|6|30|1.7|150
+Bagel|257|10|50|1.6|100
+Tortilla wrap, flour|310|8.3|52|7.5|60
+Pitta bread|275|9.1|56|1.2|60
+Croissant|406|8.2|46|21|60
+Granola|471|10|64|20|50
+Cornflakes|357|7.5|84|0.4|30
+Weetabix (1 biscuit ≈ 19 g)|362|12|69|2|38
+Rice cakes|387|8|82|2.8|9
+Crackers|430|9|70|12|25
+Popcorn, air-popped|387|13|78|4.5|25
+Potato, baked with skin|93|2.5|21|0.1|200
+Mashed potato|113|2|16|4.2|200
+Chips / fries, oven|196|3|29|7.5|150
+Crisps / potato chips|536|7|53|35|25
+Corn on the cob|96|3.4|21|1.5|150
+Peas, green, cooked|84|5.4|16|0.2|80
+Green beans, cooked|35|1.9|7.9|0.3|80
+Carrots, raw|41|0.9|10|0.2|80
+Cucumber|15|0.7|3.6|0.1|100
+Tomato|18|0.9|3.9|0.2|120
+Bell pepper|26|1|6|0.3|120
+Onion|40|1.1|9.3|0.1|80
+Mushrooms, cooked|28|2.2|5.3|0.5|80
+Cauliflower, cooked|23|1.8|4.1|0.5|80
+Kale, raw|49|4.3|8.8|0.9|60
+Cabbage, cooked|23|1.3|5.5|0.1|80
+Zucchini / courgette, cooked|17|1.2|3.1|0.3|100
+Okra, cooked|22|1.9|4.5|0.2|80
+Pumpkin, cooked|20|0.7|4.9|0.1|100
+Grapes|69|0.7|18|0.2|80
+Mango|60|0.8|15|0.4|150
+Pineapple|50|0.5|13|0.1|150
+Watermelon|30|0.6|7.6|0.2|250
+Pear|57|0.4|15|0.1|170
+Kiwi|61|1.1|15|0.5|75
+Peach|39|0.9|9.5|0.3|150
+Raspberries|52|1.2|12|0.7|80
+Dates, dried|282|2.5|75|0.4|24
+Raisins|299|3.1|79|0.5|30
+Pawpaw / papaya|43|0.5|11|0.3|150
+Cashews|553|18|30|44|30
+Walnuts|654|15|14|65|30
+Peanuts|567|26|16|49|30
+Mixed nuts|607|20|21|54|30
+Chia seeds|486|17|42|31|15
+Pumpkin seeds|559|30|11|49|30
+Almond butter|614|21|19|56|16
+Nutella / chocolate spread|539|6.3|58|31|15
+Jam|278|0.4|69|0.1|20
+Sugar|387|0|100|0|5
+Mayonnaise|680|1|0.6|75|15
+Ketchup|101|1|27|0.1|15
+Vegetable oil|884|0|0|100|14
+Coconut oil|862|0|0|100|14
+Milk chocolate|535|7.6|59|30|25
+Ice cream, vanilla|207|3.5|24|11|70
+Cookie / biscuit|488|5|65|23|15
+Doughnut|452|5|51|25|60
+Muffin, blueberry|377|4.4|54|16|110
+Cake, sponge|297|5|58|4.3|60
+Pizza, cheese|266|11|33|10|110
+Burger with bun|250|13|24|11|220
+Chicken nuggets|296|15|18|18|100
+Kebab / shawarma wrap|220|12|22|9|300
+Sushi, salmon nigiri|150|6.5|24|2.5|35
+Lasagne|135|8|12|6|300
+Spaghetti bolognese|135|7|15|5|350
+Chicken curry|150|13|5|9|300
+Fried rice (Chinese)|163|6|25|4|300
+Burrito|206|8|24|9|300
+Caesar salad with chicken|180|12|6|12|250
+Soup, vegetable|30|1|5|0.6|300
+Coca-Cola / soft drink|42|0|10.6|0|330
+Diet soft drink|0|0|0|0|330
+Beer|43|0.5|3.6|0|330
+Wine, red|85|0.1|2.6|0|150
+Coffee with milk (latte)|56|3.4|5|2.3|300
+Cappuccino|40|2.4|3.6|1.7|200
+Sports drink|26|0|6.4|0|500
+Smoothie, fruit|60|0.6|14|0.2|250
+Jollof rice|175|3|30|4.5|300
+Nigerian fried rice|180|4|29|5.5|300
+Egusi soup|210|11|5|17|250
+Efo riro (spinach stew)|130|7|5|9.5|200
+Ogbono soup|180|9|6|14|250
+Okra soup (Nigerian)|95|7|5|5.5|250
+Pepper soup, goat|75|10|2|3|350
+Banga / palm nut soup|200|8|5|17|250
+Eba (garri)|160|0.8|38|0.3|250
+Pounded yam|118|1.5|28|0.2|250
+Amala|120|1.3|28|0.2|250
+Fufu (cassava)|160|0.6|38|0.3|250
+Semo / semolina swallow|130|4|27|0.4|250
+Garri, dry (soaked)|360|1.2|87|0.5|50
+Yam, boiled|118|1.5|28|0.2|200
+Yam porridge (asaro)|140|2|24|4.5|300
+Fried plantain (dodo)|240|1.5|36|11|120
+Plantain, roasted (boli)|135|1.4|33|0.4|150
+Moi moi|150|8|14|7|150
+Akara (bean fritters)|270|11|20|16|30
+Beans porridge (ewa)|140|7|19|4|300
+Ewa agoyin with sauce|180|7|18|9|300
+Suya (beef)|250|30|5|12|100
+Puff puff|340|5|45|16|25
+Chin chin|480|7|62|23|30
+Meat pie (Nigerian)|300|8|32|16|120
+Gizdodo|210|12|18|11|200
+Ofada rice, cooked|130|2.9|28|0.6|200
+Ayamase / ofada stew|220|10|5|18|150
+Tomato stew (Nigerian)|120|2|7|9.5|100
+Indomie noodles, cooked|190|4|25|8|250
+Agege bread|280|8|55|3|60
+Zobo drink|40|0|10|0|300
+Kunu|60|1|13|0.5|300
+Malt drink|60|0.3|15|0|330
+Pastel de nata|300|5|38|14|60
+Francesinha|230|13|13|14|500
+Bifana (pork sandwich)|240|15|24|9|180
+Caldo verde|55|2|6|2.5|300
+Arroz de pato|190|11|20|7|300
+Bacalhau à Brás|180|10|12|10|300
+Frango piri-piri|210|26|1|11|250
+Broa (corn bread)|240|6|48|2.5|60
+Prego no pão|260|15|28|9|180
+Sopa de legumes|35|1.2|5|1|300`.split('\n').map(r=>{const [n,k,pp,c,f,g]=r.split('|');return {name:n,per:{kcal:+k,p:+pp,c:+c,f:+f},serving:+g,src:'usda'};});
 const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
 const foodDay=(d,p=me())=>(p?.food||{})[d]||[];
 function foodTot(d,p=me()){return foodDay(d,p).reduce((a,e)=>({kcal:a.kcal+num(e.kcal),p:a.p+num(e.p),c:a.c+num(e.c),f:a.f+num(e.f)}),{kcal:0,p:0,c:0,f:0});}
@@ -1469,7 +1657,7 @@ function viewFood(){
     return `<div class="card"><div class="row between"><h2 style="margin:0">${n}</h2><span class="small muted">${r0(k)} kcal</span></div>
       ${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}
       ${mine?`<button class="addset tap" style="margin-top:8px" data-act="food-add" data-m="${m}">${ic('plus')} Add to ${n.toLowerCase()}</button>`:''}</div>`;}).join('')}
-  <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> (open database) and USDA averages. Values are estimates. ${pr?`Your food log and goals are shared with ${esc(pr.name)}.`:'Once you link with your partner, you can see each other\'s food.'}</p>`;
+  <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> and <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" style="color:inherit">USDA FoodData Central</a> (open databases). Values are estimates. ${pr?`Your food log and goals are shared with ${esc(pr.name)}.`:'Once you link with your partner, you can see each other\'s food.'}</p>`;
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
 function foodAddHTML(){
@@ -1481,45 +1669,54 @@ function foodAddHTML(){
 let fSearchT=null,fSeq=0;
 function renderFoodResults(){
   const el=$('#fres');if(!el)return;const q=($('#fq')?.value||'').trim().toLowerCase();
-  const rec=(S.foodRecent||[]),loc=FOOD_DB.filter(x=>!q||x.name.toLowerCase().includes(q));
-  const recM=rec.filter(x=>!q||(x.name+' '+(x.brand||'')).toLowerCase().includes(q));
+  const ws=q.split(/\s+/).filter(Boolean),hit=t=>{t=t.toLowerCase();return ws.every(w=>t.includes(w));};
+  const rec=(S.foodRecent||[]),loc=FOOD_DB.filter(x=>!q||hit(x.name)).sort((a,b)=>q?(a.name.toLowerCase().startsWith(ws[0])?0:1)-(b.name.toLowerCase().startsWith(ws[0])?0:1):0);
+  const recM=rec.filter(x=>!q||hit(x.name+' '+(x.brand||'')));
   ui.fres=[...recM.slice(0,8),...loc.slice(0,q?20:12)];
   const row=(x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${x.brand?esc(x.brand)+' · ':''}${r0(x.per.kcal)} kcal / 100 g · P ${r1(x.per.p)}</div></div>${ic('plus')}</button>`;
   let h='';if(recM.length)h+=`<div class="lab" style="margin-top:6px">Recent</div>`+recM.slice(0,8).map((x,i)=>row(x,i)).join('');
   if(loc.length)h+=`<div class="lab" style="margin-top:10px">Common foods</div>`+loc.slice(0,q?20:12).map((x,i)=>row(x,i+Math.min(8,recM.length))).join('');
-  h+=`<div id="foff">${q.length>=3?'<p class="small muted" style="margin:12px 0">Searching Open Food Facts…</p>':q?'':'<p class="small muted" style="margin:12px 0">Type at least 3 letters to search packaged foods too.</p>'}</div>`;
+  h+=`<div id="foff">${q.length>=3?'<p class="small muted" style="margin:12px 0">Searching food databases…</p>':q?'':'<p class="small muted" style="margin:12px 0">Type at least 3 letters to search thousands more foods (USDA and Open Food Facts).</p>'}</div>`;
   el.innerHTML=h||'<div class="empty">No matches.</div>';
-  clearTimeout(fSearchT);if(q.length>=3)fSearchT=setTimeout(()=>offSearch(q),650);
+  clearTimeout(fSearchT);if(q.length>=3)fSearchT=setTimeout(()=>offSearch(q),450);
 }
 function offItem(pr){const n=pr.nutriments||{};let k=n['energy-kcal_100g'];if(k==null&&n.energy_100g!=null)k=n.energy_100g/4.184;if(k==null)return null;
   return {name:(pr.product_name||pr.generic_name||'Unnamed product').trim(),brand:(pr.brands||'').split(',')[0].trim(),code:pr.code||'',per:{kcal:num(k),p:num(n.proteins_100g),c:num(n.carbohydrates_100g),f:num(n.fat_100g)},serving:num(pr.serving_quantity)||0,src:'off'};}
+const fetchT=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t));};
+async function foodRemote(q){
+  try{const r=await fetchT('api/food?q='+encodeURIComponent(q),7000);if(r.ok){const j=await r.json();if(j.items)return j.items;}}catch(e){}
+  // Server search unavailable: ask Open Food Facts directly.
+  const r=await fetchT(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=25&fields=code,product_name,generic_name,brands,nutriments,serving_quantity`,7000);
+  if(!r.ok)throw new Error('off '+r.status);const j=await r.json();
+  return (j.hits||[]).map(p=>offItem({...p,brands:Array.isArray(p.brands)?String(p.brands[0]||'').replace(/^[a-z]{2}:/,'').replace(/-/g,' '):p.brands})).filter(Boolean);
+}
 async function offSearch(q){
   const my=++fSeq,box=$('#foff');if(!box)return;
-  try{const r=await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=code,product_name,generic_name,brands,nutriments,serving_quantity`);
-    const j=await r.json();if(my!==fSeq||!$('#foff'))return;
-    const list=(j.products||[]).map(offItem).filter(Boolean).filter(x=>x.name);
+  try{const list0=await foodRemote(q);if(my!==fSeq||!$('#foff'))return;
+    const have=new Set(ui.fres.map(x=>(x.name+'|'+(x.brand||'')).toLowerCase()));
+    const list=list0.filter(x=>x&&x.name&&x.per&&!have.has((x.name+'|'+(x.brand||'')).toLowerCase()));
     const base=ui.fres.length;ui.fres=ui.fres.concat(list);
-    $('#foff').innerHTML=list.length?`<div class="lab" style="margin-top:10px">Packaged foods · Open Food Facts</div>`+list.map((x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${base+i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${x.brand?esc(x.brand)+' · ':''}${r0(x.per.kcal)} kcal / 100 g · P ${r1(x.per.p)}</div></div>${ic('plus')}</button>`).join(''):'<p class="small muted" style="margin:12px 0">No packaged foods found. Try fewer words, or scan the barcode.</p>';
-  }catch(e){if($('#foff'))$('#foff').innerHTML='<p class="small muted" style="margin:12px 0">Packaged-food search needs a connection. Common foods and recents still work.</p>';}
+    $('#foff').innerHTML=list.length?`<div class="lab" style="margin-top:10px">More foods · USDA &amp; Open Food Facts</div>`+list.map((x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${base+i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${x.brand?esc(x.brand)+' · ':''}${r0(x.per.kcal)} kcal / 100 g · P ${r1(x.per.p)}</div></div>${ic('plus')}</button>`).join(''):'<p class="small muted" style="margin:12px 0">Nothing more found. Try fewer or different words, scan the barcode, or enter it manually.</p>';
+  }catch(e){if(my===fSeq&&$('#foff'))$('#foff').innerHTML=`<p class="small muted" style="margin:12px 0">${navigator.onLine===false?"You're offline, so only common foods and recents are shown.":"The food databases didn't answer in time. Common foods and recents still work."} <button class="x" style="color:var(--ink);font-weight:700" data-act="food-retry">Try again</button></p>`;}
 }
 function portionHTML(x,e){
   const g=e?.g??(x.serving||100);ui.fitem=x;ui.fmeal=e?.meal||ui.fmeal||defMeal();
   const chips=[...new Set([x.serving,100,x.serving?x.serving*2:200].filter(Boolean))];
   return `<div class="row between"><h2>${esc(x.name)}</h2></div>${x.brand?`<p class="small muted" style="margin:-6px 0 10px">${esc(x.brand)}</p>`:''}
-  <div class="lab">Amount (grams)</div><input class="field" type="number" inputmode="decimal" id="pg" value="${r1(g)}" style="font-size:22px;font-weight:700;text-align:center">
+  <div class="lab">Amount (grams)</div><input class="field" type="text" inputmode="decimal" autocomplete="off" id="pg" value="${r1(g)}" style="font-size:22px;font-weight:700;text-align:center">
   <div class="wrapchips" style="margin:8px 0 12px">${chips.map(c=>`<button class="chip" style="box-shadow:none" data-act="food-g" data-g="${c}">${c===x.serving?`1 serving (${c} g)`:`${c} g`}</button>`).join('')}</div>
   <div class="stats tight" id="ptot" style="grid-template-columns:repeat(4,minmax(0,1fr))">${portionTot(x,g)}</div>
   <div class="lab" style="margin-top:12px">Meal</div><div class="seg">${MEALS.map(([m,n])=>`<button class="${ui.fmeal===m?'on':''}" data-act="food-meal" data-m="${m}">${n}</button>`).join('')}</div>
   <button class="btn" data-act="food-save" data-id="${e?.id||''}">${e?'Save changes':'Add'}</button>
   ${e?`<button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="food-del" data-id="${e.id}">Remove</button>`:''}
-  <p class="small muted" style="margin-top:10px">${x.src==='off'?'Nutrition from Open Food Facts'+(x.code?` · barcode ${esc(x.code)}`:''):x.src==='usda'?'USDA average values':'Your own entry'}. Per 100 g: ${r0(x.per.kcal)} kcal · P ${r1(x.per.p)} · C ${r1(x.per.c)} · F ${r1(x.per.f)}</p>`;
+  <p class="small muted" style="margin-top:10px">${x.src==='off'?'Nutrition from Open Food Facts'+(x.code?` · barcode ${esc(x.code)}`:''):x.src==='usda'?'USDA FoodData Central / typical values':'Your own entry'}. Per 100 g: ${r0(x.per.kcal)} kcal · P ${r1(x.per.p)} · C ${r1(x.per.c)} · F ${r1(x.per.f)}</p>`;
 }
 function portionTot(x,g){const k=num(g)/100;return [[r0(x.per.kcal*k),'kcal'],[r1(x.per.p*k),'protein g'],[r1(x.per.c*k),'carbs g'],[r1(x.per.f*k),'fat g']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');}
 function manualHTML(code,e){
   return `<div class="row between"><h2>${e?'Edit food':'Enter manually'}</h2></div>
   ${code?`<p class="small muted">Barcode ${esc(code)} isn't in Open Food Facts yet. Add the numbers from the label.</p>`:''}
   <div class="lab">Name</div><input class="field" id="fm-name" value="${esc(e?.name||'')}" placeholder="e.g. Jollof rice, 1 plate" style="margin-bottom:10px">
-  <div class="measgrid">${[['kcal','Calories (kcal)'],['p','Protein (g)'],['c','Carbs (g)'],['f','Fat (g)']].map(([k,n])=>`<label><span class="lab">${n}</span><input class="field" type="number" inputmode="decimal" id="fm-${k}" value="${esc(e?.[k]??'')}" placeholder="0"></label>`).join('')}</div>
+  <div class="measgrid">${[['kcal','Calories (kcal)'],['p','Protein (g)'],['c','Carbs (g)'],['f','Fat (g)']].map(([k,n])=>`<label><span class="lab">${n}</span><input class="field" type="text" inputmode="decimal" autocomplete="off" id="fm-${k}" value="${esc(e?.[k]??'')}" placeholder="0"></label>`).join('')}</div>
   <div class="lab" style="margin-top:4px">Meal</div><div class="seg">${MEALS.map(([m,n])=>`<button class="${(ui.fmeal||defMeal())===m?'on':''}" data-act="food-meal" data-m="${m}">${n}</button>`).join('')}</div>
   <button class="btn" data-act="food-msave" data-id="${e?.id||''}" data-code="${esc(code||'')}">${e?'Save changes':'Add'}</button>
   ${e?`<button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="food-del" data-id="${e.id}">Remove</button>`:''}`;
@@ -1946,8 +2143,15 @@ function viewGuide(){
 /* ============ Sheets ============ */
 // The sheet has a video slot (#sv) that survives re-renders of the body (#sb), so tapping steppers never restarts a playing video.
 let sheetT;
-function openSheet(html,video=''){clearTimeout(sheetT);const s=$('#sheet');s.innerHTML=`<div class="sheet-bar"><button class="sheet-x tap" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="grab"></div><div id="sv">${video}</div><div id="sb">${html}</div>`;s.scrollTop=0;s.classList.add('open');$('#scrim').classList.add('open');}
-function closeSheet(){ui.rest=null;const s=$("#sheet");s.classList.remove('open');$('#scrim').classList.remove('open');draft=null;sheetT=setTimeout(()=>{if(!s.classList.contains('open'))s.innerHTML='';},320);}
+function openSheet(html,video=''){clearTimeout(sheetT);const s=$('#sheet');s.innerHTML=`<div class="sheet-bar"><button class="sheet-x tap" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="grab"></div><div id="sv">${video}</div><div id="sb">${html}</div>`;s.scrollTop=0;s.classList.remove('tall');s.classList.add('open');$('#scrim').classList.add('open');fitSheetToKeyboard();}
+/* iPhone keyboard: keep the sheet (and the field being typed in) above the keyboard */
+function fitSheetToKeyboard(){const vv=window.visualViewport,s=$('#sheet');if(!vv||!s)return;const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));const on=kb>80&&s.classList.contains('open');
+  s.classList.toggle('kb',on);s.style.bottom=on?kb+'px':'';s.style.maxHeight=on?(vv.height-8)+'px':'';s.style.height=on&&s.classList.contains('tall')?(vv.height-8)+'px':'';
+  if(on){const f=document.activeElement;if(f&&s.contains(f)&&/INPUT|TEXTAREA/.test(f.tagName)){const r=f.getBoundingClientRect(),sr=s.getBoundingClientRect();if(r.top<sr.top+8||r.bottom>sr.bottom-8)s.scrollTop+=r.top-sr.top-60;}}}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitSheetToKeyboard);visualViewport.addEventListener('scroll',fitSheetToKeyboard);}
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#sheet'))setTimeout(fitSheetToKeyboard,350);});
+document.addEventListener('focusout',()=>setTimeout(fitSheetToKeyboard,350));
+function closeSheet(){ui.rest=null;const s=$("#sheet");if(s.contains(document.activeElement))document.activeElement.blur();s.classList.remove('open','kb');s.style.bottom=s.style.maxHeight=s.style.height='';$('#scrim').classList.remove('open');draft=null;sheetT=setTimeout(()=>{if(!s.classList.contains('open'))s.innerHTML='';},320);}
 function updateSheet(html){const s=$('#sheet'),y=s.scrollTop;const b=$('#sb');if(b)b.innerHTML=html;s.scrollTop=y;}
 function setVideo(html){const v=$('#sv');if(v){v.innerHTML=html;$('#sheet').scrollTo({top:0,behavior:'smooth'});}}
 
@@ -2125,7 +2329,7 @@ function rtEditHTML(){
       <button class="iconbtn sm" data-act="rt-move" data-i="${i}" data-d="-1" aria-label="Move up">${ic('up')}</button><button class="iconbtn sm" data-act="rt-move" data-i="${i}" data-d="1" aria-label="Move down">${ic('down')}</button><button class="iconbtn sm" style="color:var(--accent)" data-act="rt-rmex" data-i="${i}" aria-label="Remove">${ic('trash')}</button></div>
       <label class="small muted row" style="gap:8px;margin:8px 0">${ic('timer')} Rest <select class="field" style="width:auto;padding:6px 10px" data-rt="rest" data-i="${i}">${REST_STEPS.map(t=>`<option value="${t}" ${(+it.rest||0)===t?'selected':''}>${fmtRest(t)}</option>`).join('')}</select></label>
       <div class="wo-grid" style="grid-template-columns:34px repeat(${f.length},1fr) 34px"><div class="wo-head">Set</div>${f.map(([,l])=>`<div class="wo-head">${l}</div>`).join('')}<div></div>
-      ${it.sets.map((x,j)=>`<div class="setno">${j+1}</div>${f.map(([k])=>`<div class="wo-row" style="padding:0"><input type="number" inputmode="decimal" data-rt="${k}" data-i="${i}" data-j="${j}" value="${esc(x[k]??'')}" placeholder="–"></div>`).join('')}<button class="x" data-act="rt-rmset" data-i="${i}" data-j="${j}" aria-label="Remove set">${ic('x')}</button>`).join('')}</div>
+      ${it.sets.map((x,j)=>`<div class="setno">${j+1}</div>${f.map(([k])=>`<div class="wo-row" style="padding:0"><input type="text" inputmode="decimal" autocomplete="off" data-rt="${k}" data-i="${i}" data-j="${j}" value="${esc(x[k]??'')}" placeholder="–"></div>`).join('')}<button class="x" data-act="rt-rmset" data-i="${i}" data-j="${j}" aria-label="Remove set">${ic('x')}</button>`).join('')}</div>
       <button class="btn ghost" data-act="rt-addset" data-i="${i}">${ic('plus')} Add set</button></div>`;}).join('')}
   <button class="btn secondary" data-act="rt-addex" style="margin-bottom:10px">${ic('plus')} Add exercise</button>
   ${r.id?`<button class="btn danger" data-act="rt-del" data-id="${r.id}">Delete routine</button>`:''}`;
@@ -2174,12 +2378,23 @@ function woItemHTML(it,i){
   ${it.sets.map((x,j)=>{const pv=prevSet(it.ex,j);return `<div class="swipe" data-i="${i}" data-j="${j}"><div class="swipe-bg"><span>${ic('trash')} Delete</span><span>Delete ${ic('trash')}</span></div><div class="wo-grid wo-row ${cls} ${x.done?'setok':''}">
     <button class="setno tap" data-act="wo-rmset" data-i="${i}" data-j="${j}" aria-label="Remove set ${j+1}">${j+1}</button>
     <button class="prev tap" data-act="wo-prev" data-i="${i}" data-j="${j}" aria-label="Copy previous">${esc(prevTxt(ex,pv))}</button>
-    ${f.map(([k])=>`<input type="number" inputmode="decimal" data-wo="${k}" data-i="${i}" data-j="${j}" value="${esc(x[k]??'')}" placeholder="${esc(pv?.[k]??'')}">`).join('')}
+    ${f.map(([k,l])=>`<button class="numcell tap ${ui.rpe===i+'-'+j?'on':''} ${x[k]===''||x[k]==null?'ph':''}" data-act="wo-rpe" data-i="${i}" data-j="${j}" data-f="${k}" aria-label="${l} for set ${j+1}">${esc(x[k]!==''&&x[k]!=null?x[k]:(it.sets[j-1]?.[k]!==''&&it.sets[j-1]?.[k]!=null?it.sets[j-1][k]:(pv?.[k]??'–')))}</button>`).join('')}
     <button class="rpebtn tap" data-act="wo-rpe" data-i="${i}" data-j="${j}" aria-label="Difficulty (RPE)" style="${rpeStyle(+x.diff)}">${x.diff||'–'}</button>
     <button class="chk tap" data-act="wo-done" data-i="${i}" data-j="${j}" aria-label="Set done">${ic('check')}</button></div></div>
-    ${ui.rpe===i+'-'+j?`<div class="rpe-pane">${rpeSlider(`data-wo="diff" data-i="${i}" data-j="${j}"`,x.diff)}<div class="row between" style="margin-top:4px"><button class="x" data-act="wo-rpe-clear" data-i="${i}" data-j="${j}">Clear</button><button class="x" style="color:var(--ink);font-weight:700" data-act="wo-rpe" data-i="${i}" data-j="${j}">Done</button></div></div>`:''}`;}).join('')}
+    ${ui.rpe===i+'-'+j?setPadHTML(ex,f,x,i,j):''}`;}).join('')}
   <button class="addset tap" data-act="wo-addset" data-i="${i}">${ic('plus')} Add Set</button></div>`;
 }
+const padStep=(ex,k)=>k==='w'?(wU(ex)==='kg'?2.5:5):k==='reps'?1:k==='sec'?5:k==='min'?1:k==='dist'?0.1:1;
+function setPadHTML(ex,f,x,i,j){const D=`data-i="${i}" data-j="${j}"`;
+  return `<div class="setpad">${f.map(([k,l])=>{const st=padStep(ex,k);return `<div class="spr"><span class="splab">${l}</span>
+    <button class="spb tap" data-act="pad-step" ${D} data-k="${k}" data-d="${-st}" aria-label="Minus ${st}">−${st}</button>
+    <input type="text" inputmode="${k==='w'||k==='dist'?'decimal':'numeric'}" autocomplete="off" data-wo="${k}" ${D} value="${esc(x[k]??'')}" aria-label="${l}">
+    <button class="spb tap" data-act="pad-step" ${D} data-k="${k}" data-d="${st}" aria-label="Plus ${st}">+${st}</button></div>`;}).join('')}
+    <div class="splab" style="margin:12px 0 6px">How hard was it? <span class="muted" style="font-weight:500">Tap a number to finish the set</span></div>
+    <div class="rpechips">${Array.from({length:10},(_,k)=>k+1).map(v=>`<button class="tap ${+x.diff===v?'on':''}" data-act="pad-rpe" ${D} data-v="${v}" style="${+x.diff===v?rpeStyle(v):''}">${v}</button>`).join('')}</div>
+    <div class="rpechips-l"><span style="grid-column:1/4">Easy</span><span style="grid-column:7/9;text-align:center">Hard</span><span style="grid-column:9/11;text-align:right">All-out</span></div>
+    <div class="row between" style="margin-top:10px;gap:8px">${x.diff?`<button class="x" data-act="wo-rpe-clear" ${D}>Clear RPE</button>`:'<span></span>'}
+      <button class="btn sm" style="width:auto;padding:0 18px" data-act="pad-done" ${D}>${ic('check')} ${x.done?'Close':'Done, no RPE'}</button></div></div>`;}
 function renderWorkout(){
   const w=$('#wo'),a=me().active;if(!w||!a)return;const y=w.scrollTop;const st=woStats(a);
   w.innerHTML=`<div class="wo-top"><button class="iconbtn" data-act="wo-min" aria-label="Minimize">${ic('down')}</button>
@@ -2231,7 +2446,7 @@ function diffPickerOld(i,val){
 }
 function stepper(i,f,val,step,unit){
   return `<div class="stepper"><button data-act="step" data-i="${i}" data-f="${f}" data-d="${-step}" aria-label="Less">−</button>
-    <input type="number" inputmode="${f==='w'||f==='dist'?'decimal':'numeric'}" data-bind="${f}" data-i="${i}" value="${esc(val)}" placeholder="0">${unit?`<span class="unit">${unit}</span>`:''}
+    <input type="text" inputmode="${f==='w'||f==='dist'?'decimal':'numeric'}" autocomplete="off" data-bind="${f}" data-i="${i}" value="${esc(val)}" placeholder="0">${unit?`<span class="unit">${unit}</span>`:''}
     <button data-act="step" data-i="${i}" data-f="${f}" data-d="${step}" aria-label="More">+</button></div>`;
 }
 function loggerHTML(){
@@ -2583,7 +2798,16 @@ const ACT={
   discard:()=>{if(!confirm('Discard this workout? Ticked sets will not be saved.'))return;me().active=null;ui.rest=null;save();closeSheet();closeWorkout();render();},
   'wo-open':()=>openWorkout(),
   'wo-min':()=>closeWorkout(),
-  'wo-rpe':d=>{const k=d.i+'-'+d.j;ui.rpe=ui.rpe===k?null:k;renderWorkout();},
+  'wo-rpe':d=>{const k=d.i+'-'+d.j;if(ui.rpe===k&&!d.f){ui.rpe=null;renderWorkout();return;}ui.rpe=k;
+    const it=me().active.items[+d.i],x=it.sets[+d.j],ex=exById(it.ex),pv=prevSet(it.ex,+d.j),before=it.sets[+d.j-1];
+    for(const [f] of exFields(ex))if(x[f]===''||x[f]==null){const v=before&&before[f]!==''&&before[f]!=null?before[f]:pv&&pv[f]!=null&&pv[f]!==''?pv[f]:'';if(v!=='')x[f]=v;}
+    save();renderWorkout();},
+  'pad-step':d=>{const it=me().active.items[+d.i],x=it.sets[+d.j];const v=Math.max(0,Math.round((num(x[d.k])+(+d.d))*100)/100);x[d.k]=v;
+    const inp=document.querySelector(`.setpad input[data-wo="${d.k}"][data-i="${d.i}"][data-j="${d.j}"]`);if(inp)inp.value=v;
+    const cell=document.querySelector(`.numcell[data-f="${d.k}"][data-i="${d.i}"][data-j="${d.j}"]`);if(cell){cell.textContent=v;cell.classList.remove('ph');}
+    if(navigator.vibrate)navigator.vibrate(8);clearTimeout(window._woT);window._woT=setTimeout(save,300);updateWoStats();},
+  'pad-rpe':d=>{const it=me().active.items[+d.i],x=it.sets[+d.j];x.diff=+d.v;ui.rpe=null;if(!x.done)ACT['wo-done'](d);else{save();renderWorkout();}},
+  'pad-done':d=>{const x=me().active.items[+d.i].sets[+d.j];ui.rpe=null;if(!x.done)ACT['wo-done'](d);else renderWorkout();},
   'wo-rpe-clear':d=>{me().active.items[+d.i].sets[+d.j].diff='';ui.rpe=null;save();renderWorkout();},
   'undo-set':()=>{const u=ui.undoSet;if(!u||!me().active)return;const it=me().active.items[u.i];if(it){it.sets.splice(u.j,0,u.set);save();renderWorkout();}ui.undoSet=null;$('#toast').classList.remove('show');},
   'wo-done':d=>{const it=me().active.items[+d.i],x=it.sets[+d.j];x.done=!x.done;
@@ -2745,8 +2969,8 @@ const ACT={
   'fwho-go':()=>{ui.fwho='pr';ui.fday=today();ui.tab='food';render();window.scrollTo(0,0);},
   'food-nav':d=>{const n=shiftD(ui.fday||today(),+d.d);if(n>today())return;ui.fday=n;render();},
   'food-day':d=>{ui.fday=d.d;ui.tab='food';render();window.scrollTo(0,0);},
-  'food-add':d=>{if(d.m)ui.fmeal=d.m;openSheet(foodAddHTML());renderFoodResults();},
-  'food-pick':d=>{const x=ui.fres?.[+d.i];if(x)updateSheet(portionHTML(x)),$('#sheet').scrollTop=0;},
+  'food-add':d=>{if(d.m)ui.fmeal=d.m;openSheet(foodAddHTML());$('#sheet').classList.add('tall');renderFoodResults();},
+  'food-pick':d=>{const x=ui.fres?.[+d.i];if(x){document.activeElement?.blur?.();$('#sheet').classList.remove('tall');updateSheet(portionHTML(x));$('#sheet').scrollTop=0;fitSheetToKeyboard();}},
   'food-g':d=>{const i=$('#pg');if(i){i.value=d.g;$('#ptot').innerHTML=portionTot(ui.fitem,d.g);}},
   'food-meal':d=>{ui.fmeal=d.m;document.querySelectorAll('[data-act="food-meal"]').forEach(b=>b.classList.toggle('on',b.dataset.m===d.m));},
   'food-save':d=>{const x=ui.fitem,g=num($('#pg').value);if(!x||!g)return toast('Enter an amount in grams');const k=g/100;
@@ -2761,6 +2985,7 @@ const ACT={
     <button class="btn" data-act="food-goals-save">Save goals</button>`),
   'food-goals-save':()=>{const k=num($('#g-kcal').value),pp=num($('#g-prot').value);if(k)S.kcalGoal=Math.round(k);if(pp)S.protGoal=Math.round(pp);save();closeSheet();render();toast('Goals saved','check');},
   'food-scan':()=>openScanner(),
+  'food-retry':()=>{const q=($('#fq')?.value||'').trim().toLowerCase();if(q.length>=3){$('#foff').innerHTML='<p class="small muted" style="margin:12px 0">Searching food databases…</p>';offSearch(q);}},
   'scan-close':()=>closeScanner(),
   'scan-type':()=>{const c=$('#scan-code')?.value;closeScanner();lookupBarcode(c);},
   'safari-ok':()=>{sessionStorage.setItem('sf.safariok','1');render();},
@@ -2777,6 +3002,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;
+  // European keyboards type a comma for decimals (62,5): store it as 62.5
+  if(t.inputMode==='decimal'&&t.value.includes(',')){const p=t.selectionStart;t.value=t.value.replace(/,/g,'.');try{t.setSelectionRange(p,p);}catch(_){}}
+  if(t.inputMode==='decimal'&&/[^0-9.]/.test(t.value)){t.value=t.value.replace(/[^0-9.]/g,'');}
   if(t.id==='q'){ui.q=t.value;renderExList();return;}
   if(t.id==='pq'){renderPickList();return;}
   if(t.id==='fq'){renderFoodResults();return;}
@@ -2786,6 +3014,7 @@ document.addEventListener('input',e=>{
     if(t.dataset.bind==='diff'&&draft){const i=+t.dataset.i;(i<0?draft.c:draft.sets[i]).diff=v;return;}}
   if(t.dataset.wo&&me().active){const it=me().active.items[+t.dataset.i];if(!it)return;
     if(t.dataset.wo==='note')it.note=t.value;else{it.sets[+t.dataset.j][t.dataset.wo]=t.value;
+      const cell=document.querySelector(`.numcell[data-f="${t.dataset.wo}"][data-i="${t.dataset.i}"][data-j="${t.dataset.j}"]`);if(cell){cell.textContent=t.value||'–';cell.classList.toggle('ph',!t.value);}
       if(t.dataset.wo==='diff'){const b=document.querySelector(`.rpebtn[data-i="${t.dataset.i}"][data-j="${t.dataset.j}"]`);if(b){b.textContent=t.value;b.style.cssText=rpeStyle(+t.value);}}}
     clearTimeout(window._woT);window._woT=setTimeout(save,300);updateWoStats();return;}
   if(t.dataset.rt&&ui.rt){const f=t.dataset.rt;if(f==='name')ui.rt.name=t.value;else if(f==='rest')ui.rt.items[+t.dataset.i].rest=+t.value;else ui.rt.items[+t.dataset.i].sets[+t.dataset.j][f]=t.value;return;}

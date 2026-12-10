@@ -1,6 +1,6 @@
 // Shift Fit service worker: makes the app open instantly and work with no signal.
 // Bump VERSION whenever you change files so phones pick up the update.
-const VERSION = 'shiftfit-v16';
+const VERSION = 'shiftfit-v17';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   // exercise photos (public domain, free-exercise-db)
