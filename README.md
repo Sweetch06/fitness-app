@@ -6,6 +6,9 @@ A workout tracker built for a nurse (and her partner). It installs on an iPhone 
 - Daily streaks, a best-streak record, and rest/shift days (2 per week) that protect the streak
 - Sets with reps (or seconds for holds), optional weight, and a 1–10 difficulty for each set
 - 166 exercises and cardio types (machines, cables, free weights, bodyweight, stretches), plus your own custom exercises and ★ favorites
+- **New food from an EU label**: per 100 g or per portion, kJ or kcal (auto-converted), fat/saturates/carbs/sugars/fibre/protein/salt. Saved to *My foods* on the phone, in the encrypted backup, and shared with the partner. Unknown barcodes open the same form and are remembered
+- **Created exercises and foods are shared** with the linked partner (sync payload `cx` / `mf`); their copies show as "Temi's", follow the owner's edits and deletes, and become yours if you edit them
+- **Country-first products**: Open Food Facts results sold in your country (auto from time zone, changeable in Food goals) are listed first
 - Broad search for exercises and food: any word order, typos, plurals, gym slang (pec, lats, delts, db, kb, booty) and UK/US spellings
 - Form videos for every exercise, mostly from women coaches plus Built With Science. Videos play inside the app, with a button to open them in YouTube
 - A Videos tab with full follow-along workouts (Caroline Girvan, Natacha Océane, MadFit, Heather Robertson, Whitney Simmons, Krissy Cela, Built With Science, Yoga With Adriene, and a nurse-life section)
