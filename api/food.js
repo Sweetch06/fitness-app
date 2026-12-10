@@ -75,5 +75,5 @@ module.exports = async (req, res) => {
   res.statusCode = ok ? 200 : 502;
   // Cache good answers at Vercel's edge for a day; failures not at all.
   res.setHeader('Cache-Control', ok && a.status === 'fulfilled' && b.status === 'fulfilled' ? 'public, s-maxage=86400, stale-while-revalidate=604800' : 'no-store');
-  res.end(JSON.stringify({ items, sources: { off: a.status === 'fulfilled', usda: b.status === 'fulfilled' } }));
+  res.end(JSON.stringify({ items, sources: { off: a.status === 'fulfilled', usda: b.status === 'fulfilled', usdaKey: FDC_KEY !== 'DEMO_KEY' } }));
 };
