@@ -452,7 +452,10 @@ h1,h2,h3,.top h1,.streak .num,.stat b,.together .num,.wo-stats b,.person .sn{fon
 .chip.on,.tags button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wrapchips .chip,.pills span{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500}
 .seg{background:var(--brand-soft);border:0}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){.seg button.on{background:color-mix(in srgb,var(--ink) 16%,var(--card));box-shadow:none}}
+.mealcard{padding-top:14px;padding-bottom:14px}
+.mealcard .pillbtn{flex:none}
 .star.on{color:var(--accent)}.star.on .i{fill:var(--accent)}
 /* streak hero: no gradient */
 .streak{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px}
@@ -565,7 +568,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v17';sfStep('script');
+window.SF_VER='v18';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -727,6 +730,83 @@ knee-plank|Knee Plank|core|t|Forearms under shoulders, knees down, straight line
 heel-taps|Heel Taps|core|s|Lie on your back, knees bent, shoulders lifted slightly. Reach side to side to tap each heel. Each tap counts as one.
 march-in-place|Low-Impact Cardio (No Jumping)|cardio|c|Marching, step-touches, knee lifts and arm swings. Gets your heart rate up without jumping, so it's kind to knees and feet after a shift.
 arm-circles|Arm Circles|mobility|t|Arms out to the sides. Small circles forward, then backward, getting bigger. A quick shoulder warm-up.
+pec-deck|Pec Deck (Machine Fly)|chest|s|Sit tall, elbows slightly bent at chest height. Bring the pads together in a hugging arc, squeeze, then open slowly until you feel a chest stretch.
+cable-crossover|Cable Crossover|chest|s|Cables set high, step forward. Sweep your hands down and together in front of your hips, keeping a slight elbow bend, then return slowly.
+incline-bench|Incline Barbell Bench Press|chest|s|Bench at about 30°. Lower the bar to your upper chest with elbows tucked slightly, then press up and back over your shoulders.
+decline-bench|Decline Bench Press|chest|s|Feet locked in on a decline bench. Lower the bar to your lower chest and press up in a straight line.
+chest-press-machine|Chest Press Machine|chest|s|Set the seat so handles are at mid-chest. Press forward without locking your elbows hard, then return under control.
+incline-chest-press-machine|Incline Chest Press Machine|chest|s|Handles at upper-chest height. Press up and out, shoulder blades pinned back against the pad.
+smith-bench|Smith Machine Bench Press|chest|s|Bench under the bar so it lowers to mid-chest. Unhook, lower with control, press up.
+cable-fly-low|Low-to-High Cable Fly|chest|s|Cables set low. Sweep your hands up and together to chin height, thinking about squeezing your upper chest.
+dips|Chest Dips|chest|s|On parallel bars, lean slightly forward and lower until your shoulders are just below elbows, then push back up. Use the assisted machine if needed.
+db-pullover|Dumbbell Pullover|chest|s|Lie across a bench holding one dumbbell over your chest. Lower it behind your head with soft elbows until you feel a stretch, then pull back over.
+barbell-row|Barbell Row|back|s|Hinge forward with a flat back. Pull the bar to your lower ribs, squeeze your shoulder blades, lower slowly.
+t-bar-row|T-Bar Row|back|s|Straddle the bar, hinge forward with a flat back. Row the handle to your chest and squeeze your back.
+chest-supported-row|Chest-Supported Row|back|s|Chest on an incline bench or machine pad. Row both handles back, elbows close, without lifting your chest off the pad.
+single-arm-cable-row|Single-Arm Cable Row|back|s|Stand or kneel side-on to a low cable. Pull your elbow back past your ribs, rotate slightly, return with a stretch.
+straight-arm-pulldown|Straight-Arm Pulldown|back|s|Cable high, arms straight. Sweep the bar down to your thighs using your lats, keep your chest up.
+close-grip-pulldown|Close-Grip Lat Pulldown|back|s|Use a V-handle. Pull to your upper chest, elbows down and close, then let your arms rise fully.
+machine-row|Seated Row Machine|back|s|Chest against the pad, grab the handles, pull back until your elbows pass your body and squeeze.
+back-extension|Back Extension (Hyperextension)|back|s|Hips on the pad, lower your chest toward the floor with a flat back, then lift until your body is in a straight line. Squeeze your glutes.
+shrug|Shrugs|back|s|Hold dumbbells or a bar at your sides. Lift your shoulders straight up toward your ears, pause, lower slowly.
+inverted-row|Inverted Row|back|s|Lie under a bar set at waist height, body straight. Pull your chest to the bar, lower with control.
+rear-delt-fly|Rear Delt Fly|shoulders|s|Hinge forward with light dumbbells. Raise your arms out to the sides, leading with your elbows, squeeze your upper back.
+reverse-pec-deck|Reverse Pec Deck|shoulders|s|Face the pec deck, arms straight in front. Open your arms out wide, squeeze the back of your shoulders, return slowly.
+machine-shoulder-press|Shoulder Press Machine|shoulders|s|Handles at shoulder height. Press overhead, stop just short of locking out, lower under control.
+cable-lateral-raise|Cable Lateral Raise|shoulders|s|Stand side-on to a low cable. Raise your arm out to shoulder height with a soft elbow, lower slowly.
+upright-row|Upright Row|shoulders|s|Hold a bar or dumbbells in front. Pull up to chest height leading with your elbows, keep it in a pain-free range.
+landmine-press|Landmine Press|shoulders|s|Hold the end of a barbell anchored in a corner at shoulder height. Press it up and forward, one arm or two.
+pike-push-up|Pike Push-Up|shoulders|s|Hips high in an upside-down V. Bend your elbows to lower your head toward the floor, push back up.
+preacher-curl|Preacher Curl|arms|s|Upper arms on the preacher pad. Curl up, squeeze, then lower all the way with control.
+cable-curl|Cable Curl|arms|s|Low cable with a bar or rope. Elbows pinned at your sides, curl up and squeeze, lower slowly.
+concentration-curl|Concentration Curl|arms|s|Seated, elbow against your inner thigh. Curl the dumbbell up, squeeze, lower slowly.
+ez-bar-curl|EZ-Bar Curl|arms|s|Hold the angled grips. Curl with elbows still at your sides, no swinging.
+incline-db-curl|Incline Dumbbell Curl|arms|s|Lie back on an incline bench, arms hanging. Curl up without moving your shoulders.
+overhead-tricep|Overhead Tricep Extension|arms|s|Hold a dumbbell or rope overhead. Lower it behind your head bending only at the elbows, then straighten.
+rope-pushdown|Rope Tricep Pushdown|arms|s|High cable with a rope. Elbows tucked, push down and split the rope apart at the bottom.
+tricep-kickback|Tricep Kickback|arms|s|Hinge forward, upper arm parallel to the floor. Straighten your arm back, squeeze, return.
+close-grip-bench|Close-Grip Bench Press|arms|s|Hands shoulder-width on the bar, elbows close to your body. Lower to lower chest, press up.
+diamond-push-up|Diamond Push-Up|arms|s|Hands close together under your chest, thumbs and fingers forming a diamond. Lower and press. Knees down is fine.
+wrist-curl|Wrist Curl|arms|s|Forearms on your thighs, palms up. Curl the weight up using only your wrists.
+hack-squat|Hack Squat|legs|s|Back flat on the pad, feet mid-platform. Lower until thighs are about parallel, drive up through your whole foot.
+smith-squat|Smith Machine Squat|legs|s|Bar on your upper back, feet slightly forward. Squat down with control, drive up.
+front-squat|Front Squat|legs|s|Bar resting on the front of your shoulders, elbows high. Squat down tall, drive up.
+sumo-deadlift|Sumo Deadlift|legs|s|Wide stance, hands inside your knees. Push the floor apart and stand up tall with the bar close.
+single-leg-rdl|Single-Leg Romanian Deadlift|legs|s|Stand on one leg, hinge forward as the other leg goes back, keep hips square. Return to standing.
+good-morning|Good Morning|legs|s|Bar on your upper back, soft knees. Hinge forward with a flat back until hamstrings stretch, then stand.
+lateral-lunge|Lateral Lunge|legs|s|Step wide to one side and sit back into that hip, other leg straight. Push back to the middle.
+curtsy-lunge|Curtsy Lunge|legs|s|Step one leg back and across behind the other, lower, then return. Great for glutes.
+adductor-machine|Hip Adduction Machine|legs|s|Sit with pads on your inner knees. Squeeze your legs together, return slowly.
+seated-calf-raise|Seated Calf Raise|legs|s|Pad on your thighs, balls of feet on the edge. Lower your heels for a stretch, rise up high.
+cable-pull-through|Cable Pull-Through|legs|s|Face away from a low cable, rope between your legs. Hinge back, then drive your hips forward and squeeze.
+frog-pump|Frog Pump|legs|s|Lie on your back, soles of your feet together, knees out. Drive your hips up and squeeze your glutes.
+smith-hip-thrust|Smith Machine Hip Thrust|legs|s|Back on a bench, Smith bar over your hips. Drive up until level, squeeze, lower slowly.
+glute-ham-raise|Nordic / Glute-Ham Raise|legs|s|Kneel with ankles secured. Lower your body forward slowly using your hamstrings, push back up with your hands if needed.
+cable-crunch|Cable Crunch|core|s|Kneel facing a high cable, rope by your head. Crunch down by curling your ribs toward your hips.
+ab-wheel|Ab Wheel Rollout|core|s|On your knees, roll the wheel forward with a braced core and flat back, then pull back.
+hanging-knee-raise|Hanging Knee Raise|core|s|Hang from a bar or use the captain's chair. Bring your knees to your chest without swinging.
+pallof-press|Pallof Press|core|s|Stand side-on to a cable at chest height. Press the handle straight out and resist the twist.
+woodchop|Cable Woodchop|core|s|Pull a cable diagonally across your body, high to low, rotating through your torso. Do both sides.
+sit-up|Sit-Up|core|s|Knees bent, feet anchored. Curl all the way up to sitting, lower slowly.
+v-up|V-Up|core|s|Lie flat, then lift your legs and upper body together to touch your toes. Bend your knees to make it easier.
+flutter-kicks|Flutter Kicks|core|t|Lie on your back, lower back pressed down. Keep legs straight and kick small and fast.
+side-crunch|Oblique Crunch|core|s|On your side or back, crunch your ribs toward your hip on one side.
+farmers-carry|Farmer's Carry|full|c|Hold heavy dumbbells at your sides and walk tall, shoulders back, for a set time or distance.
+clean-press|Dumbbell Clean & Press|full|s|Pull dumbbells from the floor to your shoulders in one move, then press overhead.
+wall-ball|Wall Balls|full|s|Hold a medicine ball at your chest, squat, then stand and throw it to a target on the wall.
+box-jump|Box Jump|full|s|Swing your arms and jump onto a sturdy box, land softly, step down.
+battle-ropes|Battle Ropes|cardio|c|Hold a rope in each hand, slight squat, make fast alternating waves.
+sled-push|Sled Push|full|c|Lean into the sled handles, drive with short powerful steps.
+jumping-jacks|Jumping Jacks|cardio|c|Jump your feet out while raising your arms overhead, then back.
+assault-bike|Air / Assault Bike|cardio|c|Push and pull the handles as you pedal. Great for intervals.
+stair-walk|Stair Walking|cardio|c|Walk up and down stairs at a steady pace. Hold the rail if you need to.
+worlds-greatest|World's Greatest Stretch|mobility|t|Lunge forward, hand down inside your front foot, rotate the other arm to the ceiling. Do both sides.
+thoracic-rotation|Thoracic Rotation (Open Book)|mobility|t|Lie on your side, knees bent, arms together. Open the top arm across to the other side, following it with your eyes.
+cobra|Cobra Stretch|mobility|t|Lie face down, hands under shoulders, gently press your chest up while hips stay down.
+down-dog|Downward Dog|mobility|t|Hands and feet on the floor, hips high. Press your heels toward the floor and lengthen your spine.
+quad-stretch|Quad Stretch|mobility|t|Standing, hold one ankle behind you, knees together, hips pushed slightly forward.
+doorway-chest-stretch|Doorway Chest Stretch|mobility|t|Forearm on a door frame, elbow at shoulder height. Step through gently until you feel a stretch across your chest.
+hip-90-90|90/90 Hip Stretch|mobility|t|Sit with both knees bent at 90°, one in front, one to the side. Lean gently over the front shin. Switch sides.
 `;
 const EX = EX_RAW.trim().split('\n').map(l=>{const [id,n,cat,k,tip]=l.split('|');return {id,n,cat,k,tip};});
 
@@ -836,7 +916,84 @@ seated-db-press dumbbell shoulders triceps
 knee-plank bodyweight abs shoulders
 heel-taps bodyweight obliques abs
 march-in-place bodyweight cardio -
-arm-circles bodyweight mobility shoulders`.trim().split('\n').map(l=>{const [id,eq,pm,sm]=l.trim().split(/\s+/);return [id,{eq,p:pm.split(','),s:sm&&sm!=='-'?sm.split(','):[]}];}));
+arm-circles bodyweight mobility shoulders
+pec-deck machine chest shoulders
+cable-crossover cable chest shoulders
+incline-bench barbell chest shoulders,triceps
+decline-bench barbell chest triceps
+chest-press-machine machine chest shoulders,triceps
+incline-chest-press-machine machine chest shoulders,triceps
+smith-bench smith chest shoulders,triceps
+cable-fly-low cable chest shoulders
+dips bodyweight chest,triceps shoulders
+db-pullover dumbbell chest,back triceps
+barbell-row barbell back biceps,lowback,traps
+t-bar-row barbell back biceps,lowback
+chest-supported-row machine back biceps,traps
+single-arm-cable-row cable back biceps,obliques
+straight-arm-pulldown cable back triceps,abs
+close-grip-pulldown cable back biceps
+machine-row machine back biceps,traps
+back-extension bodyweight lowback,glutes hams
+shrug dumbbell traps forearms
+inverted-row bodyweight back biceps,abs
+rear-delt-fly dumbbell shoulders back,traps
+reverse-pec-deck machine shoulders back,traps
+machine-shoulder-press machine shoulders triceps
+cable-lateral-raise cable shoulders traps
+upright-row dumbbell shoulders,traps biceps
+landmine-press barbell shoulders chest,triceps,abs
+pike-push-up bodyweight shoulders triceps
+preacher-curl machine biceps forearms
+cable-curl cable biceps forearms
+concentration-curl dumbbell biceps -
+ez-bar-curl barbell biceps forearms
+incline-db-curl dumbbell biceps -
+overhead-tricep dumbbell triceps -
+rope-pushdown cable triceps -
+tricep-kickback dumbbell triceps -
+close-grip-bench barbell triceps chest,shoulders
+diamond-push-up bodyweight triceps chest
+wrist-curl dumbbell forearms -
+hack-squat machine quads,glutes adductors
+smith-squat smith quads,glutes hams
+front-squat barbell quads,glutes abs,lowback
+sumo-deadlift barbell glutes,adductors,hams quads,lowback,back
+single-leg-rdl dumbbell hams,glutes lowback,abs
+good-morning barbell hams,lowback glutes
+lateral-lunge bodyweight adductors,glutes,quads hams
+curtsy-lunge bodyweight glutes,quads adductors
+adductor-machine machine adductors -
+seated-calf-raise machine calves -
+cable-pull-through cable glutes,hams lowback
+frog-pump bodyweight glutes adductors
+smith-hip-thrust smith glutes hams
+glute-ham-raise bodyweight hams glutes,calves
+cable-crunch cable abs obliques
+ab-wheel other abs shoulders,lowback
+hanging-knee-raise bodyweight abs obliques,forearms
+pallof-press cable obliques,abs -
+woodchop cable obliques abs,shoulders
+sit-up bodyweight abs -
+v-up bodyweight abs -
+flutter-kicks bodyweight abs -
+side-crunch bodyweight obliques abs
+farmers-carry dumbbell forearms,traps abs,glutes
+clean-press dumbbell shoulders,glutes,quads hams,triceps,traps
+wall-ball other quads,shoulders glutes,triceps
+box-jump bodyweight quads,glutes calves
+battle-ropes other cardio shoulders,abs
+sled-push other quads,glutes calves,shoulders
+jumping-jacks bodyweight cardio calves
+assault-bike cardio cardio quads
+stair-walk bodyweight cardio glutes,quads
+worlds-greatest bodyweight mobility hams,glutes
+thoracic-rotation bodyweight mobility back
+cobra bodyweight mobility abs,lowback
+down-dog bodyweight mobility hams,calves,shoulders
+quad-stretch bodyweight mobility quads
+doorway-chest-stretch bodyweight mobility chest,shoulders
+hip-90-90 bodyweight mobility glutes,adductors`.trim().split('\n').map(l=>{const [id,eq,pm,sm]=l.trim().split(/\s+/);return [id,{eq,p:pm.split(','),s:sm&&sm!=='-'?sm.split(','):[]}];}));
 const CAT_M={legs:['quads','glutes'],chest:['chest'],back:['back'],shoulders:['shoulders'],arms:['biceps','triceps'],core:['abs'],full:['quads','chest'],cardio:['cardio'],mobility:['mobility']};
 const M_CAT=m=>({chest:'chest',shoulders:'shoulders',back:'back',traps:'back',biceps:'arms',triceps:'arms',forearms:'arms',abs:'core',obliques:'core',lowback:'core',cardio:'cardio',mobility:'mobility'}[m]||'legs');
 function exMeta(e){
@@ -927,6 +1084,36 @@ async function restoreFromCode(raw){
 }
 const me=()=>S.profiles[S.meId];
 const partner=()=>S.partnerId?S.profiles[S.partnerId]:null;
+/* ===== Broad search: any word order, typos, plurals, gym slang, UK/US spellings ===== */
+const SYN=(`pec pecs chest|lat lats back|delt delts shoulders shoulder|trap traps|bi bis bicep biceps|tri tris tricep triceps|quad quads|ham hams hammy hamstring hamstrings|glute glutes booty bum butt|ab abs core|oblique obliques|calf calves|db dumbbell|bb barbell|kb kettlebell|ez ez-bar|ohp overhead press|rdl romanian|bike cycling cycle spin|treadmill running run walk|stairs stair stairmaster climber|row rowing|stretch mobility|jog running run|cardio conditioning|press push|pull pulldown|fly flye flys flies|yoghurt yogurt|yogurt yoghurt|chips fries|fries chips|crisps chips|mince ground|prawn shrimp|shrimp prawn|courgette zucchini|zucchini courgette|aubergine eggplant|eggplant aubergine|porridge oats|oats porridge|garri eba|eba garri|dodo plantain|coriander cilantro|rocket arugula|biscuit cookie|cookie biscuit|soda soft drink|coke cola|mayo mayonnaise|pb peanut butter|choc chocolate|veg vegetable|ww wholemeal wholewheat|wholemeal wholewheat`.split('|').reduce((m,g)=>{const w=g.split(' ');for(const a of w)m[a]=[...new Set([...(m[a]||[]),...w.filter(b=>b!==a)])];return m;},{}));
+const normTxt=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9.]+/g,' ').trim();
+const stem=w=>w.length>4&&/ies$/.test(w)?w.slice(0,-3)+'y':w.length>4&&/(ches|shes|sses|xes)$/.test(w)?w.slice(0,-2):w.length>3&&/s$/.test(w)&&!/ss$/.test(w)?w.slice(0,-1):w;
+function editDist(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const cur=[i];let best=i;for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])cur[j]=Math.min(cur[j],prev[j-2]+1);if(cur[j]<best)best=cur[j];}if(best>max)return max+1;prev=cur;}return prev[b.length];}
+// How well one typed word matches a list of words: 3 exact, 2.5 start of word, 2 inside a word, 1.2 a typo away. 0 = no match.
+function wordScore(q,words){let best=0;const qs=stem(q),tol=q.length>=7?2:q.length>=4?1:0;
+  for(const w of words){const ws=stem(w);if(w===q||ws===qs)return 3;
+    if(w.startsWith(q)||ws.startsWith(qs))best=Math.max(best,2.5);else if(q.length>=3&&w.includes(q))best=Math.max(best,2);
+    else if(tol&&best<1.2&&(editDist(qs,ws.slice(0,Math.max(qs.length,Math.min(ws.length,qs.length+1))),tol)<=tol||ws.length>=6&&qs.length>ws.length&&editDist(ws,qs.slice(0,ws.length),Math.min(tol,ws.length>=7?2:1))<=Math.min(tol,ws.length>=7?2:1)))best=Math.max(best,1.2);}
+  return best;}
+// fields: [[text, weight], ...]. Returns a score (0 = no match). Every word matched ranks far above partial matches.
+function searchScore(query,fields){const qw=normTxt(query).split(' ').filter(Boolean);if(!qw.length)return 1;
+  const F=fields.map(([t,wt])=>[normTxt(t).split(' ').filter(Boolean),wt]);let tot=0,hit=0;
+  let nameHit=0;for(const q of qw){let b=0,inName=0;for(const [ws,wt] of F){let sc=wordScore(q,ws);for(const alt of SYN[q]||SYN[stem(q)]||[])sc=Math.max(sc,wordScore(alt,ws)*0.9);if(ws===F[0][0]&&sc>=2)inName=1;b=Math.max(b,sc*wt);}if(b>0){hit++;tot+=b;nameHit+=inName;}}
+  if(!hit)return 0;const name=F[0]?F[0][0].join(' '):'',ql=tot/qw.length;
+  // quality kept in the decimals' place of a separate property-free number: base + match strength
+  return (hit===qw.length?(ql>=1.8?200:100):hit/qw.length*40)+tot+nameHit*2+(name.startsWith(normTxt(query))?4:0);}
+// Filter and rank a list. min: drop weak partial matches when there are plenty of full ones.
+function searchRank(list,query,fieldsOf){if(!normTxt(query))return list;
+  const sc=list.map((x,i)=>[x,searchScore(query,fieldsOf(x)),i]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+  // Strong full matches hide typo-only near misses; with few full matches, show partial ones too (broad).
+  const strong=sc.filter(a=>a[1]>=200).length,full=sc.filter(a=>a[1]>=100).length;
+  return sc.filter(a=>strong?a[1]>=200||(strong<4&&a[1]>=20&&a[1]<100):full<4||a[1]>=100).map(a=>a[0]);}
+const exFieldsOf=e=>{const mt=exMeta(e);return [[e.n,1],[MUSC[mt.p[0]]?.[0]||'',1.1],[musNames(mt.p.slice(1)),1.02],[(CATS[e.cat]?.[0]||'')+' '+(EQUIP[mt.eq]||''),.8],[musNames(mt.s)+' '+e.id.replace(/-/g,' '),.6]];};
+// Fix obvious typos in a food query using words we know, so the online databases get a clean search.
+function correctQuery(q,vocab){return normTxt(q).split(' ').filter(Boolean).map(w=>{if(w.length<4||vocab.has(w)||vocab.has(stem(w)))return w;let best=w,bd=w.length>=7?3:2;
+  for(const v of vocab){if(Math.abs(v.length-w.length)>2)continue;const d=editDist(w,v,bd-1);if(d<bd){bd=d;best=v;}}return best;}).join(' ');}
 const allEx=()=>EX.concat((S?.custom||[]).filter(x=>!x.del));
 function exById(id,prof){
   const e=EX.find(x=>x.id===id)||(S?.custom||[]).find(x=>x.id===id); if(e) return e;
@@ -1189,7 +1376,7 @@ function viewToday(){
     ${todays.length?`${statsHTML(sum,true)}${prListHTML(sum.prs)}
       ${sum.sess.map(s=>`<button class="entry tap" data-act="sess" data-id="${s.id}"><div class="ico">${ic('timer')}</div><div class="grow"><div class="t">Workout · ${Math.round((s.end-s.start)/60000)} min</div><div class="s">${new Date(s.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}–${new Date(s.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${s.moodBefore||s.moodAfter?` · mood ${moodE(s.moodBefore)||'–'} → ${moodE(s.moodAfter)||'–'}`:''}</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}
       <div style="margin-top:6px">${todays.map(l=>entryRow(l,p,true)).join('')}</div>`
-    :`<div class="empty"><div class="big">${ic('run')}</div>Nothing logged yet today.<br>Tap <b>Start</b> on today's workout, or log any exercise.</div>`}
+    :`<div class="row" style="gap:12px;margin-top:4px"><div class="ico">${ic('run')}</div><div class="small muted grow">Nothing logged yet today. Tap <b style="color:var(--ink)">Start</b> on today's workout, or log any exercise.</div></div>`}
   </div>
   ${recent.length?`<div class="card"><h2>Quick log</h2><div class="wrapchips">${recent.map(id=>`<button class="chip tap" data-act="pick" data-id="${id}">${esc(exById(id).n)}</button>`).join('')}</div></div>`:''}`;
 }
@@ -1235,7 +1422,8 @@ function renderExList(){
   const list=allEx().filter(e=>{const mt=exMeta(e);
     if(ui.cat==='fav'&&!favs.has(e.id))return false;if(ui.cat==='mine'&&!/^c_/.test(e.id))return false;
     if(MUSC[ui.cat]&&!mt.p.includes(ui.cat))return false;if(eqf!=='any'&&mt.eq!==eqf)return false;
-    return !q||(e.n+' '+musNames(mt.p)+' '+musNames(mt.s)+' '+EQUIP[mt.eq]).toLowerCase().includes(q);});
+    return true;});
+  const ranked=q?searchRank(list,q,exFieldsOf):list.slice();list.length=0;list.push(...ranked);
   const row=e=>{const mt=exMeta(e),kind=e.k==='c'?' · minutes':e.k==='t'?' · timed':e.nw?' · reps':'';
     return `<div class="entry">
       <button class="row grow tap" style="text-align:left;min-width:0" data-act="pick" data-id="${e.id}"><div class="ico">${exPic(e)}</div>
@@ -1650,13 +1838,13 @@ function viewFood(){
   <div class="card"><div class="row between" style="align-items:flex-end"><div><b style="font-size:30px">${r0(t.kcal).toLocaleString()}</b> <span class="muted">/ ${g.toLocaleString()} kcal</span></div><span class="small" style="color:${left<0?'var(--danger)':'var(--muted)'}">${left<0?`${r0(-left)} over`:`${r0(left)} left`}</span></div>
     <div class="fbar" style="margin:10px 0 14px"><i style="width:${Math.min(100,t.kcal/g*100)}%"></i></div>
     ${mac('Protein',t.p,protGoal(who))}${mac('Carbs',t.c,0)}${mac('Fat',t.f,0)}</div>
-  ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-scan">${ic('scan')} Scan barcode</button><button class="btn secondary" data-act="food-add" data-m="">${ic('search')} Search foods</button></div>`:''}
+  ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-add" data-m="">${ic('search')} Search foods</button><button class="btn secondary" data-act="food-scan">${ic('scan')} Scan barcode</button></div>`:''}
   ${!mine&&!items.length?`<div class="card small muted" style="text-align:center">${esc(who.name)} hasn't logged food ${d===today()?'today':'this day'}${who.syncedAt?` · synced ${fmtAgo(who.syncedAt)}`:''}</div>`:''}
   ${MEALS.map(([m,n])=>{const es=items.filter(e=>e.meal===m),k=es.reduce((a,e)=>a+num(e.kcal),0);
     if(!mine&&!es.length)return '';const row=e=>`<div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.g?`${r0(e.g)} g · `:''}P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</div></div><b class="small">${r0(e.kcal)}</b>`;
-    return `<div class="card"><div class="row between"><h2 style="margin:0">${n}</h2><span class="small muted">${r0(k)} kcal</span></div>
-      ${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}
-      ${mine?`<button class="addset tap" style="margin-top:8px" data-act="food-add" data-m="${m}">${ic('plus')} Add to ${n.toLowerCase()}</button>`:''}</div>`;}).join('')}
+    return `<div class="card mealcard"><div class="row between" style="gap:10px"><div class="grow"><h2 style="margin:0">${n}</h2><span class="small muted">${es.length?`${r0(k)} kcal · ${es.length} item${es.length>1?'s':''}`:'Nothing yet'}</span></div>
+      ${mine?`<button class="pillbtn tap" data-act="food-add" data-m="${m}" aria-label="Add to ${n.toLowerCase()}">${ic('plus')} Add</button>`:''}</div>
+      ${es.length?`<div style="margin-top:6px">${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}</div>`:''}</div>`;}).join('')}
   <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> and <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" style="color:inherit">USDA FoodData Central</a> (open databases). Values are estimates. ${pr?`Your food log and goals are shared with ${esc(pr.name)}.`:'Once you link with your partner, you can see each other\'s food.'}</p>`;
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
@@ -1666,19 +1854,22 @@ function foodAddHTML(){
   <div class="btns" style="margin-bottom:10px"><button class="btn secondary" data-act="food-scan">${ic('scan')} Scan barcode</button><button class="btn secondary" data-act="food-manual">${ic('pencil')} Enter manually</button></div>
   <div id="fres"></div>`;
 }
-let fSearchT=null,fSeq=0;
+let fSearchT=null,fSeq=0,FOOD_VOCAB=null;
+function foodVocab(){if(!FOOD_VOCAB){FOOD_VOCAB=new Set();for(const x of FOOD_DB)for(const w of normTxt(x.name).split(' '))if(w.length>=3&&!/\d/.test(w))FOOD_VOCAB.add(w);
+  'chicken beef pork lamb turkey fish salmon tuna egg eggs rice pasta bread potato potatoes cheese milk yogurt butter oil sugar salt pepper apple banana orange grape mango pineapple strawberry tomato onion garlic carrot spinach lettuce broccoli beans lentils chickpeas oats cereal granola chocolate cookie cake pizza burger sandwich salad soup noodles sausage bacon ham steak shrimp cod sardines avocado peanut almond cashew walnut honey jam juice coffee tea protein shake bar smoothie wrap tortilla bagel croissant muffin pancake waffle cream ice yam plantain cassava garri jollof egusi suya akara moi fufu amala semolina'.split(' ').forEach(w=>FOOD_VOCAB.add(w));}
+  for(const x of S.foodRecent||[])for(const w of normTxt(x.name).split(' '))if(w.length>=3)FOOD_VOCAB.add(w);return FOOD_VOCAB;}
 function renderFoodResults(){
   const el=$('#fres');if(!el)return;const q=($('#fq')?.value||'').trim().toLowerCase();
-  const ws=q.split(/\s+/).filter(Boolean),hit=t=>{t=t.toLowerCase();return ws.every(w=>t.includes(w));};
-  const rec=(S.foodRecent||[]),loc=FOOD_DB.filter(x=>!q||hit(x.name)).sort((a,b)=>q?(a.name.toLowerCase().startsWith(ws[0])?0:1)-(b.name.toLowerCase().startsWith(ws[0])?0:1):0);
-  const recM=rec.filter(x=>!q||hit(x.name+' '+(x.brand||'')));
+  const ff=x=>[[x.name,1],[x.brand||'',.6]];
+  const rec=(S.foodRecent||[]),loc=q?searchRank(FOOD_DB,q,ff):FOOD_DB;
+  const recM=q?searchRank(rec,q,ff):rec;
   ui.fres=[...recM.slice(0,8),...loc.slice(0,q?20:12)];
   const row=(x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${x.brand?esc(x.brand)+' · ':''}${r0(x.per.kcal)} kcal / 100 g · P ${r1(x.per.p)}</div></div>${ic('plus')}</button>`;
   let h='';if(recM.length)h+=`<div class="lab" style="margin-top:6px">Recent</div>`+recM.slice(0,8).map((x,i)=>row(x,i)).join('');
   if(loc.length)h+=`<div class="lab" style="margin-top:10px">Common foods</div>`+loc.slice(0,q?20:12).map((x,i)=>row(x,i+Math.min(8,recM.length))).join('');
   h+=`<div id="foff">${q.length>=3?'<p class="small muted" style="margin:12px 0">Searching food databases…</p>':q?'':'<p class="small muted" style="margin:12px 0">Type at least 3 letters to search thousands more foods (USDA and Open Food Facts).</p>'}</div>`;
   el.innerHTML=h||'<div class="empty">No matches.</div>';
-  clearTimeout(fSearchT);if(q.length>=3)fSearchT=setTimeout(()=>offSearch(q),450);
+  clearTimeout(fSearchT);if(q.length>=3)fSearchT=setTimeout(()=>offSearch(correctQuery(q,foodVocab())),450);
 }
 function offItem(pr){const n=pr.nutriments||{};let k=n['energy-kcal_100g'];if(k==null&&n.energy_100g!=null)k=n.energy_100g/4.184;if(k==null)return null;
   return {name:(pr.product_name||pr.generic_name||'Unnamed product').trim(),brand:(pr.brands||'').split(',')[0].trim(),code:pr.code||'',per:{kcal:num(k),p:num(n.proteins_100g),c:num(n.carbohydrates_100g),f:num(n.fat_100g)},serving:num(pr.serving_quantity)||0,src:'off'};}
@@ -1833,7 +2024,7 @@ function exsHTML(){
 }
 function exsListHTML(){
   const p=me(),by=exGroups(p),q=(ui.exq||'').trim().toLowerCase(),m=ui.exm||'all';
-  let ids=Object.keys(by).filter(id=>{const e=exById(id,p),mt=exMeta(e);return (m==='all'||mt.p.includes(m))&&(!q||(e.n+' '+musNames(mt.p)).toLowerCase().includes(q));});
+  let ids=Object.keys(by).filter(id=>{const e=exById(id,p),mt=exMeta(e);return (m==='all'||mt.p.includes(m))&&(!q||searchScore(q,exFieldsOf(e))>0);});
   const days=id=>new Set(by[id].map(l=>l.date)).size,last=id=>by[id].reduce((a,l)=>l.date>a?l.date:a,'');
   const so=ui.exsort||'most';ids.sort(so==='az'?(a,b)=>exById(a,p).n.localeCompare(exById(b,p).n):so==='recent'?(a,b)=>last(b).localeCompare(last(a)):(a,b)=>days(b)-days(a)||last(b).localeCompare(last(a)));
   if(!ids.length)return `<div class="card empty">${Object.keys(by).length?'No exercises match.':'Exercises you log show up here with their stats.'}</div>`;
@@ -2345,7 +2536,7 @@ function renderPickList(){
   const el=$('#plist');if(!el)return;const q=($('#pq')?.value||'').trim().toLowerCase(),favs=new Set(me().favs);
   const pc=ui.pcat||'all';
   const list=allEx().filter(e=>{const mt=exMeta(e);if(pc==='fav'&&!favs.has(e.id))return false;if(MUSC[pc]&&!mt.p.includes(pc))return false;
-    return !q||(e.n+' '+musNames(mt.p)+' '+EQUIP[mt.eq]).toLowerCase().includes(q);}).sort((a,b)=>favs.has(b.id)-favs.has(a.id));
+    return true;});const list2=q?searchRank(list,q,exFieldsOf):list.slice().sort((a,b)=>favs.has(b.id)-favs.has(a.id));list.length=0;list.push(...list2);
   el.innerHTML=list.map(e=>{const mt=exMeta(e);return `<button class="entry tap" data-act="pick-add" data-id="${e.id}"><div class="ico">${exPic(e)}</div><div class="grow" style="min-width:0"><div class="t">${esc(e.n)}</div><div class="s">${musNames(mt.p)} · ${EQUIP[mt.eq]}</div></div><span style="color:var(--brand)">${ic('plus')}</span></button>`;}).join('')
     ||`<div class="empty">No matches.<button class="btn secondary" style="margin-top:12px" data-act="cx-from-pick">${ic('plus')} Create "${esc(q||'a new exercise')}"</button></div>`;
 }

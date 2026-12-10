@@ -43,10 +43,12 @@ function fdcName(d) {
 
 async function usda(q) {
   const t = withTimeout(4500);
+  const get = async all => { const r = await fetch(`https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(FDC_KEY)}&query=${encodeURIComponent(q)}&pageSize=20&requireAllWords=${all}&dataType=Foundation&dataType=SR%20Legacy`, { signal: t.signal, headers: { 'User-Agent': UA } });
+    if (!r.ok) throw new Error('usda ' + r.status); return r.json(); };
   try {
-    const r = await fetch(`https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(FDC_KEY)}&query=${encodeURIComponent(q)}&pageSize=20&requireAllWords=true&dataType=Foundation&dataType=SR%20Legacy`, { signal: t.signal, headers: { 'User-Agent': UA } });
-    if (!r.ok) throw new Error('usda ' + r.status);
-    const j = await r.json();
+    // Every word first; if that finds little, broaden to any word (ranked lower below).
+    let j = await get(true);
+    if ((j.foods || []).length < 5 && /\s/.test(q)) { const k = await get(false); j = { foods: (j.foods || []).concat(k.foods || []) }; }
     return (j.foods || []).map(f => {
       const by = {}; for (const x of f.foodNutrients || []) by[String(x.nutrientNumber)] = x.value;
       let k = by['208'] ?? by['957'] ?? by['958']; if (k == null && by['268'] != null) k = by['268'] / 4.184;
