@@ -613,6 +613,55 @@ nav .plus span.p{width:42px;height:42px;margin-top:-14px}
 .stepper button{height:40px;width:36px;font-size:20px}
 .done{width:30px;height:30px}
 .empty .big{font-size:32px}
+
+/* ===== Colour system (v25): Apple system colours with a job each. Base stays black & ivory. =====
+   orange = streak & consistency · blue = training · green = food · pink = partner & protein
+   teal = water · purple = body & fat · plus one colour per muscle group */
+:root{--c-blue:#007AFF;--c-green:#28A745;--c-orange:#FF9500;--c-pink:#FF2D55;--c-purple:#AF52DE;--c-teal:#1FA4BC;--c-red:#FF3B30;--c-yellow:#E6B800;--c-indigo:#5856D6;--c-gray:#8E8E93}
+@media (prefers-color-scheme:dark){:root{--c-blue:#0A84FF;--c-green:#30D158;--c-orange:#FF9F0A;--c-pink:#FF375F;--c-purple:#BF5AF2;--c-teal:#40C8E0;--c-red:#FF453A;--c-yellow:#FFD60A;--c-indigo:#5E5CE6;--c-gray:#98989D}}
+/* tinted icon tiles, like iOS Settings */
+.ico{border:0!important;background:color-mix(in srgb,var(--tc,var(--ink)) 15%,transparent);color:var(--tc,var(--ink))}
+.ico .i,.ico svg{color:var(--tc,var(--ink))}
+.cat-legs{--tc:var(--c-indigo)}.cat-chest{--tc:var(--c-pink)}.cat-back{--tc:var(--c-blue)}.cat-shoulders{--tc:var(--c-orange)}
+.cat-arms{--tc:var(--c-purple)}.cat-core{--tc:var(--c-yellow)}.cat-full{--tc:var(--c-teal)}.cat-cardio{--tc:var(--c-red)}.cat-mobility{--tc:var(--c-green)}.cat-rest{--tc:var(--c-gray)}
+.tint-blue{--tc:var(--c-blue)}.tint-purple{--tc:var(--c-purple)}.tint-pink{--tc:var(--c-pink)}.tint-green{--tc:var(--c-green)}
+/* tab bar: each tab has its own colour when selected */
+nav button.on{color:var(--ink)}
+nav button.t-today.on{color:var(--c-orange)}nav button.t-history.on{color:var(--c-blue)}nav button.t-food.on{color:var(--c-green)}nav button.t-together.on{color:var(--c-pink)}
+/* streak = orange */
+.streak .num small .i{color:var(--c-orange)}
+.streak .dot.on{background:var(--c-orange);border-color:var(--c-orange);color:#fff}
+.streak .dot.rest{border-color:var(--c-orange);color:var(--c-orange)}
+.streak .dot.today{outline-color:var(--c-orange)}
+.person .sn .i,.person .sn svg{color:var(--c-orange)}
+/* together = pink */
+.together .num{color:var(--c-pink)}
+.weekplain .dot.on{background:var(--c-pink);border-color:var(--c-pink);color:#fff}
+.weekplain .mini-week>div:nth-child(-n+8) .dot.on{background:var(--c-orange);border-color:var(--c-orange)}
+.livewo .pulse{background:var(--c-green)}
+/* training = blue: calendar, workout timers, plan */
+.calday.on{background:var(--c-blue);color:#fff}
+.calday.rst{background:color-mix(in srgb,var(--c-blue) 18%,transparent);color:var(--c-blue)}
+.calday.today{border-color:var(--c-orange)}
+.callegend .lg.on{background:var(--c-blue)!important}.callegend .lg.rst{background:color-mix(in srgb,var(--c-blue) 25%,transparent)!important}
+.daily .lab{color:var(--c-blue)}
+.done.on{background:var(--c-green);border-color:var(--c-green)}
+/* food = green, macros coloured */
+.fbar i{background:var(--c-green)}
+.cup.on{background:var(--c-teal);border-color:var(--c-teal);color:#fff}
+.mealcard .pillbtn{color:var(--c-green)}
+/* moods: red to green when picked */
+.moods button.on{color:#fff;border-color:transparent}
+.moods button.m1.on{background:var(--c-red)}.moods button.m2.on{background:var(--c-orange)}.moods button.m3.on{background:var(--c-yellow);color:#1a1a1a}
+.moods button.m4.on{background:var(--c-teal)}.moods button.m5.on{background:var(--c-green)}
+/* small accents */
+.pr{color:var(--c-orange)}
+.likebtn.on{color:var(--c-pink);border-color:var(--c-pink)}.likebtn.on svg{fill:var(--c-pink)}
+.cmtstrip.new .who::before{background:var(--c-blue)}
+.cmtstrip svg{color:var(--c-blue)}
+.cheered svg{color:var(--c-pink)}
+.ndot{background:var(--c-pink)}
+.live.ok i{background:var(--c-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-green) 25%,transparent)}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -676,7 +725,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v24';sfStep('script');
+window.SF_VER='v25';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -1302,7 +1351,7 @@ function weekDone(p){const ws=weekStart();return new Set(p.logs.filter(l=>l.ex!=
 function ringHTML(done,goal){
   const r=27,c=2*Math.PI*r,f=Math.min(1,done/goal);
   return `<div class="ring" title="Weekly goal"><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="32" r="${r}" stroke="var(--line)" stroke-width="5" fill="none"/>
-    <circle cx="32" cy="32" r="${r}" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 32 32)"/></svg>
+    <circle cx="32" cy="32" r="${r}" stroke="var(--c-orange)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 32 32)"/></svg>
     <div class="rin"><b>${done}/${goal}</b></div><div class="rlab">${done>=goal?'goal hit!':'this week'}</div></div>`;
 }
 const prListHTML=prs=>prs.length?`<ul class="prlist">${prs.map(([n,p])=>`<li>${ic('trophy')} <b>${esc(n)}</b>: ${esc(p)}</li>`).join('')}</ul>`:'';
@@ -1355,7 +1404,7 @@ function entryRow(l,prof,editable){
   const tag=editable?'button':'div';
   const prs=prsOf(l,prof);
   return `<${tag} class="entry ${editable?'tap':''}" ${editable?`data-act="edit" data-id="${l.id}"`:''}>
-    <div class="ico">${icon}</div><div class="grow"><div class="t">${esc(ex.n)}${prs.length?` <span class="pr">${ic('trophy')} PR</span>`:''}</div><div class="s">${esc(summary(l,prof))}</div></div>
+    <div class="ico cat-${l.ex==='rest'?'rest':ex.cat}">${icon}</div><div class="grow"><div class="t">${esc(ex.n)}${prs.length?` <span class="pr">${ic('trophy')} PR</span>`:''}</div><div class="s">${esc(summary(l,prof))}</div></div>
     ${editable?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>':''}</${tag}>${l.ex==='rest'?'':cmtStrip(prof?.id,'l',l.id,ex.n)}`;
 }
 /* Comments: both partners can comment on each other's food and exercises, and reply.
@@ -1417,7 +1466,7 @@ function renderInner(){
   const tabs=[['today','Today',I.home],['history','Progress',I.hist],['log','Workout',I.plus],['food','Food',I.food],['together','Together',I.duo]];
   nav.innerHTML=`<div class="in">${tabs.map(([k,l,ic])=>k==='log'
     ?`<button class="plus ${ui.tab===k?'on':''}" data-act="tab" data-t="${k}" aria-label="Log a workout"><span class="p">${ic}</span>${l}</button>`
-    :`<button class="${ui.tab===k?'on':''}" data-act="tab" data-t="${k}">${ic}${l}${k==='together'&&feedNew()&&ui.tab!=='together'?'<i class="ndot" aria-label="New photos"></i>':''}</button>`).join('')}</div>`;
+    :`<button class="t-${k} ${ui.tab===k?'on':''}" data-act="tab" data-t="${k}">${ic}${l}${k==='together'&&feedNew()&&ui.tab!=='together'?'<i class="ndot" aria-label="New photos"></i>':''}</button>`).join('')}</div>`;
   const car={};document.querySelectorAll('.phcar[data-pid]').forEach(c=>{if(c.scrollLeft)car[c.dataset.pid]=c.scrollLeft;});
   app.innerHTML=(['today','together'].includes(ui.tab)?safariNote():'')+({today:viewToday,log:viewLog,history:viewHistory,together:viewTogether,guide:viewGuide,food:viewFood}[ui.tab]||viewToday)();
   if(ui.tab==='log'&&ui.logMode==='ex') renderExList();
@@ -1502,12 +1551,12 @@ function viewToday(){
     ${todays.length?'':`<button class="btn secondary" data-act="rest">${ic('moon')} Rest day <span class="muted" style="font-weight:500">${Math.max(0,restLeft)} left</span></button>`}
   </div>
   <div class="card"><h2>How are you feeling today?</h2>
-    <div class="moods">${MOODS.map(([v,e,l])=>`<button class="${mood?.m===v?'on':''}" data-act="mood" data-v="${v}"><b>${moodIcon(e,'30px')}</b>${l}</button>`).join('')}</div>
+    <div class="moods">${MOODS.map(([v,e,l])=>`<button class="m${v} ${mood?.m===v?'on':''}" data-act="mood" data-v="${v}"><b>${moodIcon(e,'30px')}</b>${l}</button>`).join('')}</div>
     ${mood?`<div class="tags">${MOOD_TAGS.map(tg=>`<button class="${mood.tags?.includes(tg)?'on':''}" data-act="mtag" data-t="${tg}">${tg}</button>`).join('')}</div>`:''}
   </div>
   <div class="card"><h2>Today's summary</h2>
     ${todays.length?`${statsHTML(sum,true)}${prListHTML(sum.prs)}
-      ${sum.sess.map(s=>`<button class="entry tap" data-act="sess" data-id="${s.id}"><div class="ico">${ic('timer')}</div><div class="grow"><div class="t">Workout · ${Math.round((s.end-s.start)/60000)} min</div><div class="s">${new Date(s.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}–${new Date(s.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${s.moodBefore||s.moodAfter?` · mood ${moodE(s.moodBefore)||'–'} → ${moodE(s.moodAfter)||'–'}`:''}</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}
+      ${sum.sess.map(s=>`<button class="entry tap" data-act="sess" data-id="${s.id}"><div class="ico tint-blue">${ic('timer')}</div><div class="grow"><div class="t">Workout · ${Math.round((s.end-s.start)/60000)} min</div><div class="s">${new Date(s.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}–${new Date(s.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${s.moodBefore||s.moodAfter?` · mood ${moodE(s.moodBefore)||'–'} → ${moodE(s.moodAfter)||'–'}`:''}</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}
       <div style="margin-top:6px">${todays.map(l=>entryRow(l,p,true)).join('')}</div>`
     :`<div class="row" style="gap:12px;margin-top:4px"><div class="ico">${ic('run')}</div><div class="small muted grow">Nothing logged yet today. Tap <b style="color:var(--ink)">Start</b> on today's workout, or log any exercise.</div></div>`}
   </div>
@@ -1559,7 +1608,7 @@ function renderExList(){
   const ranked=q?searchRank(list,q,exFieldsOf):list.slice();list.length=0;list.push(...ranked);
   const row=e=>{const mt=exMeta(e),kind=e.k==='c'?' · minutes':e.k==='t'?' · timed':e.nw?' · reps':'';
     return `<div class="entry">
-      <button class="row grow tap" style="text-align:left;min-width:0" data-act="pick" data-id="${e.id}"><div class="ico">${exPic(e)}</div>
+      <button class="row grow tap" style="text-align:left;min-width:0" data-act="pick" data-id="${e.id}"><div class="ico cat-${e.cat}">${exPic(e)}</div>
       <div class="grow" style="min-width:0"><div class="t">${esc(e.n)}</div><div class="s">${e.from?`<span style="color:var(--ink)">${esc(S.profiles[e.from]?.name||'Partner')}'s</span> · `:''}${musNames(mt.p)} · ${EQUIP[mt.eq]}${kind}</div></div></button>
       <button class="star" data-act="ex-stats" data-id="${e.id}" aria-label="Stats for ${esc(e.n)}">${ic('bars')}</button>
       <button class="star ${favs.has(e.id)?'on':''}" data-act="fav" data-id="${e.id}" aria-label="Favorite">${ic('star')}</button></div>`;};
@@ -1593,7 +1642,7 @@ function histLogHTML(){
     const s=daySum(p,d);
     const bits=[s.mins&&`${s.mins} min`,s.sets&&`${s.sets} sets`,s.reps&&`${s.reps} reps`,s.cmin&&`${s.cmin} cardio min`,s.prs.length&&`${ic('trophy')} ${s.prs.length}`,s.mood&&moodE(s.mood.m)].filter(Boolean).join(' · ');
     out+=`<div class="daylabel" style="display:flex;justify-content:space-between;gap:8px"><span>${fmtDate(d)}</span><span style="text-transform:none;letter-spacing:0;font-weight:600">${bits}</span></div>
-    <div class="card" style="padding:4px 16px">${s.sess.map(x=>`<button class="entry tap" data-act="sess" data-id="${x.id}"><div class="ico">${ic('timer')}</div><div class="grow"><div class="t">Workout · ${Math.round((x.end-x.start)/60000)} min</div><div class="s">Mood ${moodE(x.moodBefore)||'–'} → ${moodE(x.moodAfter)||'–'} · tap for summary</div></div></button>`).join('')}
+    <div class="card" style="padding:4px 16px">${s.sess.map(x=>`<button class="entry tap" data-act="sess" data-id="${x.id}"><div class="ico tint-blue">${ic('timer')}</div><div class="grow"><div class="t">Workout · ${Math.round((x.end-x.start)/60000)} min</div><div class="s">Mood ${moodE(x.moodBefore)||'–'} → ${moodE(x.moodAfter)||'–'} · tap for summary</div></div></button>`).join('')}
     ${logs.filter(l=>l.date===d).map(l=>entryRow(l,p,true)).join('')}</div>`;
   }
   return out;
@@ -1641,7 +1690,7 @@ function calHTML(){
   const d=ui.selDay;let det='';
   if(d){const x=daySum(p,d),ls=p.logs.filter(l=>l.date===d),k=foodTot(d).kcal;
     det=`<div class="card"><div class="row between"><h2>${fmtDate(d)}</h2>${x.mood?`<span>${moodE(x.mood.m)}</span>`:''}</div>
-      ${ls.length||x.sess.length?statsHTML(x,true)+x.sess.map(z=>`<button class="entry tap" data-act="sess" data-id="${z.id}"><div class="ico">${ic('timer')}</div><div class="grow"><div class="t">${esc(z.name||'Workout')} · ${Math.round((z.end-z.start)/60000)} min</div><div class="s">Tap for the summary</div></div></button>`).join('')+ls.map(l=>entryRow(l,p,true)).join(''):'<p class="small muted" style="margin:0">Nothing logged this day.</p>'}
+      ${ls.length||x.sess.length?statsHTML(x,true)+x.sess.map(z=>`<button class="entry tap" data-act="sess" data-id="${z.id}"><div class="ico tint-blue">${ic('timer')}</div><div class="grow"><div class="t">${esc(z.name||'Workout')} · ${Math.round((z.end-z.start)/60000)} min</div><div class="s">Tap for the summary</div></div></button>`).join('')+ls.map(l=>entryRow(l,p,true)).join(''):'<p class="small muted" style="margin:0">Nothing logged this day.</p>'}
       ${k?`<button class="linkbtn small" style="margin-top:8px;color:var(--muted)" data-act="food-day" data-d="${d}">${ic('apple')} ${k.toLocaleString()} kcal eaten · open food log</button>`:''}
       ${dayPhotosHTML(d)}</div>`;}
   return seg+body+det+`<button class="btn ghost" style="margin-top:4px" data-act="hv" data-v="log">${ic('list')} Full log, newest first</button>`;
@@ -1705,7 +1754,7 @@ function chartsHTML(){
   <div class="card"><h2>${ic('dumbbell')} Weekly volume</h2><p class="small muted" style="margin:-4px 0 8px">Total ${unitW()} lifted (weight × reps) each week.</p>${barSVG(vol,lab,{label:'Weekly volume'})}</div>
   ${exCard}
   <div class="card"><h2>${ic('calendar')} Consistency map</h2><p class="small muted" style="margin:-4px 0 10px">Last 18 weeks. Darker means more sets. Columns are weeks, Monday at the top.</p><div class="heat">${heat}</div></div>
-  <button class="card tap bigcard" data-act="hv" data-v="mus"><div class="ico">${ic('body')}</div><div class="grow"><b>Muscle map</b><div class="small muted">Sets for shoulders, back, quads, hamstrings and more</div></div>${ic('right')}</button>`;
+  <button class="card tap bigcard" data-act="hv" data-v="mus"><div class="ico tint-pink">${ic('body')}</div><div class="grow"><b>Muscle map</b><div class="small muted">Sets for shoulders, back, quads, hamstrings and more</div></div>${ic('right')}</button>`;
 }
 const lenU=()=>S.units==='kg'?'cm':'in';
 const MEAS=[['w','Weight',()=>unitW()],['bf','Body fat',()=>'%'],['waist','Waist',lenU],['hips','Hips',lenU],['chest','Chest',lenU],['arm','Arm',lenU],['thigh','Thigh',lenU]];
@@ -1720,7 +1769,7 @@ function bodyHTML(){
     <button class="btn" data-act="meas-new">${ic('plus')} Log measurements</button></div>
   ${ms.length?`<div class="stats meas">${tiles}</div>
   <div class="card"><h2>${esc(kn)} <span class="small muted">${ku()}</span></h2>${lineSVG(pts)}</div>
-  <div class="card"><h2>History</h2>${ms.slice().reverse().map(m=>`<button class="entry tap" data-act="meas-edit" data-id="${m.id}"><div class="ico">${ic('ruler')}</div><div class="grow"><div class="t">${fmtDate(m.date)}</div><div class="s">${MEAS.filter(([key])=>m[key]!==''&&m[key]!=null).map(([key,n,u])=>`${n} ${m[key]}${u()==='%'?'%':' '+u()}`).join(' · ')}</div></div></button>`).join('')}</div>`
+  <div class="card"><h2>History</h2>${ms.slice().reverse().map(m=>`<button class="entry tap" data-act="meas-edit" data-id="${m.id}"><div class="ico tint-purple">${ic('ruler')}</div><div class="grow"><div class="t">${fmtDate(m.date)}</div><div class="s">${MEAS.filter(([key])=>m[key]!==''&&m[key]!=null).map(([key,n,u])=>`${n} ${m[key]}${u()==='%'?'%':' '+u()}`).join(' · ')}</div></div></button>`).join('')}</div>`
   :`<div class="card empty"><div class="big">${ic('ruler')}</div>No measurements yet. Your first one becomes the starting point for every chart.</div>`}`;
 }
 function measSheetHTML(m){
@@ -2089,7 +2138,7 @@ const kcalGoal=(p=me())=>p&&p.id!==S.meId?(p.fg?.kcal||2000):S.kcalGoal||2000,pr
 function foodCardHTML(){
   const t=foodTot(today());if(!t.kcal&&!S.kcalGoal)return '';
   const pc=Math.min(100,t.kcal/kcalGoal()*100);
-  return `<button class="card tap" style="width:100%;text-align:left" data-act="tab" data-t="food"><div class="row between"><b>${ic('apple')} Food today</b><span class="small muted">${r0(t.kcal).toLocaleString()} / ${kcalGoal().toLocaleString()} kcal</span></div><div class="fbar" style="margin-top:10px"><i style="width:${pc}%"></i></div><div class="small muted" style="margin-top:6px">Protein ${r0(t.p)} / ${protGoal()} g</div></button>`;
+  return `<button class="card tap" style="width:100%;text-align:left" data-act="tab" data-t="food"><div class="row between"><b>${ic('apple','',"color:var(--c-green)")} Food today</b><span class="small muted">${r0(t.kcal).toLocaleString()} / ${kcalGoal().toLocaleString()} kcal</span></div><div class="fbar" style="margin-top:10px"><i style="width:${pc}%"></i></div><div class="small muted" style="margin-top:6px">Protein ${r0(t.p)} / ${protGoal()} g</div></button>`;
 }
 function viewFood(){
   const pr=partner(),who=pr&&ui.fwho==='pr'?pr:me(),mine=who===me();
@@ -2101,7 +2150,7 @@ function viewFood(){
   <div class="calnav" style="margin-bottom:12px"><button class="iconbtn" data-act="food-nav" data-d="-1" aria-label="Previous day">${ic('left')}</button><b>${d===today()?'Today':fmtDate(d)}</b><button class="iconbtn" data-act="food-nav" data-d="1" aria-label="Next day" ${d>=today()?'disabled style="opacity:.3"':''}>${ic('right')}</button></div>
   <div class="card"><div class="row between" style="align-items:flex-end"><div><b style="font-size:24px">${r0(t.kcal).toLocaleString()}</b> <span class="muted">/ ${g.toLocaleString()} kcal</span></div><span class="small" style="color:${left<0?'var(--danger)':'var(--muted)'}">${left<0?`${r0(-left)} over`:`${r0(left)} left`}</span></div>
     <div class="fbar" style="margin:10px 0 14px"><i style="width:${Math.min(100,t.kcal/g*100)}%"></i></div>
-    ${mac('Protein',t.p,protGoal(who))}${mac('Carbs',t.c,0)}${mac('Fat',t.f,0)}</div>
+    ${mac('Protein',t.p,protGoal(who),'var(--c-pink)')}${mac('Carbs',t.c,0,'var(--c-orange)')}${mac('Fat',t.f,0,'var(--c-purple)')}</div>
   ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-add" data-m="">${ic('search')} Search foods</button><button class="btn secondary" data-act="food-scan">${ic('scan')} Scan barcode</button></div>`:''}
   ${!mine&&!items.length?`<div class="card small muted" style="text-align:center">${esc(who.name)} hasn't logged food ${d===today()?'today':'this day'}${who.syncedAt?` · synced ${fmtAgo(who.syncedAt)}`:''}</div>`:''}
   ${MEALS.map(([m,n])=>{const es=items.filter(e=>e.meal===m),k=es.reduce((a,e)=>a+num(e.kcal),0);
@@ -2134,7 +2183,7 @@ const waterGoal=()=>S.waterGoal||8;
 function waterHTML(who,d,mine){
   const n=(who.water||{})[d]||0,g=mine?waterGoal():(who.wg||8);if(!mine&&!n)return '';
   let cups='';for(let i=0;i<Math.max(g,n);i++)cups+=mine?`<button class="cup ${i<n?'on':''}" data-act="water" data-n="${i+1}" aria-label="${i+1} glass${i?'es':''}">${ic('drop')}</button>`:`<span class="cup ${i<n?'on':''}">${ic('drop')}</span>`;
-  return `<div class="card"><div class="row between"><h2 style="margin:0">${ic('drop')} Water</h2><span class="small muted">${n} of ${g} glasses · ${r1(n*.25)} L</span></div><div class="cups">${cups}</div>${mine?`<div class="small muted" style="margin-top:8px">Tap a glass to fill up to it. Tap the last full one to empty it.</div>`:''}</div>`;
+  return `<div class="card"><div class="row between"><h2 style="margin:0">${ic('drop','',"color:var(--c-teal)")} Water</h2><span class="small muted">${n} of ${g} glasses · ${r1(n*.25)} L</span></div><div class="cups">${cups}</div>${mine?`<div class="small muted" style="margin-top:8px">Tap a glass to fill up to it. Tap the last full one to empty it.</div>`:''}</div>`;
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
 function foodAddHTML(){
@@ -2353,8 +2402,8 @@ function musSheetHTML(k){
   <p class="small muted" style="margin:-6px 0 10px">${fmtSets(L.m[k]||0)} sets in the last ${per} days</p>
   <div class="card"><h2>Sets per week</h2>${barSVG(vals,wk.map(w=>`${parseD(w).getDate()}/${parseD(w).getMonth()+1}`),{goal:MTARGET[k],label:'Sets per week'})}${MTARGET[k]?`<p class="small muted" style="margin:6px 0 0">Dashed line: about ${MTARGET[k]} sets a week.</p>`:''}</div>
   ${done.length?`<div class="card"><h2>What you did</h2>${done.map(([id,n])=>{const e=exById(id,p),main=exMeta(e).p.includes(k);
-    return `<button class="entry tap" data-act="ex-stats" data-id="${id}"><div class="ico">${exPic(e)}</div><div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${main?'Main muscle':'Helper muscle'} · ${EQUIP[exMeta(e).eq]}</div></div><b>${fmtSets(n)}</b></button>`;}).join('')}</div>`:''}
-  ${lib.length?`<div class="card"><h2>${done.length?'More to try':'Exercises for it'}</h2>${lib.slice(0,10).map(e=>`<button class="entry tap" data-act="pick" data-id="${e.id}"><div class="ico">${exPic(e)}</div><div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${EQUIP[exMeta(e).eq]}</div></div>${ic('plus')}</button>`).join('')}</div>`:''}`;
+    return `<button class="entry tap" data-act="ex-stats" data-id="${id}"><div class="ico cat-${e.cat}">${exPic(e)}</div><div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${main?'Main muscle':'Helper muscle'} · ${EQUIP[exMeta(e).eq]}</div></div><b>${fmtSets(n)}</b></button>`;}).join('')}</div>`:''}
+  ${lib.length?`<div class="card"><h2>${done.length?'More to try':'Exercises for it'}</h2>${lib.slice(0,10).map(e=>`<button class="entry tap" data-act="pick" data-id="${e.id}"><div class="ico cat-${e.cat}">${exPic(e)}</div><div class="grow"><div class="t">${esc(e.n)}</div><div class="s">${EQUIP[exMeta(e).eq]}</div></div>${ic('plus')}</button>`).join('')}</div>`:''}`;
 }
 function exGroups(p){const by={};for(const l of p.logs)if(l.ex!=='rest')(by[l.ex]=by[l.ex]||[]).push(l);return by;}
 function exHeadline(e,ls){
@@ -2377,7 +2426,7 @@ function exsListHTML(){
   const so=ui.exsort||'most';ids.sort(so==='az'?(a,b)=>exById(a,p).n.localeCompare(exById(b,p).n):so==='recent'?(a,b)=>last(b).localeCompare(last(a)):(a,b)=>days(b)-days(a)||last(b).localeCompare(last(a)));
   if(!ids.length)return `<div class="card empty">${Object.keys(by).length?'No exercises match.':'Exercises you log show up here with their stats.'}</div>`;
   return `<div class="card" style="padding-top:4px;padding-bottom:4px">${ids.map(id=>{const e=exById(id,p),n=days(id),ld=last(id),ago=Math.round((parseD(today())-parseD(ld))/864e5);
-    return `<button class="entry tap" data-act="ex-stats" data-id="${id}"><div class="ico">${exPic(e)}</div><div class="grow" style="min-width:0"><div class="t">${esc(e.n)}</div><div class="s">${n} time${n!==1?'s':''} · ${ago===0?'today':ago===1?'yesterday':ago+' days ago'}</div></div><span class="small" style="text-align:right;font-weight:700;max-width:40%">${esc(exHeadline(e,by[id]))}</span></button>`;}).join('')}</div>`;
+    return `<button class="entry tap" data-act="ex-stats" data-id="${id}"><div class="ico cat-${e.cat}">${exPic(e)}</div><div class="grow" style="min-width:0"><div class="t">${esc(e.n)}</div><div class="s">${n} time${n!==1?'s':''} · ${ago===0?'today':ago===1?'yesterday':ago+' days ago'}</div></div><span class="small" style="text-align:right;font-weight:700;max-width:40%">${esc(exHeadline(e,by[id]))}</span></button>`;}).join('')}</div>`;
 }
 function exStatsHTML(id){
   const p=me(),e=exById(id,p),mt=exMeta(e),ls=p.logs.filter(l=>l.ex===id).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));
@@ -2573,7 +2622,7 @@ function viewTogether(){
   return `<div class="top"><div><h1>Together</h1><div class="sub">${S.pair?liveBadge():`${esc(pr.name)} last synced ${fmtAgo(pr.syncedAt)}`}</div></div></div>${tgSeg()}
   ${!S.push?.on&&!S.pushNudged&&pushOK()&&!inIosSafari()?`<div class="card row" style="gap:12px;align-items:center">${ic('bell','',"width:26px;height:26px;flex:none")}<div class="grow small"><b>Get notified</b> when ${esc(pr.name)} comments, cheers or finishes a workout.</div><button class="pillbtn tap" data-act="push-on">Turn on</button><button class="x" data-act="push-nudge-x" aria-label="Dismiss" style="padding:4px;color:var(--muted)">${ic('x')}</button></div>`:''}
   ${pa?`<div class="card livewo"><span class="pulse"></span><div class="grow"><b>${esc(pr.name)} is working out</b><div class="small muted">${esc(pa.name)} · ${durTxt(Date.now()-pa.start)} · ${pa.sets} set${pa.sets!==1?'s':''} done</div></div></div>`:''}
-  <div class="together"><div>${ic('heart','',"width:30px;height:30px")}</div><div class="num">${ts}</div><div style="font-weight:600">day together streak</div>
+  <div class="together"><div>${ic('heart','',"width:30px;height:30px;color:var(--c-pink);fill:var(--c-pink)")}</div><div class="num">${ts}</div><div style="font-weight:600">day together streak</div>
     <div class="small" style="opacity:.9;margin-top:4px">Days you both trained or rested. Best: ${tb}</div></div>
   <div class="duo">
     <div class="person">${avatar(p,52)}<div class="nm">${esc(p.name)}</div><div class="sn">${ic('flame')} ${streakOf(a)}</div><div class="small muted">best ${bestOf(a)}</div></div>
@@ -2591,6 +2640,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 11','Colour',['Each area has its own colour: orange for streaks, blue for training, green for food, pink for your partner, teal for water. Macros, moods and each muscle group are colour-coded too']],
   ['Dec 11','Cleaner, calmer layout',['Smaller, tidier design with Apple-style spacing: one consistent rhythm, 44-point buttons, iOS-style tabs and lists, and a month calendar that fits on one screen']],
   ['Dec 11','Notifications and feed comments',['<b>Notifications</b>: turn them on in Settings (home-screen app). Get one when your partner comments, cheers, likes a photo, posts or finishes a workout, even with the app closed. Tap it to jump straight there','<b>Comments on gym photos</b> in the feed','Tap the workout on any post, yours or your partner\'s, to see every exercise and comment on each one']],
   ['Dec 11','Comments',['<b>Comment</b> on each other\'s food and exercises: tap <b>Comment</b> under any of your partner\'s meals or exercises, and reply on your own. You get a pop-up when a new one arrives, and a dot marks unread ones. Only you two see them']],
@@ -2892,7 +2942,7 @@ function renderPickList(){
   const pc=ui.pcat||'all';
   const list=allEx().filter(e=>{const mt=exMeta(e);if(pc==='fav'&&!favs.has(e.id))return false;if(MUSC[pc]&&!mt.p.includes(pc))return false;
     return true;});const list2=q?searchRank(list,q,exFieldsOf):list.slice().sort((a,b)=>favs.has(b.id)-favs.has(a.id));list.length=0;list.push(...list2);
-  el.innerHTML=list.map(e=>{const mt=exMeta(e);return `<button class="entry tap" data-act="pick-add" data-id="${e.id}"><div class="ico">${exPic(e)}</div><div class="grow" style="min-width:0"><div class="t">${esc(e.n)}</div><div class="s">${e.from?`<span style="color:var(--ink)">${esc(S.profiles[e.from]?.name||'Partner')}'s</span> · `:''}${musNames(mt.p)} · ${EQUIP[mt.eq]}</div></div><span style="color:var(--brand)">${ic('plus')}</span></button>`;}).join('')
+  el.innerHTML=list.map(e=>{const mt=exMeta(e);return `<button class="entry tap" data-act="pick-add" data-id="${e.id}"><div class="ico cat-${e.cat}">${exPic(e)}</div><div class="grow" style="min-width:0"><div class="t">${esc(e.n)}</div><div class="s">${e.from?`<span style="color:var(--ink)">${esc(S.profiles[e.from]?.name||'Partner')}'s</span> · `:''}${musNames(mt.p)} · ${EQUIP[mt.eq]}</div></div><span style="color:var(--brand)">${ic('plus')}</span></button>`;}).join('')
     ||`<div class="empty">No matches.<button class="btn secondary" style="margin-top:12px" data-act="cx-from-pick">${ic('plus')} Create "${esc(q||'a new exercise')}"</button></div>`;
 }
 function startWorkout(cfg){
