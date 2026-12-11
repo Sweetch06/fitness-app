@@ -457,6 +457,17 @@ h1,h2,h3,.top h1,.streak .num,.stat b,.together .num,.wo-stats b,.person .sn{fon
 .mealcard{padding-top:14px;padding-bottom:14px}
 .fegrid{align-items:end}
 .mealcard .pillbtn{flex:none}
+.mealtools{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.mealtools .linkbtn{margin:0;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.mealtools .linkbtn svg{width:15px;height:15px}
+.cups{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.cup{flex:1 1 0;min-width:26px;max-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--muted);padding:0}
+.cup svg{width:18px;height:18px}
+.cup.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cup.on svg{fill:currentColor}
+.toastact{margin-left:10px;background:none;border:0;color:inherit;font:inherit;font-weight:800;text-decoration:underline;padding:4px}
+.cheered{margin-top:12px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.cheered svg{width:16px;height:16px}
 .star.on{color:var(--accent)}.star.on .i{fill:var(--accent)}
 /* streak hero: no gradient */
 .streak{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px}
@@ -569,10 +580,12 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v20';sfStep('script');
+window.SF_VER='v21';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
+  drop:'<path d="M12 3.5c3 3.6 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 3-6.9 6-10.5z"/>',
+  clap:'<path d="M8 13l-2.5-4.3a1.3 1.3 0 0 1 2.2-1.3L10 11M10 11L7.6 6.8a1.3 1.3 0 0 1 2.2-1.3L13 11M13 11l-1.8-3.2a1.3 1.3 0 0 1 2.2-1.3l3.3 5.7a6 6 0 0 1-10.4 6L5 14.5a1.3 1.3 0 0 1 2.2-1.3L8 14.5M16 3l.7 1.6M19.5 5l-1.4 1.1M20.5 9h-1.7"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/>',
   grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -1347,7 +1360,7 @@ function viewToday(){
     const ps=streakOf(daysOf(pr));const pd=pr.logs.some(l=>l.date===t);
     partnerCard=`<button class="card row tap" style="width:100%;text-align:left" data-act="tab" data-t="together">
       ${avatar(pr,42)}<div class="grow"><div class="t" style="font-weight:600">${esc(pr.name)} · ${ic('flame','',"color:var(--accent)")} ${ps}</div>
-      <div class="small muted">${pd?'Trained today':'Not logged today yet'} · ${pr.active&&Date.now()-pr.active.start<6*3600e3?'working out now':S.pair?'live':'synced '+fmtAgo(pr.syncedAt)}</div></div>
+      <div class="small muted">${(()=>{const c=Object.entries(pr.ch||{}).filter(([d])=>d>=shiftD(today(),-2)).sort((a,b)=>b[1]-a[1])[0];return c?`<span style="color:var(--ink)">${ic('clap','',"width:14px;height:14px;vertical-align:-2px")} Cheered your ${c[0]===today()?'workout today':'workout'}</span> · `:'';})()}${pd?'Trained today':'Not logged today yet'} · ${pr.active&&Date.now()-pr.active.start<6*3600e3?'working out now':S.pair?'live':'synced '+fmtAgo(pr.syncedAt)}</div></div>
       <svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;
   }
   const recent=[...new Set([...p.favs,...p.logs.slice().sort((a,b)=>b.ts-a.ts).map(l=>l.ex)])].filter(id=>id!=='rest').slice(0,8);
@@ -1954,6 +1967,7 @@ const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
 const foodDay=(d,p=me())=>(p?.food||{})[d]||[];
 function foodTot(d,p=me()){return foodDay(d,p).reduce((a,e)=>({kcal:a.kcal+num(e.kcal),p:a.p+num(e.p),c:a.c+num(e.c),f:a.f+num(e.f)}),{kcal:0,p:0,c:0,f:0});}
 const r0=v=>Math.round(v),r1=v=>Math.round(v*10)/10;
+function latestKg(){const ms=(me().meas||[]).filter(m=>m.w!==''&&m.w!=null).sort((a,b)=>a.date.localeCompare(b.date));if(!ms.length)return 0;const w=num(ms[ms.length-1].w);return unitW()==='lb'?w*0.4536:w;}
 const kcalGoal=(p=me())=>p&&p.id!==S.meId?(p.fg?.kcal||2000):S.kcalGoal||2000,protGoal=(p=me())=>p&&p.id!==S.meId?(p.fg?.p||100):S.protGoal||100;
 function foodCardHTML(){
   const t=foodTot(today());if(!t.kcal&&!S.kcalGoal)return '';
@@ -1977,8 +1991,33 @@ function viewFood(){
     if(!mine&&!es.length)return '';const row=e=>`<div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.g?`${r0(e.g)} g · `:''}P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</div></div><b class="small">${r0(e.kcal)}</b>`;
     return `<div class="card mealcard"><div class="row between" style="gap:10px"><div class="grow"><h2 style="margin:0">${n}</h2><span class="small muted">${es.length?`${r0(k)} kcal · ${es.length} item${es.length>1?'s':''}`:'Nothing yet'}</span></div>
       ${mine?`<button class="pillbtn tap" data-act="food-add" data-m="${m}" aria-label="Add to ${n.toLowerCase()}">${ic('plus')} Add</button>`:''}</div>
-      ${es.length?`<div style="margin-top:6px">${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}</div>`:''}</div>`;}).join('')}
+      ${es.length?`<div style="margin-top:6px">${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}</div>`:''}
+      ${mine?mealTools(d,m,es):''}</div>`;}).join('')}
+  ${waterHTML(who,d,mine)}
   <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> and <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" style="color:inherit">USDA FoodData Central</a> (open databases). Values are estimates. ${pr?`Your food log and goals are shared with ${esc(pr.name)}.`:'Once you link with your partner, you can see each other\'s food.'}</p>`;
+}
+/* Meal shortcuts: repeat yesterday's meal, copy a past meal to today, save a meal you eat often */
+function mealTools(d,m,es){
+  const b=[];
+  if(!es.length&&d===today()){const y=foodDay(shiftD(d,-1)).filter(e=>e.meal===m);if(y.length)b.push(`<button class="linkbtn small" data-act="food-copy" data-from="${shiftD(d,-1)}" data-m="${m}">${ic('hist')} Same as yesterday · ${r0(y.reduce((a,e)=>a+num(e.kcal),0))} kcal</button>`);}
+  if(es.length&&d!==today())b.push(`<button class="linkbtn small" data-act="food-copy" data-from="${d}" data-m="${m}">${ic('plus')} Copy to today</button>`);
+  if(es.length>=2)b.push(`<button class="linkbtn small" data-act="umeal-new" data-from="${d}" data-m="${m}">${ic('star')} Save as a usual meal</button>`);
+  return b.length?`<div class="mealtools">${b.join('')}</div>`:'';
+}
+const entryCopy=e=>{const {id,ts,...x}=e;return x;};
+function copyMeal(items,meal,label){
+  const p=me(),d=ui.fday||today();p.food=p.food||{};const day=p.food[d]=p.food[d]||[];
+  const add=items.map(e=>({...entryCopy(e),meal,id:'f_'+uid(),ts:Date.now()}));day.push(...add);save();closeSheet();if(ui.tab!=='food')ui.tab='food';render();
+  toast(`${label} · ${r0(add.reduce((a,e)=>a+num(e.kcal),0))} kcal`,'check',{label:'Undo',fn:()=>{const ids=new Set(add.map(e=>e.id));p.food[d]=(p.food[d]||[]).filter(e=>!ids.has(e.id));save();render();}});
+}
+const umeals=()=>S.usualMeals||[];
+const umealKcal=u=>r0(u.items.reduce((a,e)=>a+num(e.kcal),0));
+/* Water: glasses of about 250 ml. Shared with the partner like food. */
+const waterGoal=()=>S.waterGoal||8;
+function waterHTML(who,d,mine){
+  const n=(who.water||{})[d]||0,g=mine?waterGoal():(who.wg||8);if(!mine&&!n)return '';
+  let cups='';for(let i=0;i<Math.max(g,n);i++)cups+=mine?`<button class="cup ${i<n?'on':''}" data-act="water" data-n="${i+1}" aria-label="${i+1} glass${i?'es':''}">${ic('drop')}</button>`:`<span class="cup ${i<n?'on':''}">${ic('drop')}</span>`;
+  return `<div class="card"><div class="row between"><h2 style="margin:0">${ic('drop')} Water</h2><span class="small muted">${n} of ${g} glasses · ${r1(n*.25)} L</span></div><div class="cups">${cups}</div>${mine?`<div class="small muted" style="margin-top:8px">Tap a glass to fill up to it. Tap the last full one to empty it.</div>`:''}</div>`;
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
 function foodAddHTML(){
@@ -1999,8 +2038,9 @@ function renderFoodResults(){
   const rec=(S.foodRecent||[]).filter(x=>!(x.fid&&mineIds.has(x.fid))),loc=(q?searchRank(FOOD_DB,q,ff,SYN_FOOD):FOOD_DB).slice(0,q?20:12);
   const recM=(q?searchRank(rec,q,ff,SYN_FOOD):rec).slice(0,8);
   ui.fres=[...mineM,...recM,...loc];
+  const um=(q?searchRank(umeals(),q,u=>[[u.name,1],[u.items.map(e=>e.name).join(' '),.5]],SYN_FOOD):umeals()).slice(0,6);
   const row=(x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${foodSub(x)}</div></div>${ic('plus')}</button>`;
-  let h='',o=0;const sec=(t,arr)=>{if(arr.length)h+=`<div class="lab" style="margin-top:${h?10:6}px">${t}</div>`+arr.map((x,i)=>row(x,o+i)).join('');o+=arr.length;};
+  let h=um.length?`<div class="lab" style="margin-top:6px">Usual meals</div>`+um.map(u=>`<div class="entry"><button class="grow x" style="text-align:left;color:var(--ink);min-width:0" data-act="umeal-log" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">${umealKcal(u)} kcal · ${esc(u.items.map(e=>e.name).join(', ').slice(0,70))}</div></button><button class="x" data-act="umeal-del" data-id="${u.id}" aria-label="Delete ${esc(u.name)}" style="padding:6px;color:var(--muted)">${ic('trash')}</button><button class="x" data-act="umeal-log" data-id="${u.id}" aria-label="Add">${ic('plus')}</button></div>`).join(''):'',o=0;const sec=(t,arr)=>{if(arr.length)h+=`<div class="lab" style="margin-top:${h?10:6}px">${t}</div>`+arr.map((x,i)=>row(x,o+i)).join('');o+=arr.length;};
   sec(partner()?`Our foods · you and ${esc(partner().name)}`:'My foods',mineM);sec('Recent',recM);sec('Common foods',loc);
   h+=`<div id="foff">${q.length>=3?'<p class="small muted" style="margin:12px 0">Searching food databases…</p>':q?'':`<p class="small muted" style="margin:12px 0">Type at least 3 letters to search thousands more foods${foodCCs().length?` (products sold in ${foodCCs().map(c=>CC_NAME[c]||c).join(' & ')} first)`:''}.</p>`}</div>`;
   el.innerHTML=h||'<div class="empty">No matches.</div>';
@@ -2424,7 +2464,8 @@ function viewTogether(){
   ${(()=>{const ft=foodTot(today(),pr);if(!ft.kcal)return '';const g=kcalGoal(pr);return `<button class="card tap" style="width:100%;text-align:left" data-act="fwho-go"><div class="row between"><b>${ic('apple')} ${esc(pr.name)}'s food today</b><span class="small muted">${r0(ft.kcal).toLocaleString()} / ${g.toLocaleString()} kcal</span></div><div class="fbar" style="margin-top:10px"><i style="width:${Math.min(100,ft.kcal/g*100)}%"></i></div><div class="small muted" style="margin-top:6px">Protein ${r0(ft.p)} / ${protGoal(pr)} g</div></button>`;})()}
   ${ps?`<div class="card"><h2>${esc(pr.name)}'s ${lastDay===today()?'day today':'last workout day'} · ${fmtDate(lastDay)}</h2>
     ${pm?`<p class="small" style="margin:-4px 0 10px">Feeling ${moodE(pm.m)} ${MOODS.find(m=>m[0]===pm.m)?.[2]||''}${pm.tags?.length?` · ${esc(pm.tags.join(', '))}`:''}</p>`:''}
-    ${statsHTML(ps,true)}${prListHTML(ps.prs)}</div>`:''}
+    ${statsHTML(ps,true)}${prListHTML(ps.prs)}
+    ${(S.cheers||{})[lastDay]?`<div class="cheered">${ic('clap')} You cheered ${esc(pr.name)} ${fmtAgo(S.cheers[lastDay])}</div>`:`<button class="btn secondary" style="margin-top:12px" data-act="cheer" data-d="${lastDay}">${ic('clap')} Cheer ${esc(pr.name)} on</button>`}</div>`:''}
   <div class="card weekplain"><h2>This week</h2><div class="mini-week">${head}${row(p)}${row(pr)}</div></div>
   <div class="card"><h2>${esc(pr.name)}'s recent workouts</h2>${recent.length?recent.map(l=>`<div class="small muted" style="margin-top:8px">${fmtDate(l.date)}</div>`+entryRow(l,pr,false)).join(''):'<div class="empty">Nothing yet.</div>'}</div>
   ${S.pair?`<p class="small muted" style="text-align:center">Updates arrive within a few seconds while the app is open.</p>${moreDev}`
@@ -2432,6 +2473,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 11','Meals, water and cheers',['<b>Same as yesterday</b>: one tap repeats yesterday\'s breakfast, lunch or dinner. Past meals can be copied to today','<b>Usual meals</b>: save a meal you eat often and log it again from Add food','<b>Water</b>: tap glasses on the Food page; your partner sees it too. Set your goal in Food goals','<b>Cheer</b> your partner\'s workout from Together; they see it on their Today screen','A protein target suggested from your latest weight','<b>Export CSV</b> in Settings: every set, body measurements and food, for a spreadsheet, coach or doctor','Form videos for every exercise, 130 UK foods, UK supermarket products in search']],
   ['Dec 9','Food together',['Food is now shared with your partner: switch between <b>You</b> and their name on the Food tab to see their meals, calories and protein','Their food today also shows on the Together tab','Body measurements stay private']],
   ['Dec 9','Gym photos, your own exercises, muscle map',['<b>Gym feed</b> in Together: post up to 6 photos per session, link them to a workout, like each other\'s, grid view, full-screen viewer, save or share. Photos are encrypted and only you two can see them; set a post to "only me" any time','<b>Add your own exercise</b>: name, photo of the machine, equipment (machine, cable, dumbbell, barbell, bodyweight and more), what to track (weight & reps, reps only, time or cardio), kg or lb, default sets, reps and rest, main and helper muscles','<b>Hours trained</b> per week and month, with a 12-week chart','<b>Stats for every exercise</b>: personal bests, estimated max, progress chart, history','<b>Muscle map</b>: sets per week for shoulders, chest, back, biceps, core, quads, hamstrings, glutes and more, with a weekly target','Exercises are grouped by muscle, with an equipment filter']],
   ['Dec 9','Progress, body and food',['<b>Progress</b> tab: month and week calendar, tap any day for details','Charts: workouts per week, weekly volume, exercise progress, consistency map, muscle groups','<b>Body</b>: weight, body fat and tape measurements with charts (private)','<b>Food</b> (first version): calories, protein, carbs and fat; search, barcode scan or enter manually','Guide moved to the book icon on Today']],
@@ -2439,7 +2481,7 @@ const UPDATES=[
   ['Dec 9','Faster logging',['Swipe a set left or right to delete it, with Undo','RPE slider instead of a dropdown','Real exercise photos','X button and pull down to close any sheet']],
   ['Dec 9','Live together',['Live partner sync: invite link, updates in a few seconds, "working out now" banner','Beginner Start: a 4-week beginner gym plan']],
 ];
-const NEXT_UP=['Food polish: favourites, saved meals, copy yesterday, cups and pieces as well as grams','Progress photos, private on your phone','Goal weight and measurement targets with a trend line','Shift-aware planning from your rota','Gentle reminders on days off','Cheer your partner\'s workouts and PRs'];
+const NEXT_UP=['Cups, spoons and pieces as well as grams','Progress photos, private on your phone','Goal weight and measurement targets with a trend line','Shift-aware planning from your rota','Gentle reminders on days off'];
 function viewGuide(){
   const rpe=[[1,'Barely any effort'],[3,'Easy. Could chat the whole time'],[5,'Moderate. Breathing harder, could do 5+ more reps'],[7,'Hard. About 3 reps left in the tank'],[8,'Very hard. About 2 reps left'],[9,'Maybe 1 more rep'],[10,'All-out. Nothing left']];
   const byCat=Object.entries(CATS).map(([k,[n,icn]])=>`<details><summary>${ic(icn)} ${n}</summary><div class="doc">${allEx().filter(e=>e.cat===k).map(e=>`<div class="exdoc"><b>${esc(e.n)}</b><span class="muted">${esc(e.tip||'Your own exercise.')}</span>
@@ -2894,6 +2936,8 @@ function settingsHTML(){
   <div class="setcard"><div class="lab">Backup</div><p class="small muted" style="margin:0 0 10px">Save a file with all your data. Use it to restore or move to a new phone.</p>
     <div class="btns"><button class="btn secondary" data-act="backup">Back up</button><button class="btn secondary" data-act="restore">Restore</button></div>
     <input type="file" id="restore-file" accept=".json,application/json" hidden></div>
+  <div class="setcard"><div class="lab">Export for a spreadsheet</div><p class="small muted" style="margin:0 0 10px">Workouts (every set), body measurements and food as CSV files. Opens in Numbers, Excel or Google Sheets, handy for a coach or doctor.</p>
+    <button class="btn secondary" data-act="export-csv">${ic('upload')} Export CSV files</button></div>
   ${partner()?`<div class="setcard"><div class="lab">Partner</div><button class="btn danger" data-act="unlink">Remove ${esc(partner().name)}</button></div>`:''}
   <div class="setcard"><div class="lab">Danger zone</div><button class="btn danger" data-act="reset">Erase everything on this phone</button></div>`;
 }
@@ -2955,14 +2999,19 @@ function myPayload(){
   // Exercises and foods you created (photos stay on your phone); deleted ones are sent as {id,del} so they disappear on the partner's phone too
   const cx=(S.custom||[]).filter(x=>!x.from).slice(-300).map(({img,...x})=>x.del?{id:x.id,del:1}:x);
   const mf=(S.myFoods||[]).filter(x=>!x.from).slice(0,500).map(x=>x.del?{id:x.id,del:1}:x);
-  return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes,food,fg:{kcal:S.kcalGoal||0,p:S.protGoal||0},cx,mf};
+  return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes,food,fg:{kcal:S.kcalGoal||0,p:S.protGoal||0},cx,mf,
+    water:Object.fromEntries(Object.entries(p.water||{}).filter(([d,n])=>d>=fcut&&n>0)),wg:waterGoal(),
+    ch:Object.fromEntries(Object.entries(S.cheers||{}).filter(([d])=>d>=fcut))};
 }
 function myCode(){return 'SHIFTFIT:'+b64e(JSON.stringify({...myPayload(),at:Date.now()}));}
 function applyPartner(d,at){
   const old=S.profiles[d.id];
-  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},syncedAt:at||d.at||Date.now()};
+  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},water:d.water&&typeof d.water==='object'?d.water:{},wg:nOr(d.wg,8),ch:d.ch&&typeof d.ch==='object'?d.ch:{},syncedAt:at||d.at||Date.now()};
   if(S.partnerId&&S.partnerId!==d.id)delete S.profiles[S.partnerId];
   S.partnerId=d.id;
+  // A new cheer from the partner on one of your workout days
+  const seen=S.cheerSeen||0,newest=Math.max(0,...Object.values(d.ch||{}).map(Number).filter(Number.isFinite));
+  if(newest>seen){S.cheerSeen=newest;if(old)setTimeout(()=>toast(`${String(d.name||'Your partner').slice(0,24)} cheered your workout`,'clap'),600);}
   mergeShared(S.custom=S.custom||[],d.cx,d.id,cleanSharedEx);mergeShared(S.myFoods=S.myFoods||[],d.mf,d.id,cleanSharedFood);FOOD_VOCAB=null;
   return !old;
 }
@@ -3086,6 +3135,20 @@ async function backup(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
+async function exportCSV(){
+  const p=me(),q=v=>{const t=String(v??'');return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;},csv=rows=>rows.map(r=>r.map(q).join(',')).join('\n');
+  const sess=Object.fromEntries((p.sessions||[]).map(x=>[x.id,x]));
+  const w=[['date','workout','exercise','set','reps','weight','unit','seconds','minutes','distance','rpe','note']];
+  for(const l of (p.logs||[]).filter(l=>l.ex!=='rest').sort((a,b)=>a.date.localeCompare(b.date)||a.ts-b.ts)){const e=exById(l.ex,p);
+    (l.sets||[]).forEach((st,i)=>w.push([l.date,sess[l.sid]?.name||'',e.n,i+1,st.reps??'',st.w??'',st.w!=null?(l.wu||unitW()):'',st.sec??'',st.min??'',st.dist??'',st.diff??st.rpe??'',i?'':l.note||'']));}
+  const m=[['date',...MEAS.map(([k,n,u])=>`${n} (${u()})`)]];for(const x of (p.meas||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)))m.push([x.date,...MEAS.map(([k])=>x[k]??'')]);
+  const f=[['date','meal','food','brand','grams','kcal','protein_g','carbs_g','fat_g']];
+  for(const d of Object.keys(p.food||{}).sort())for(const e of p.food[d])f.push([d,MEALS.find(x=>x[0]===e.meal)?.[1]||'',e.name,e.brand||'',e.g?r1(num(e.g)):'',r0(num(e.kcal)),r1(num(e.p)),r1(num(e.c)),r1(num(e.f))]);
+  const files=[['workouts',w],['body',m],['food',f]].filter(([,r])=>r.length>1).map(([n,r])=>new File(['\ufeff'+csv(r)],`shiftfit-${n}-${today()}.csv`,{type:'text/csv'}));
+  if(!files.length)return toast('Nothing to export yet');
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:'Shift Fit export'});return;}catch(e){if(e.name==='AbortError')return;}}
+  for(const fl of files){const a=document.createElement('a');a.href=URL.createObjectURL(fl);a.download=fl.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+}
 function restore(file){
   const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.profiles||!d.meId)throw 0;
@@ -3096,7 +3159,8 @@ function restore(file){
 
 /* ============ Actions ============ */
 let toastT;
-function toast(m,icon){const t=$('#toast');t.innerHTML=(icon?ic(icon):'')+esc(m);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+function toast(m,icon,act){const t=$('#toast');t.innerHTML=(icon?ic(icon):'')+esc(m)+(act?`<button class="toastact">${esc(act.label)}</button>`:'');t.style.pointerEvents=act?'auto':'';
+  if(act)t.querySelector('.toastact').onclick=()=>{t.classList.remove('show');act.fn();};t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('show');t.style.pointerEvents='';},act?5000:2600);}
 function setTab(t){if(t==='food'&&ui.tab!=='food')ui.fwho='me';ui.tab=t;render();window.scrollTo(0,0);}
 
 const ACT={
@@ -3371,6 +3435,19 @@ const ACT={
   'food-nav':d=>{const n=shiftD(ui.fday||today(),+d.d);if(n>today())return;ui.fday=n;render();},
   'food-day':d=>{ui.fday=d.d;ui.tab='food';render();window.scrollTo(0,0);},
   'food-add':d=>{if(d.m)ui.fmeal=d.m;openSheet(foodAddHTML());$('#sheet').classList.add('tall');renderFoodResults();},
+  'food-copy':d=>{const items=foodDay(d.from).filter(e=>e.meal===d.m);if(!items.length)return;ui.fday=today();copyMeal(items,d.m,d.from===shiftD(today(),-1)?'Copied yesterday\'s '+MEALS.find(x=>x[0]===d.m)[1].toLowerCase():'Copied to today');},
+  'umeal-new':d=>{const items=foodDay(d.from).filter(e=>e.meal===d.m);if(!items.length)return;ui.umealSrc={from:d.from,m:d.m};const mn=MEALS.find(x=>x[0]===d.m)[1];
+    openSheet(`<div class="row between"><h2>Save as a usual meal</h2></div><p class="small muted">Log all ${items.length} items again with one tap from <b>Add food</b>.</p>
+      <div class="lab">Name</div><input class="field" id="um-name" value="My usual ${mn.toLowerCase()}" autocomplete="off" maxlength="40" style="margin-bottom:10px">
+      <div class="small muted" style="margin-bottom:12px">${esc(items.map(e=>e.name).join(', '))} · ${r0(items.reduce((a,e)=>a+num(e.kcal),0))} kcal</div>
+      <button class="btn" data-act="umeal-save">Save meal</button>`);},
+  'umeal-save':()=>{const src=ui.umealSrc;if(!src)return;const items=foodDay(src.from).filter(e=>e.meal===src.m).map(entryCopy);const name=($('#um-name').value||'').trim().slice(0,40)||'My usual meal';
+    S.usualMeals=[{id:'um_'+uid(),name,m:src.m,items},...umeals()].slice(0,40);save();closeSheet();render();toast(`Saved “${name}”. Find it in Add food`,'star');},
+  'umeal-log':d=>{const u=umeals().find(x=>x.id===d.id);if(u)copyMeal(u.items,ui.fmeal||u.m||defMeal(),`Added ${u.name}`);},
+  'umeal-del':d=>{const u=umeals().find(x=>x.id===d.id);if(!u||!confirm(`Delete “${u.name}”? Food you already logged stays.`))return;S.usualMeals=umeals().filter(x=>x.id!==d.id);save();renderFoodResults();},
+  water:d=>{const p=me(),dd=ui.fday||today();p.water=p.water||{};const cur=p.water[dd]||0,n=+d.n;p.water[dd]=n===cur?n-1:n;save();const y=window.scrollY;render();window.scrollTo(0,y);if(p.water[dd]===waterGoal()&&cur<n)toast('Water goal reached','drop');},
+  cheer:d=>{S.cheers=S.cheers||{};if(S.cheers[d.d])return;S.cheers[d.d]=Date.now();save();if(navigator.vibrate)navigator.vibrate([20,40,20]);render();toast(`Cheer sent to ${partner()?.name||'your partner'}`,'clap');if(typeof livePush==='function')livePush();},
+  'export-csv':()=>exportCSV(),
   'food-pick':d=>{const x=ui.fres?.[+d.i];if(x){document.activeElement?.blur?.();$('#sheet').classList.remove('tall');updateSheet(portionHTML(x));$('#sheet').scrollTop=0;fitSheetToKeyboard();}},
   'food-g':d=>{const i=$('#pg');if(i){i.value=d.g;$('#ptot').innerHTML=portionTot(ui.fitem,pgVal());}},
   'food-meal':d=>{ui.fmeal=d.m;document.querySelectorAll('[data-act="food-meal"]').forEach(b=>b.classList.toggle('on',b.dataset.m===d.m));},
@@ -3387,12 +3464,16 @@ const ACT={
   'food-del':d=>{const p=me(),dd=ui.fday||today();p.food[dd]=(p.food[dd]||[]).filter(x=>x.id!==d.id);save();closeSheet();render();toast('Removed');},
   'food-goals':()=>openSheet(`<div class="row between"><h2>Food goals</h2></div><p class="small muted">A daily calorie target and a protein target. Ask a doctor or dietitian if you're unsure what's right for you.</p>
     <div class="measgrid"><label><span class="lab">Calories (kcal)</span><input class="field" type="number" inputmode="numeric" id="g-kcal" value="${kcalGoal()}"></label><label><span class="lab">Protein (g)</span><input class="field" type="number" inputmode="numeric" id="g-prot" value="${protGoal()}"></label></div>
+    ${(()=>{const kg=latestKg();if(!kg)return '<p class="small muted" style="margin:-4px 0 12px">Log your weight in Progress → Body and this suggests a protein target.</p>';const lo=Math.round(kg*1.2/5)*5,hi=Math.round(kg*1.6/5)*5;
+      return `<p class="small muted" style="margin:-4px 0 12px">At ${r1(kg)} kg, a common range for people who lift is about ${lo}–${hi} g a day (1.2–1.6 g per kg). <button class="x" style="color:var(--ink);font-weight:700" data-act="g-prot-set" data-v="${hi}">Use ${hi} g</button></p>`;})()}
+    <label><span class="lab">Water (glasses a day, about 250 ml each)</span><input class="field" type="number" inputmode="numeric" id="g-water" value="${waterGoal()}" style="margin-bottom:12px"></label>
     <div class="lab" style="margin-top:4px">Show supermarket products from</div>
     <select class="field" id="g-cc" style="margin-bottom:12px"><option value="auto" ${S.foodCC===undefined?'selected':''}>Automatic${(()=>{const sv=S.foodCC;delete S.foodCC;const a=foodCC();if(sv!==undefined)S.foodCC=sv;return a?` (${CC_NAME[a]||a})`:'';})()}</option>${Object.entries(CC_NAME).map(([k,n])=>`<option value="${k}" ${S.foodCC===k?'selected':''}>${n.replace(/^the /,'').replace(/^./,c=>c.toUpperCase())}</option>`).join('')}<option value="" ${S.foodCC===''?'selected':''}>Anywhere (no preference)</option></select>
     <div class="lab">Also show products from</div>
     <select class="field" id="g-cc2" style="margin-bottom:12px">${Object.entries(CC_NAME).map(([k,n])=>`<option value="${k}" ${(S.foodCC2===undefined?'united-kingdom':S.foodCC2)===k?'selected':''}>${n.replace(/^the /,'').replace(/^./,c=>c.toUpperCase())}</option>`).join('')}<option value="" ${S.foodCC2===''?'selected':''}>No second country</option></select>
     <button class="btn" data-act="food-goals-save">Save goals</button>`),
-  'food-goals-save':()=>{const k=num($('#g-kcal').value),pp=num($('#g-prot').value);if(k)S.kcalGoal=Math.round(k);if(pp)S.protGoal=Math.round(pp);const cc=$('#g-cc')?.value;if(cc==='auto')delete S.foodCC;else if(cc!=null)S.foodCC=cc;const c2=$('#g-cc2')?.value;if(c2!=null)S.foodCC2=c2;save();closeSheet();render();toast('Goals saved','check');},
+  'g-prot-set':d=>{const el=$('#g-prot');if(el)el.value=d.v;},
+  'food-goals-save':()=>{const k=num($('#g-kcal').value),pp=num($('#g-prot').value);if(k)S.kcalGoal=Math.round(k);if(pp)S.protGoal=Math.round(pp);const wg=num($('#g-water')?.value);if(wg>0&&wg<=30)S.waterGoal=Math.round(wg);const cc=$('#g-cc')?.value;if(cc==='auto')delete S.foodCC;else if(cc!=null)S.foodCC=cc;const c2=$('#g-cc2')?.value;if(c2!=null)S.foodCC2=c2;save();closeSheet();render();toast('Goals saved','check');},
   'food-scan':()=>openScanner(),
   'food-retry':()=>{const q=($('#fq')?.value||'').trim().toLowerCase();if(q.length>=3){$('#foff').innerHTML='<p class="small muted" style="margin:12px 0">Searching food databases…</p>';offSearch(q);}},
   'scan-close':()=>closeScanner(),

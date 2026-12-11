@@ -22,13 +22,13 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Gym feed | Photo posts (up to 6), linked to workouts, likes, grid, full-screen viewer, private posts. End-to-end encrypted, synced to the partner |
 | Custom exercises | Build your own: photo, equipment, tracking type (weight & reps, reps only, time, cardio), kg/lb, default plan, main and helper muscles |
 | Stats | Weekly and monthly hours trained, per-exercise stats and personal bests, muscle map with sets per week and targets |
+| Food tools | Same as yesterday, copy a meal to today, usual meals, water glasses (shared), protein target from weight |
+| Cheers & export | Cheer a partner's workout; CSV export of sets, body and food |
 | App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
 
 ## Now: polish the food draft
 
 - Test barcode scanning on real iPhones in different light; tune the scan area
-- Favourites and "copy yesterday's breakfast"
-- Saved meals (for example "my usual lunch")
 - Better portions: pieces, cups, tablespoons as well as grams
 - Food quality: hide Open Food Facts results with missing nutrition, prefer local (UK, EU, Nigeria) products
 
@@ -38,9 +38,8 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 2. **Goals and targets**: goal weight or measurement with a trend line and a projected date
 3. **Shift-aware planning**: enter the rota (days, nights, off) and the app suggests which days to train and keeps the streak fair on night-shift weeks
 4. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
-5. **Partner reactions**: tap to cheer a partner's workout or PR; weekly joint summary
+5. **Partner reactions**: weekly joint summary (cheers are live)
 6. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
-7. **Exports**: CSV of workouts, measurements and food for a coach or doctor
 
 ## Later
 

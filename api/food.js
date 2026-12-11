@@ -32,6 +32,8 @@ async function off(q, cc) {
       let k = m['energy-kcal_100g']; if (k == null && m['energy-kj_100g'] != null) k = m['energy-kj_100g'] / 4.184; if (k == null && m.energy_100g != null) k = m.energy_100g / 4.184;
       const name = String(p.product_name || p.generic_name || '').trim();
       if (k == null || !name) return null;
+      // Skip products with calories but no protein/carbs/fat listed: they'd log as zero macros.
+      if (m.proteins_100g == null && m.carbohydrates_100g == null && m.fat_100g == null) return null;
       return { name, brand: cleanBrand(p.brands), code: p.code || '', local: cc ? 1 : 0, cty: cc || undefined, per: { kcal: n(k), p: n(m.proteins_100g), c: n(m.carbohydrates_100g), f: n(m.fat_100g) }, serving: n(p.serving_quantity), src: 'off' };
     }).filter(Boolean);
   } finally { t.done(); }
