@@ -465,6 +465,19 @@ h1,h2,h3,.top h1,.streak .num,.stat b,.together .num,.wo-stats b,.person .sn{fon
 .cup svg{width:18px;height:18px}
 .cup.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .cup.on svg{fill:currentColor}
+.cmtstrip{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:0 0 10px 0;margin-top:-4px;color:var(--muted);font:inherit;font-size:13px;text-align:left;min-width:0}
+.cmtstrip svg{width:15px;height:15px;flex:none}
+.cmtstrip .who{color:var(--ink);font-weight:700;flex:none}
+.cmtstrip .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cmtstrip .cnt{margin-left:auto;flex:none;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 7px}
+.cmtstrip.new .who::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:5px;vertical-align:1px}
+.cmts{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow-y:auto}
+.cmt{max-width:82%;align-self:flex-start}
+.cmt.me{align-self:flex-end;text-align:right}
+.cmt .b{display:inline-block;text-align:left;background:var(--card2,rgba(127,127,127,.14));padding:9px 13px;border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+.cmt.me .b{background:var(--ink);color:var(--bg);border-radius:16px 16px 4px 16px}
+.cmt .m{font-size:11px;color:var(--muted);margin-top:3px}
+.cmt .m .x{font-size:11px;color:var(--muted);text-decoration:underline;padding:0}
 .toastact{margin-left:10px;background:none;border:0;color:inherit;font:inherit;font-weight:800;text-decoration:underline;padding:4px}
 .cheered{margin-top:12px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .cheered svg{width:16px;height:16px}
@@ -580,10 +593,11 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v21';sfStep('script');
+window.SF_VER='v22';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
+  chat:'<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
   drop:'<path d="M12 3.5c3 3.6 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 3-6.9 6-10.5z"/>',
   clap:'<path d="M8 13l-2.5-4.3a1.3 1.3 0 0 1 2.2-1.3L10 11M10 11L7.6 6.8a1.3 1.3 0 0 1 2.2-1.3L13 11M13 11l-1.8-3.2a1.3 1.3 0 0 1 2.2-1.3l3.3 5.7a6 6 0 0 1-10.4 6L5 14.5a1.3 1.3 0 0 1 2.2-1.3L8 14.5M16 3l.7 1.6M19.5 5l-1.4 1.1M20.5 9h-1.7"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/>',
@@ -1258,8 +1272,27 @@ function entryRow(l,prof,editable){
   const prs=prsOf(l,prof);
   return `<${tag} class="entry ${editable?'tap':''}" ${editable?`data-act="edit" data-id="${l.id}"`:''}>
     <div class="ico">${icon}</div><div class="grow"><div class="t">${esc(ex.n)}${prs.length?` <span class="pr">${ic('trophy')} PR</span>`:''}</div><div class="s">${esc(summary(l,prof))}</div></div>
-    ${editable?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>':''}</${tag}>`;
+    ${editable?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>':''}</${tag}>${l.ex==='rest'?'':cmtStrip(prof?.id,'l',l.id,ex.n)}`;
 }
+/* Comments: both partners can comment on each other's food and exercises, and reply.
+   Each person's own comments live in S.cmts and sync to the partner (payload "cm").
+   A thread key is owner:type:itemId, e.g. u_abc:f:f_123 (food) or u_abc:l:xyz (exercise log). */
+const cmtKey=(owner,type,id)=>`${owner}:${type}:${id}`;
+function cmtThread(k){const pr=partner(),mine=(S.cmts||[]).filter(c=>c.k===k&&!c.del).map(c=>({...c,by:S.meId})),theirs=pr?(pr.cm||[]).filter(c=>c.k===k).map(c=>({...c,by:pr.id})):[];
+  return [...mine,...theirs].sort((a,b)=>a.ts-b.ts);}
+function cmtStrip(owner,type,id,name){
+  const pr=partner();if(!pr||!owner||!id)return '';const k=cmtKey(owner,type,id),th=cmtThread(k),theirs=owner!==S.meId;
+  if(!th.length&&!theirs)return '';
+  const last=th[th.length-1],unread=th.some(c=>c.by!==S.meId&&c.ts>((S.cmtRead||{})[k]||0));
+  return `<button class="cmtstrip ${unread?'new':''}" data-act="cmt-open" data-k="${esc(k)}" data-n="${esc(name||'')}">${ic('chat')}${last?`<span class="who">${esc(last.by===S.meId?'You':pr.name)}:</span> <span class="txt">${esc(last.t)}</span>${th.length>1?`<span class="cnt">${th.length}</span>`:''}`:`<span class="txt">Comment</span>`}</button>`;
+}
+function cmtSheetHTML(k,name){
+  const pr=partner(),th=cmtThread(k),owner=k.split(':')[0],ownerName=owner===S.meId?'your':esc(pr?.name||'their')+"'s";
+  return `<div class="row between"><h2>${esc(name||'Comments')}</h2></div><p class="small muted" style="margin:-6px 0 10px">Comments on ${ownerName} ${k.split(':')[1]==='f'?'food':'exercise'} · only you two see these</p>
+  <div class="cmts">${th.length?th.map(c=>`<div class="cmt ${c.by===S.meId?'me':''}"><div class="b">${esc(c.t)}</div><div class="m">${c.by===S.meId?'You':esc(pr?.name||'')} · ${fmtAgo(c.ts)}${c.by===S.meId?` · <button class="x" data-act="cmt-del" data-id="${c.id}">Delete</button>`:''}</div></div>`).join(''):`<p class="small muted" style="text-align:center;margin:14px 0">No comments yet. Say something nice.</p>`}</div>
+  <div class="row" style="gap:8px;margin-top:12px"><input class="field" id="cmt-in" placeholder="Write a comment" autocomplete="off" maxlength="280" enterkeyhint="send" style="flex:1"><button class="btn" style="width:auto;padding:0 18px" data-act="cmt-send">Send</button></div>`;
+}
+function cmtMarkRead(k){S.cmtRead=S.cmtRead||{};S.cmtRead[k]=Date.now();const keys=Object.keys(S.cmtRead);if(keys.length>400)for(const x of keys.sort((a,b)=>S.cmtRead[a]-S.cmtRead[b]).slice(0,100))delete S.cmtRead[x];}
 function weekDots(p,cls=''){
   const t=today();let h='';
   for(let i=6;i>=0;i--){
@@ -1991,7 +2024,7 @@ function viewFood(){
     if(!mine&&!es.length)return '';const row=e=>`<div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.g?`${r0(e.g)} g · `:''}P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</div></div><b class="small">${r0(e.kcal)}</b>`;
     return `<div class="card mealcard"><div class="row between" style="gap:10px"><div class="grow"><h2 style="margin:0">${n}</h2><span class="small muted">${es.length?`${r0(k)} kcal · ${es.length} item${es.length>1?'s':''}`:'Nothing yet'}</span></div>
       ${mine?`<button class="pillbtn tap" data-act="food-add" data-m="${m}" aria-label="Add to ${n.toLowerCase()}">${ic('plus')} Add</button>`:''}</div>
-      ${es.length?`<div style="margin-top:6px">${es.map(e=>mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`).join('')}</div>`:''}
+      ${es.length?`<div style="margin-top:6px">${es.map(e=>(mine?`<button class="entry tap" data-act="food-edit" data-id="${e.id}">${row(e)}</button>`:`<div class="entry">${row(e)}</div>`)+cmtStrip(who.id,'f',e.id,e.name)).join('')}</div>`:''}
       ${mine?mealTools(d,m,es):''}</div>`;}).join('')}
   ${waterHTML(who,d,mine)}
   <p class="small muted" style="text-align:center">Food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> and <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" style="color:inherit">USDA FoodData Central</a> (open databases). Values are estimates. ${pr?`Your food log and goals are shared with ${esc(pr.name)}.`:'Once you link with your partner, you can see each other\'s food.'}</p>`;
@@ -2473,6 +2506,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 11','Comments',['<b>Comment</b> on each other\'s food and exercises: tap <b>Comment</b> under any of your partner\'s meals or exercises, and reply on your own. You get a pop-up when a new one arrives, and a dot marks unread ones. Only you two see them']],
   ['Dec 11','Meals, water and cheers',['<b>Same as yesterday</b>: one tap repeats yesterday\'s breakfast, lunch or dinner. Past meals can be copied to today','<b>Usual meals</b>: save a meal you eat often and log it again from Add food','<b>Water</b>: tap glasses on the Food page; your partner sees it too. Set your goal in Food goals','<b>Cheer</b> your partner\'s workout from Together; they see it on their Today screen','A protein target suggested from your latest weight','<b>Export CSV</b> in Settings: every set, body measurements and food, for a spreadsheet, coach or doctor','Form videos for every exercise, 130 UK foods, UK supermarket products in search']],
   ['Dec 9','Food together',['Food is now shared with your partner: switch between <b>You</b> and their name on the Food tab to see their meals, calories and protein','Their food today also shows on the Together tab','Body measurements stay private']],
   ['Dec 9','Gym photos, your own exercises, muscle map',['<b>Gym feed</b> in Together: post up to 6 photos per session, link them to a workout, like each other\'s, grid view, full-screen viewer, save or share. Photos are encrypted and only you two can see them; set a post to "only me" any time','<b>Add your own exercise</b>: name, photo of the machine, equipment (machine, cable, dumbbell, barbell, bodyweight and more), what to track (weight & reps, reps only, time or cardio), kg or lb, default sets, reps and rest, main and helper muscles','<b>Hours trained</b> per week and month, with a 12-week chart','<b>Stats for every exercise</b>: personal bests, estimated max, progress chart, history','<b>Muscle map</b>: sets per week for shoulders, chest, back, biceps, core, quads, hamstrings, glutes and more, with a weekly target','Exercises are grouped by muscle, with an equipment filter']],
@@ -2569,13 +2603,14 @@ function viewGuide(){
 let sheetT;
 function openSheet(html,video=''){clearTimeout(sheetT);const s=$('#sheet');s.innerHTML=`<div class="sheet-bar"><button class="sheet-x tap" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="grab"></div><div id="sv">${video}</div><div id="sb">${html}</div>`;s.scrollTop=0;s.classList.remove('tall');s.classList.add('open');$('#scrim').classList.add('open');fitSheetToKeyboard();}
 /* iPhone keyboard: keep the sheet (and the field being typed in) above the keyboard */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='cmt-in'){e.preventDefault();ACT['cmt-send']();}});
 function fitSheetToKeyboard(){const vv=window.visualViewport,s=$('#sheet');if(!vv||!s)return;const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));const on=kb>80&&s.classList.contains('open');
   s.classList.toggle('kb',on);s.style.bottom=on?kb+'px':'';s.style.maxHeight=on?(vv.height-8)+'px':'';s.style.height=on&&s.classList.contains('tall')?(vv.height-8)+'px':'';
   if(on){const f=document.activeElement;if(f&&s.contains(f)&&/INPUT|TEXTAREA/.test(f.tagName)){const r=f.getBoundingClientRect(),sr=s.getBoundingClientRect();if(r.top<sr.top+8||r.bottom>sr.bottom-8)s.scrollTop+=r.top-sr.top-60;}}}
 if(window.visualViewport){visualViewport.addEventListener('resize',fitSheetToKeyboard);visualViewport.addEventListener('scroll',fitSheetToKeyboard);}
 document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#sheet'))setTimeout(fitSheetToKeyboard,350);});
 document.addEventListener('focusout',()=>setTimeout(fitSheetToKeyboard,350));
-function closeSheet(){ui.rest=null;const s=$("#sheet");if(s.contains(document.activeElement))document.activeElement.blur();s.classList.remove('open','kb');s.style.bottom=s.style.maxHeight=s.style.height='';$('#scrim').classList.remove('open');draft=null;sheetT=setTimeout(()=>{if(!s.classList.contains('open'))s.innerHTML='';},320);}
+function closeSheet(){ui.rest=null;ui.cmtK=null;const s=$("#sheet");if(s.contains(document.activeElement))document.activeElement.blur();s.classList.remove('open','kb');s.style.bottom=s.style.maxHeight=s.style.height='';$('#scrim').classList.remove('open');draft=null;sheetT=setTimeout(()=>{if(!s.classList.contains('open'))s.innerHTML='';},320);}
 function updateSheet(html){const s=$('#sheet'),y=s.scrollTop;const b=$('#sb');if(b)b.innerHTML=html;s.scrollTop=y;}
 function setVideo(html){const v=$('#sv');if(v){v.innerHTML=html;$('#sheet').scrollTo({top:0,behavior:'smooth'});}}
 
@@ -3001,17 +3036,22 @@ function myPayload(){
   const mf=(S.myFoods||[]).filter(x=>!x.from).slice(0,500).map(x=>x.del?{id:x.id,del:1}:x);
   return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes,food,fg:{kcal:S.kcalGoal||0,p:S.protGoal||0},cx,mf,
     water:Object.fromEntries(Object.entries(p.water||{}).filter(([d,n])=>d>=fcut&&n>0)),wg:waterGoal(),
-    ch:Object.fromEntries(Object.entries(S.cheers||{}).filter(([d])=>d>=fcut))};
+    ch:Object.fromEntries(Object.entries(S.cheers||{}).filter(([d])=>d>=fcut)),
+    cm:(S.cmts||[]).filter(c=>c.ts>Date.now()-90*864e5).slice(-400).map(({id,k,t,ts})=>({id,k,t,ts}))};
 }
 function myCode(){return 'SHIFTFIT:'+b64e(JSON.stringify({...myPayload(),at:Date.now()}));}
 function applyPartner(d,at){
   const old=S.profiles[d.id];
-  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},water:d.water&&typeof d.water==='object'?d.water:{},wg:nOr(d.wg,8),ch:d.ch&&typeof d.ch==='object'?d.ch:{},syncedAt:at||d.at||Date.now()};
+  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},water:d.water&&typeof d.water==='object'?d.water:{},wg:nOr(d.wg,8),ch:d.ch&&typeof d.ch==='object'?d.ch:{},cm:Array.isArray(d.cm)?d.cm.filter(c=>c&&typeof c.id==='string'&&typeof c.k==='string'&&c.k.length<120&&typeof c.t==='string'&&Number.isFinite(+c.ts)).slice(-400).map(c=>({id:c.id.slice(0,40),k:c.k,t:c.t.slice(0,280),ts:+c.ts})):[],syncedAt:at||d.at||Date.now()};
   if(S.partnerId&&S.partnerId!==d.id)delete S.profiles[S.partnerId];
   S.partnerId=d.id;
   // A new cheer from the partner on one of your workout days
   const seen=S.cheerSeen||0,newest=Math.max(0,...Object.values(d.ch||{}).map(Number).filter(Number.isFinite));
   if(newest>seen){S.cheerSeen=newest;if(old)setTimeout(()=>toast(`${String(d.name||'Your partner').slice(0,24)} cheered your workout`,'clap'),600);}
+  // New comments from the partner on your food or exercises (or replies in a thread you're in)
+  const cSeen=S.cmtSeen||0,fresh=(S.profiles[d.id].cm||[]).filter(c=>c.ts>cSeen&&(c.k.startsWith(S.meId+':')||(S.cmts||[]).some(m=>m.k===c.k))).sort((a,b)=>a.ts-b.ts);
+  if(fresh.length){S.cmtSeen=fresh[fresh.length-1].ts;const c=fresh[fresh.length-1];if(old&&ui.cmtK!==c.k)setTimeout(()=>toast(`${String(d.name||'Partner').slice(0,24)}: ${c.t.slice(0,60)}`,'chat'),900);}
+  if(ui.cmtK&&$('#sheet')?.classList.contains('open')&&$('.cmts')){setTimeout(()=>{if($('.cmts')&&!$('#cmt-in')?.value){cmtMarkRead(ui.cmtK);updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));}},0);}
   mergeShared(S.custom=S.custom||[],d.cx,d.id,cleanSharedEx);mergeShared(S.myFoods=S.myFoods||[],d.mf,d.id,cleanSharedFood);FOOD_VOCAB=null;
   return !old;
 }
@@ -3448,6 +3488,10 @@ const ACT={
   water:d=>{const p=me(),dd=ui.fday||today();p.water=p.water||{};const cur=p.water[dd]||0,n=+d.n;p.water[dd]=n===cur?n-1:n;save();const y=window.scrollY;render();window.scrollTo(0,y);if(p.water[dd]===waterGoal()&&cur<n)toast('Water goal reached','drop');},
   cheer:d=>{S.cheers=S.cheers||{};if(S.cheers[d.d])return;S.cheers[d.d]=Date.now();save();if(navigator.vibrate)navigator.vibrate([20,40,20]);render();toast(`Cheer sent to ${partner()?.name||'your partner'}`,'clap');if(typeof livePush==='function')livePush();},
   'export-csv':()=>exportCSV(),
+  'cmt-open':d=>{ui.cmtK=d.k;ui.cmtN=d.n;cmtMarkRead(d.k);save();openSheet(cmtSheetHTML(d.k,d.n));const c=$('.cmts');if(c)c.lastElementChild?.scrollIntoView({block:'end'});},
+  'cmt-send':()=>{const el=$('#cmt-in'),t=(el?.value||'').trim().slice(0,280);if(!t||!ui.cmtK)return;S.cmts=S.cmts||[];S.cmts.push({id:'cm_'+uid(),k:ui.cmtK,t,ts:Date.now()});cmtMarkRead(ui.cmtK);save();
+    updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));$('.cmts')?.lastElementChild?.scrollIntoView({block:'end'});if(typeof livePush==='function')livePush();},
+  'cmt-del':d=>{if(!confirm('Delete this comment?'))return;S.cmts=(S.cmts||[]).filter(c=>c.id!==d.id);save();updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));if(typeof livePush==='function')livePush();},
   'food-pick':d=>{const x=ui.fres?.[+d.i];if(x){document.activeElement?.blur?.();$('#sheet').classList.remove('tall');updateSheet(portionHTML(x));$('#sheet').scrollTop=0;fitSheetToKeyboard();}},
   'food-g':d=>{const i=$('#pg');if(i){i.value=d.g;$('#ptot').innerHTML=portionTot(ui.fitem,pgVal());}},
   'food-meal':d=>{ui.fmeal=d.m;document.querySelectorAll('[data-act="food-meal"]').forEach(b=>b.classList.toggle('on',b.dataset.m===d.m));},

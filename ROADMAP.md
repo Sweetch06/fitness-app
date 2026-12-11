@@ -23,6 +23,7 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Custom exercises | Build your own: photo, equipment, tracking type (weight & reps, reps only, time, cardio), kg/lb, default plan, main and helper muscles |
 | Stats | Weekly and monthly hours trained, per-exercise stats and personal bests, muscle map with sets per week and targets |
 | Food tools | Same as yesterday, copy a meal to today, usual meals, water glasses (shared), protein target from weight |
+| Comments | Comment threads on each other's food entries and exercises, both ways, live, with unread dots and pop-ups |
 | Cheers & export | Cheer a partner's workout; CSV export of sets, body and food |
 | App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
 
