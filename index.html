@@ -532,6 +532,87 @@ nav .plus span.p{background:var(--ink);color:var(--bg);box-shadow:none}
 .wo-row.setok{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .wo-row.setok .chk,.wo-row.setok .setno{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chart polyline{stroke:var(--ink)}.chart circle{fill:var(--ink)}
+
+/* ===== Layout system (v24), Apple-style: 4/8 pt rhythm, 16 pt margins, 44 pt tap targets,
+   grouped cards with hairline separators, iOS-style segmented controls. Smaller and calmer than before. ===== */
+:root{--gap:12px;--pad:16px;--r:14px}
+body{font-size:15px;line-height:1.38;letter-spacing:-.01em}
+.app{padding:calc(env(safe-area-inset-top) + 8px) var(--pad) calc(env(safe-area-inset-bottom) + 92px)}
+/* Large title, like iOS */
+.top{margin:4px 0 16px;gap:12px;align-items:flex-end}
+.top h1{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.top .sub{font-size:13px;margin-top:3px}
+.iconbtn{width:34px;height:34px;border-radius:50%}.iconbtn svg{width:18px;height:18px}
+/* Cards = grouped sections: one radius, one padding, one gap */
+.card{padding:14px var(--pad);margin-bottom:var(--gap);border-radius:var(--r)}
+.card h2{font-size:15px;font-weight:600;margin-bottom:10px;letter-spacing:-.015em}
+.card>:last-child{margin-bottom:0}
+.sheet{padding-left:var(--pad);padding-right:var(--pad)}
+.sheet h2{font-size:20px;letter-spacing:-.02em}
+.small{font-size:13px}
+/* Section labels (iOS grouped-list headers) */
+.lab,.daylabel{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.daylabel{margin:20px 4px 8px}
+/* Buttons: 44 pt tall, 12 pt radius */
+.btn{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px;gap:7px}
+.btn svg,.btn .i{width:18px;height:18px}
+.btns{gap:10px}.btns .btn{font-size:15px;padding:0 10px}
+.btn.ghost{min-height:40px;padding:0 10px}
+.pillbtn{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px}
+.pillbtn svg{width:15px;height:15px}
+.linkbtn{min-height:32px}
+/* iOS segmented control */
+.seg{padding:2px;margin-bottom:16px;border-radius:9px;border:0!important;background:color-mix(in srgb,var(--ink) 8%,var(--card))}
+.seg button{padding:6px 4px;min-height:30px;font-size:13px;font-weight:600;border-radius:7px}
+.seg5 button{font-size:12px}
+/* Inputs */
+.field{min-height:44px;padding:10px 12px;border-radius:11px}
+.search{min-height:40px;padding-top:9px;padding-bottom:9px;border-radius:11px}
+/* List rows: 44 pt min, separators inset to the text like iOS */
+.entry{min-height:48px;padding:10px 0;gap:12px;border-top:0;position:relative}
+.entry+.entry::before,.cmtstrip+.entry::before{content:'';position:absolute;top:0;right:0;left:48px;border-top:1px solid var(--line)}
+.mealcard .entry+.entry::before,.entry:not(:has(.ico))+.entry::before{left:0}
+.entry .t{font-size:15px;font-weight:600}.entry .s{font-size:13px}
+.ico{width:36px;height:36px;border-radius:10px}.ico svg{width:18px;height:18px}
+.chip{padding:6px 12px;font-size:13px}
+.chips{padding:2px var(--pad) 8px;margin:0 calc(-1 * var(--pad))}
+/* Stats tiles */
+.stats{gap:8px;margin-bottom:var(--gap)}
+.stat{padding:10px 12px;border-radius:12px}.stat b{font-size:20px}.stat span{font-size:12px}
+.setcard{padding:14px var(--pad);border-radius:var(--r);margin-bottom:var(--gap)}
+details{border-radius:var(--r);margin-bottom:var(--gap)}
+summary{padding:13px var(--pad);min-height:44px}
+.doc{font-size:14px;padding:0 var(--pad) 14px}
+/* Hero cards */
+.streak{padding:16px;border-radius:var(--r);margin-bottom:var(--gap)}
+.streak .num{font-size:44px}.streak .num small{font-size:22px}
+.week{margin-top:12px;gap:4px}
+.dot{width:28px;height:28px}
+.ring{width:60px;top:16px;right:16px}.ring .rin{width:60px;height:60px;font-size:13px}.ring svg{width:60px;height:60px}
+.together{padding:16px;border-radius:var(--r);margin-bottom:var(--gap)}
+.together .num{font-size:36px}.together svg{width:22px!important;height:22px!important}
+.duo{gap:var(--gap);margin-bottom:var(--gap)}
+.person{padding:12px;border-radius:var(--r)}.person .sn{font-size:22px;margin-top:4px}
+.moods button b{font-size:22px}
+.emojis button{width:40px;height:40px;font-size:20px}
+.bigrow{min-height:48px;padding:0 14px;font-size:15px;border-radius:12px}
+.mealcard{padding-top:12px;padding-bottom:12px}.mealcard h2{font-size:15px}
+.cmtstrip{font-size:13px}
+/* Calendar: cells shorter than wide so the month fits without scrolling */
+.calnav{margin-bottom:10px}.calnav b{font-size:16px}.calnav .iconbtn{width:32px;height:32px}
+.calgrid{gap:3px}.calday{aspect-ratio:auto;height:38px;border-radius:9px;font-size:14px;gap:2px}
+.calh{padding-bottom:2px}
+/* Tab bar */
+nav{padding-top:4px;padding-bottom:calc(env(safe-area-inset-bottom) + 2px)}
+nav button{padding:4px 0;font-size:10px;gap:2px;font-weight:500}
+nav button svg{width:24px;height:24px}
+nav .plus span.p{width:42px;height:42px;margin-top:-14px}
+/* Workout logger */
+.wo-ex{padding:14px 0}.rt-ex{padding:12px 0}
+.spr input{height:42px;font-size:19px}
+.stepper button{height:40px;width:36px;font-size:20px}
+.done{width:30px;height:30px}
+.empty .big{font-size:32px}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -595,7 +676,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v23';sfStep('script');
+window.SF_VER='v24';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2018,7 +2099,7 @@ function viewFood(){
     ${mine?`<button class="iconbtn" data-act="food-goals" aria-label="Food goals">${ic('target')}</button>`:''}</div>
   ${pr?`<div class="seg">${[['me','You'],['pr',esc(pr.name)]].map(([k,l])=>`<button class="${(mine?'me':'pr')===k?'on':''}" data-act="fwho" data-v="${k}">${l}</button>`).join('')}</div>`:''}
   <div class="calnav" style="margin-bottom:12px"><button class="iconbtn" data-act="food-nav" data-d="-1" aria-label="Previous day">${ic('left')}</button><b>${d===today()?'Today':fmtDate(d)}</b><button class="iconbtn" data-act="food-nav" data-d="1" aria-label="Next day" ${d>=today()?'disabled style="opacity:.3"':''}>${ic('right')}</button></div>
-  <div class="card"><div class="row between" style="align-items:flex-end"><div><b style="font-size:30px">${r0(t.kcal).toLocaleString()}</b> <span class="muted">/ ${g.toLocaleString()} kcal</span></div><span class="small" style="color:${left<0?'var(--danger)':'var(--muted)'}">${left<0?`${r0(-left)} over`:`${r0(left)} left`}</span></div>
+  <div class="card"><div class="row between" style="align-items:flex-end"><div><b style="font-size:24px">${r0(t.kcal).toLocaleString()}</b> <span class="muted">/ ${g.toLocaleString()} kcal</span></div><span class="small" style="color:${left<0?'var(--danger)':'var(--muted)'}">${left<0?`${r0(-left)} over`:`${r0(left)} left`}</span></div>
     <div class="fbar" style="margin:10px 0 14px"><i style="width:${Math.min(100,t.kcal/g*100)}%"></i></div>
     ${mac('Protein',t.p,protGoal(who))}${mac('Carbs',t.c,0)}${mac('Fat',t.f,0)}</div>
   ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-add" data-m="">${ic('search')} Search foods</button><button class="btn secondary" data-act="food-scan">${ic('scan')} Scan barcode</button></div>`:''}
@@ -2076,7 +2157,7 @@ function renderFoodResults(){
   ui.fres=[...mineM,...recM,...loc];
   const um=(q?searchRank(umeals(),q,u=>[[u.name,1],[u.items.map(e=>e.name).join(' '),.5]],SYN_FOOD):umeals()).slice(0,6);
   const row=(x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${foodSub(x)}</div></div>${ic('plus')}</button>`;
-  let h=um.length?`<div class="lab" style="margin-top:6px">Usual meals</div>`+um.map(u=>`<div class="entry"><button class="grow x" style="text-align:left;color:var(--ink);min-width:0" data-act="umeal-log" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">${umealKcal(u)} kcal · ${esc(u.items.map(e=>e.name).join(', ').slice(0,70))}</div></button><button class="x" data-act="umeal-del" data-id="${u.id}" aria-label="Delete ${esc(u.name)}" style="padding:6px;color:var(--muted)">${ic('trash')}</button><button class="x" data-act="umeal-log" data-id="${u.id}" aria-label="Add">${ic('plus')}</button></div>`).join(''):'',o=0;const sec=(t,arr)=>{if(arr.length)h+=`<div class="lab" style="margin-top:${h?10:6}px">${t}</div>`+arr.map((x,i)=>row(x,o+i)).join('');o+=arr.length;};
+  let h=um.length?`<div class="lab" style="margin-top:6px">Usual meals</div>`+um.map(u=>`<div class="entry"><button class="grow x" style="text-align:left;color:var(--ink);min-width:0;padding:0" data-act="umeal-log" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">${umealKcal(u)} kcal · ${esc(u.items.map(e=>e.name).join(', ').slice(0,70))}</div></button><button class="x" data-act="umeal-del" data-id="${u.id}" aria-label="Delete ${esc(u.name)}" style="padding:6px;color:var(--muted)">${ic('trash')}</button><button class="x" data-act="umeal-log" data-id="${u.id}" aria-label="Add" style="color:var(--ink);padding:6px 0 6px 6px">${ic('plus')}</button></div>`).join(''):'',o=0;const sec=(t,arr)=>{if(arr.length)h+=`<div class="lab" style="margin-top:${h?10:6}px">${t}</div>`+arr.map((x,i)=>row(x,o+i)).join('');o+=arr.length;};
   sec(partner()?`Our foods · you and ${esc(partner().name)}`:'My foods',mineM);sec('Recent',recM);sec('Common foods',loc);
   h+=`<div id="foff">${q.length>=3?'<p class="small muted" style="margin:12px 0">Searching food databases…</p>':q?'':`<p class="small muted" style="margin:12px 0">Type at least 3 letters to search thousands more foods${foodCCs().length?` (products sold in ${foodCCs().map(c=>CC_NAME[c]||c).join(' & ')} first)`:''}.</p>`}</div>`;
   el.innerHTML=h||'<div class="empty">No matches.</div>';
@@ -2510,6 +2591,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 11','Cleaner, calmer layout',['Smaller, tidier design with Apple-style spacing: one consistent rhythm, 44-point buttons, iOS-style tabs and lists, and a month calendar that fits on one screen']],
   ['Dec 11','Notifications and feed comments',['<b>Notifications</b>: turn them on in Settings (home-screen app). Get one when your partner comments, cheers, likes a photo, posts or finishes a workout, even with the app closed. Tap it to jump straight there','<b>Comments on gym photos</b> in the feed','Tap the workout on any post, yours or your partner\'s, to see every exercise and comment on each one']],
   ['Dec 11','Comments',['<b>Comment</b> on each other\'s food and exercises: tap <b>Comment</b> under any of your partner\'s meals or exercises, and reply on your own. You get a pop-up when a new one arrives, and a dot marks unread ones. Only you two see them']],
   ['Dec 11','Meals, water and cheers',['<b>Same as yesterday</b>: one tap repeats yesterday\'s breakfast, lunch or dinner. Past meals can be copied to today','<b>Usual meals</b>: save a meal you eat often and log it again from Add food','<b>Water</b>: tap glasses on the Food page; your partner sees it too. Set your goal in Food goals','<b>Cheer</b> your partner\'s workout from Together; they see it on their Today screen','A protein target suggested from your latest weight','<b>Export CSV</b> in Settings: every set, body measurements and food, for a spreadsheet, coach or doctor','Form videos for every exercise, 130 UK foods, UK supermarket products in search']],
