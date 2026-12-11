@@ -10,11 +10,16 @@
 // POST /api/sync  { op:'img-put', id, dk, data }      -> { ok }    (photo, encrypted on the phone)
 // POST /api/sync  { op:'img-get', id }                -> { data } or 404
 // POST /api/sync  { op:'img-del', id, dk }            -> { ok }
+// POST /api/sync  { op:'push-key' }                  -> { key }   (public VAPID key for web push)
+// POST /api/sync  { op:'push-sub', pair, member, sub, prefs } -> { ok }   (save this phone's push subscription)
+// POST /api/sync  { op:'push-unsub', pair, member, endpoint } -> { ok }
+// POST /api/sync  { op:'notify', pair, member, kind, title, body, url } -> { sent }  (to the other member's phones)
 // Backups are stored under a hash of the restore code, so the code itself is never stored.
 // Photos are stored encrypted with a random per-photo key that only the owner, their partner
 // and their encrypted backup know. dk is a random delete key; only its hash is stored.
 
 const crypto = require('crypto');
+const WP = require('./webpush');
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -50,6 +55,7 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
   if (!b || typeof b !== 'object') return send(res, 400, { error: 'bad body' });
   const { op, pair, member } = b;
+  if (op === 'push-key') { try { return send(res, 200, { key: WP.vapid().pubB64 }); } catch { return send(res, 503, { error: 'no key' }); } }
 
   if (op === 'img-put' || op === 'img-get' || op === 'img-del') {
     const id = String(b.id || '');
@@ -136,6 +142,48 @@ module.exports = async (req, res) => {
       const vals = others.length ? (await redis([['MGET', ...others.map(m => `${K}:m:${m}`)]]))[0] : [];
       const list = (vals || []).filter(Boolean).map(s => { try { return JSON.parse(s); } catch { return null; } }).filter(Boolean);
       return send(res, 200, { v: ver, members: list, joined: !!isMember });
+    }
+
+    if (op === 'push-sub' || op === 'push-unsub' || op === 'notify') {
+      const [isMember] = await redis([['SISMEMBER', `${K}:members`, member]]);
+      if (!isMember) return send(res, 403, { error: 'not a member' });
+      const PK = m => `${K}:push:${m}`;
+      const load = async m => { const [v] = await redis([['GET', PK(m)]]); try { return JSON.parse(v) || []; } catch { return []; } };
+      if (op === 'push-sub') {
+        const sub = b.sub || {};
+        if (!WP.validSub(sub)) return send(res, 400, { error: 'bad subscription' });
+        const prefs = {}; for (const k of ['cm', 'ch', 'lk', 'po', 'wo']) prefs[k] = !(b.prefs && b.prefs[k] === false);
+        const list = (await load(member)).filter(x => x.endpoint !== sub.endpoint);
+        list.push({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth }, prefs, at: Date.now() });
+        await redis([['SET', PK(member), JSON.stringify(list.slice(-4)), 'EX', TTL]]);
+        return send(res, 200, { ok: true });
+      }
+      if (op === 'push-unsub') {
+        const list = (await load(member)).filter(x => x.endpoint !== String(b.endpoint || ''));
+        await redis([['SET', PK(member), JSON.stringify(list), 'EX', TTL]]);
+        return send(res, 200, { ok: true });
+      }
+      // notify: at most 60 an hour per person, so a bug can't flood the partner's phone
+      const kind = ['cm', 'ch', 'lk', 'po', 'wo'].includes(b.kind) ? b.kind : null;
+      if (!kind) return send(res, 400, { error: 'bad kind' });
+      const rk = `${K}:nrate:${member}:${Math.floor(Date.now() / 3600e3)}`;
+      const [n] = await redis([['INCR', rk], ['EXPIRE', rk, 3600]]);
+      if (n > 60) return send(res, 429, { error: 'slow down' });
+      const [members] = await redis([['SMEMBERS', `${K}:members`]]);
+      const payload = { title: String(b.title || 'Shift Fit').slice(0, 80), body: String(b.body || '').slice(0, 240), url: String(b.url || '').slice(0, 200), tag: kind + ':' + String(b.tag || '').slice(0, 80), kind };
+      let sent = 0;
+      // self: a test notification to your own phones
+      for (const m of b.self ? [member] : (members || []).filter(x => x !== member)) {
+        const list = await load(m), keep = [];
+        for (const sub of list) {
+          if (sub.prefs && sub.prefs[kind] === false) { keep.push(sub); continue; }
+          const st = await WP.sendPush(sub, payload);
+          if (st === 404 || st === 410) continue; // phone unsubscribed: forget it
+          keep.push(sub); if (st >= 200 && st < 300) sent++;
+        }
+        if (keep.length !== list.length) await redis([['SET', PK(m), JSON.stringify(keep), 'EX', TTL]]);
+      }
+      return send(res, 200, { sent });
     }
 
     if (op === 'leave') {

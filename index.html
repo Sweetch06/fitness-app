@@ -182,7 +182,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .phdots{display:flex;justify-content:center;gap:5px;margin-top:8px}.phdots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}.phdots i.on{background:var(--ink)}
 .phdots.light i{background:rgba(255,255,255,.35)}.phdots.light i.on{background:#fff}
 .pcap{margin:10px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.phws{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.phws{display:flex;align-items:center;gap:8px;width:100%;background:none;font-family:inherit;text-align:left;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
 .phws .i{width:16px;height:16px;flex:none}
 .likebtn{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .likebtn.on{color:var(--accent);border-color:var(--accent)}.likebtn.on .i{fill:var(--accent)}
@@ -465,6 +465,8 @@ h1,h2,h3,.top h1,.streak .num,.stat b,.together .num,.wo-stats b,.person .sn{fon
 .cup svg{width:18px;height:18px}
 .cup.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .cup.on svg{fill:currentColor}
+.post .cmtstrip{padding:10px 0 0;margin-top:8px;border-top:1px solid var(--line)}
+.phws-go{margin-left:auto;flex:none;font-size:12px;color:var(--muted);font-weight:600}
 .cmtstrip{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:0 0 10px 0;margin-top:-4px;color:var(--muted);font:inherit;font-size:13px;text-align:left;min-width:0}
 .cmtstrip svg{width:15px;height:15px;flex:none}
 .cmtstrip .who{color:var(--ink);font-weight:700;flex:none}
@@ -593,10 +595,11 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v22';sfStep('script');
+window.SF_VER='v23';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
   chat:'<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
   drop:'<path d="M12 3.5c3 3.6 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 3-6.9 6-10.5z"/>',
   clap:'<path d="M8 13l-2.5-4.3a1.3 1.3 0 0 1 2.2-1.3L10 11M10 11L7.6 6.8a1.3 1.3 0 0 1 2.2-1.3L13 11M13 11l-1.8-3.2a1.3 1.3 0 0 1 2.2-1.3l3.3 5.7a6 6 0 0 1-10.4 6L5 14.5a1.3 1.3 0 0 1 2.2-1.3L8 14.5M16 3l.7 1.6M19.5 5l-1.4 1.1M20.5 9h-1.7"/>',
@@ -1280,15 +1283,15 @@ function entryRow(l,prof,editable){
 const cmtKey=(owner,type,id)=>`${owner}:${type}:${id}`;
 function cmtThread(k){const pr=partner(),mine=(S.cmts||[]).filter(c=>c.k===k&&!c.del).map(c=>({...c,by:S.meId})),theirs=pr?(pr.cm||[]).filter(c=>c.k===k).map(c=>({...c,by:pr.id})):[];
   return [...mine,...theirs].sort((a,b)=>a.ts-b.ts);}
-function cmtStrip(owner,type,id,name){
+function cmtStrip(owner,type,id,name,always){
   const pr=partner();if(!pr||!owner||!id)return '';const k=cmtKey(owner,type,id),th=cmtThread(k),theirs=owner!==S.meId;
-  if(!th.length&&!theirs)return '';
+  if(!th.length&&!theirs&&!always)return '';
   const last=th[th.length-1],unread=th.some(c=>c.by!==S.meId&&c.ts>((S.cmtRead||{})[k]||0));
   return `<button class="cmtstrip ${unread?'new':''}" data-act="cmt-open" data-k="${esc(k)}" data-n="${esc(name||'')}">${ic('chat')}${last?`<span class="who">${esc(last.by===S.meId?'You':pr.name)}:</span> <span class="txt">${esc(last.t)}</span>${th.length>1?`<span class="cnt">${th.length}</span>`:''}`:`<span class="txt">Comment</span>`}</button>`;
 }
 function cmtSheetHTML(k,name){
-  const pr=partner(),th=cmtThread(k),owner=k.split(':')[0],ownerName=owner===S.meId?'your':esc(pr?.name||'their')+"'s";
-  return `<div class="row between"><h2>${esc(name||'Comments')}</h2></div><p class="small muted" style="margin:-6px 0 10px">Comments on ${ownerName} ${k.split(':')[1]==='f'?'food':'exercise'} · only you two see these</p>
+  const pr=partner(),th=cmtThread(k),owner=k.split(':')[0],ownerName=owner===S.meId?'your':esc(pr?.name||'their')+"'s",kind={f:'food',l:'exercise',p:'post'}[k.split(':')[1]]||'item';
+  return `<div class="row between"><h2>${esc(name||'Comments')}</h2></div><p class="small muted" style="margin:-6px 0 10px">Comments on ${ownerName} ${kind} · only you two see these</p>
   <div class="cmts">${th.length?th.map(c=>`<div class="cmt ${c.by===S.meId?'me':''}"><div class="b">${esc(c.t)}</div><div class="m">${c.by===S.meId?'You':esc(pr?.name||'')} · ${fmtAgo(c.ts)}${c.by===S.meId?` · <button class="x" data-act="cmt-del" data-id="${c.id}">Delete</button>`:''}</div></div>`).join(''):`<p class="small muted" style="text-align:center;margin:14px 0">No comments yet. Say something nice.</p>`}</div>
   <div class="row" style="gap:8px;margin-top:12px"><input class="field" id="cmt-in" placeholder="Write a comment" autocomplete="off" maxlength="280" enterkeyhint="send" style="flex:1"><button class="btn" style="width:auto;padding:0 18px" data-act="cmt-send">Send</button></div>`;
 }
@@ -2385,7 +2388,7 @@ function postHTML(o,po){
   const mine=o.id===S.meId,pr=partner(),n=po.imgs.length;
   const s=po.sid&&(o.sessions||[]).find(x=>x.id===po.sid);
   let ws='';if(s){const sum=sumLogs(o.logs.filter(l=>l.sid===s.id),o);
-    ws=`<${mine?'button':'div'} class="phws ${mine?'tap':''}" ${mine?`data-act="sess" data-id="${s.id}"`:''}>${ic('dumbbell')}<span><b>${esc(s.name||'Workout')}</b> · ${Math.round((s.end-s.start)/60000)} min${sum.sets?` · ${sum.sets} sets`:''}${sum.prs.length?` · ${sum.prs.length} PR${sum.prs.length>1?'s':''}`:''}</span></${mine?'button':'div'}>`;}
+    ws=`<button class="phws tap" data-act="sess" data-id="${s.id}" data-o="${o.id}">${ic('dumbbell')}<span><b>${esc(s.name||'Workout')}</b> · ${Math.round((s.end-s.start)/60000)} min${sum.sets?` · ${sum.sets} sets`:''}${sum.prs.length?` · ${sum.prs.length} PR${sum.prs.length>1?'s':''}`:''}</span><span class="phws-go">See workout ›</span></button>`;}
   const liked=mine?pr?.likes?.[po.id]:me().likes?.[po.id];
   const r0_=po.imgs[0],ar=Math.min(1.25,Math.max(.75,r0_.h/r0_.w));
   const pending=mine&&po.imgs.some(i=>!i.up);
@@ -2396,7 +2399,7 @@ function postHTML(o,po){
     ${po.cap?`<p class="pcap">${esc(po.cap)}</p>`:''}${ws}
     <div class="row between" style="margin-top:10px;min-height:24px">${mine
       ?`<span class="small muted">${liked?`${ic('heart','',"color:var(--accent)")} ${esc(pr.name)} liked this`:''}</span>${pending?`<span class="small muted">${ic('upload')} ${navigator.onLine?'Saving to cloud…':'Saves when online'}</span>`:''}`
-      :`<button class="likebtn tap ${liked?'on':''}" data-act="like" data-id="${po.id}" aria-pressed="${!!liked}">${ic('heart')} ${liked?'Liked':'Like'}</button>`}</div></article>`;
+      :`<button class="likebtn tap ${liked?'on':''}" data-act="like" data-id="${po.id}" aria-pressed="${!!liked}">${ic('heart')} ${liked?'Liked':'Like'}</button>`}</div>${po.priv?'':cmtStrip(o.id,'p',po.id,po.cap?po.cap.slice(0,40):`${mine?'Your':esc(o.name)+"'s"} post`,true)}</article>`;
 }
 function feedHTML(){
   const posts=allPosts(),grid=ui.fgrid,pr=partner();
@@ -2487,6 +2490,7 @@ function viewTogether(){
       <p class="small muted">Copy your link, open Shift Fit there, and paste it in <b>Together</b>. That copy takes over from this one.</p>
       <button class="btn secondary" data-act="copy-link">${ic('check')} Copy my link</button></div></details>`:'';
   return `<div class="top"><div><h1>Together</h1><div class="sub">${S.pair?liveBadge():`${esc(pr.name)} last synced ${fmtAgo(pr.syncedAt)}`}</div></div></div>${tgSeg()}
+  ${!S.push?.on&&!S.pushNudged&&pushOK()&&!inIosSafari()?`<div class="card row" style="gap:12px;align-items:center">${ic('bell','',"width:26px;height:26px;flex:none")}<div class="grow small"><b>Get notified</b> when ${esc(pr.name)} comments, cheers or finishes a workout.</div><button class="pillbtn tap" data-act="push-on">Turn on</button><button class="x" data-act="push-nudge-x" aria-label="Dismiss" style="padding:4px;color:var(--muted)">${ic('x')}</button></div>`:''}
   ${pa?`<div class="card livewo"><span class="pulse"></span><div class="grow"><b>${esc(pr.name)} is working out</b><div class="small muted">${esc(pa.name)} · ${durTxt(Date.now()-pa.start)} · ${pa.sets} set${pa.sets!==1?'s':''} done</div></div></div>`:''}
   <div class="together"><div>${ic('heart','',"width:30px;height:30px")}</div><div class="num">${ts}</div><div style="font-weight:600">day together streak</div>
     <div class="small" style="opacity:.9;margin-top:4px">Days you both trained or rested. Best: ${tb}</div></div>
@@ -2506,6 +2510,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 11','Notifications and feed comments',['<b>Notifications</b>: turn them on in Settings (home-screen app). Get one when your partner comments, cheers, likes a photo, posts or finishes a workout, even with the app closed. Tap it to jump straight there','<b>Comments on gym photos</b> in the feed','Tap the workout on any post, yours or your partner\'s, to see every exercise and comment on each one']],
   ['Dec 11','Comments',['<b>Comment</b> on each other\'s food and exercises: tap <b>Comment</b> under any of your partner\'s meals or exercises, and reply on your own. You get a pop-up when a new one arrives, and a dot marks unread ones. Only you two see them']],
   ['Dec 11','Meals, water and cheers',['<b>Same as yesterday</b>: one tap repeats yesterday\'s breakfast, lunch or dinner. Past meals can be copied to today','<b>Usual meals</b>: save a meal you eat often and log it again from Add food','<b>Water</b>: tap glasses on the Food page; your partner sees it too. Set your goal in Food goals','<b>Cheer</b> your partner\'s workout from Together; they see it on their Today screen','A protein target suggested from your latest weight','<b>Export CSV</b> in Settings: every set, body measurements and food, for a spreadsheet, coach or doctor','Form videos for every exercise, 130 UK foods, UK supermarket products in search']],
   ['Dec 9','Food together',['Food is now shared with your partner: switch between <b>You</b> and their name on the Food tab to see their meals, calories and protein','Their food today also shows on the Together tab','Body measurements stay private']],
@@ -2655,9 +2660,9 @@ function sessionHTML(s,p){
   ${sum.prs.length?`<div class="card"><h2>${ic('trophy','',"color:var(--accent)")} PRs hit</h2>${prListHTML(sum.prs)}</div>`:''}
   ${ls.length?`<div class="card" style="padding:4px 16px">${ls.map(l=>entryRow(l,p,false)).join('')}</div>`:'<div class="card empty">No exercises were logged during this workout.</div>'}
   ${s.note?`<div class="card small">${ic('pencil')} ${esc(s.note)}</div>`:''}
-  ${myRt&&ls.length?`<button class="btn secondary" style="margin-bottom:10px" data-act="rt-update" data-id="${s.id}">Update "${esc(myRt.name)}" with today's numbers</button>`:''}
+${p===me()?`${myRt&&ls.length?`<button class="btn secondary" style="margin-bottom:10px" data-act="rt-update" data-id="${s.id}">Update "${esc(myRt.name)}" with today's numbers</button>`:''}
   ${!s.routineId&&ls.length?`<button class="btn secondary" style="margin-bottom:10px" data-act="sess-save-rt" data-id="${s.id}">Save as a routine</button>`:''}
-  <button class="btn danger" data-act="sessdel" data-id="${s.id}">Delete this workout record</button>`;
+  <button class="btn danger" data-act="sessdel" data-id="${s.id}">Delete this workout record</button>`:`<p class="small muted" style="text-align:center">Tap <b>Comment</b> under any exercise to tell ${esc(p.name)} what you think.</p>`}`;
 }
 
 /* ============ Routines + live workout (Hevy-style) ============ */
@@ -2971,6 +2976,7 @@ function settingsHTML(){
   <div class="setcard"><div class="lab">Backup</div><p class="small muted" style="margin:0 0 10px">Save a file with all your data. Use it to restore or move to a new phone.</p>
     <div class="btns"><button class="btn secondary" data-act="backup">Back up</button><button class="btn secondary" data-act="restore">Restore</button></div>
     <input type="file" id="restore-file" accept=".json,application/json" hidden></div>
+  ${pushCardHTML()}
   <div class="setcard"><div class="lab">Export for a spreadsheet</div><p class="small muted" style="margin:0 0 10px">Workouts (every set), body measurements and food as CSV files. Opens in Numbers, Excel or Google Sheets, handy for a coach or doctor.</p>
     <button class="btn secondary" data-act="export-csv">${ic('upload')} Export CSV files</button></div>
   ${partner()?`<div class="setcard"><div class="lab">Partner</div><button class="btn danger" data-act="unlink">Remove ${esc(partner().name)}</button></div>`:''}
@@ -3097,6 +3103,58 @@ async function liveCall(body){
   if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error||r.status});
   return j;
 }
+/* ============ Push notifications ============
+   Real lock-screen notifications from your partner, even when the app is closed.
+   iPhone: only in the home-screen app (iOS 16.4+). The server sends them through Apple/Google push. */
+const PUSH_KINDS=[['cm','Comments and replies'],['ch','Cheers'],['lk','Likes on your photos'],['po','New gym photos'],['wo','Finished workouts']];
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pushPrefs=()=>({cm:true,ch:true,lk:true,po:true,wo:true,...(S.push?.prefs||{})});
+const ub64=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));};
+async function pushSubscribe(ask){
+  if(!pushOK())throw new Error('unsupported');if(!S.pair)throw new Error('nopair');
+  const perm=ask?await Notification.requestPermission():Notification.permission;if(perm!=='granted')throw new Error(perm==='denied'?'denied':'dismissed');
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub){const {key}=await liveCall({op:'push-key'});sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(key)});}
+  await liveCall({op:'push-sub',pair:S.pair.id,member:S.meId,sub:sub.toJSON(),prefs:pushPrefs()});
+  S.push={...(S.push||{}),on:true,endpoint:sub.endpoint,at:Date.now(),prefs:pushPrefs()};localStorage.setItem(KEY,JSON.stringify(S));return sub;
+}
+async function pushOn(){
+  if(inIosSafari())return toast('Open Shift Fit from your home-screen icon first, then turn this on');
+  if(!pushOK())return toast('This browser can\'t show notifications. On iPhone, update to iOS 16.4 or later and use the home-screen app');
+  if(!S.pair)return toast('Link with your partner first, then turn on notifications');
+  try{await pushSubscribe(true);render();toast('Notifications on','check');}
+  catch(e){toast(e.message==='denied'?'Notifications are blocked. Allow them in iPhone Settings → Notifications → Shift Fit':e.message==='dismissed'?'Notifications not turned on':'Couldn\'t turn on notifications. Try again in a moment');}
+}
+async function pushOff(){
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){if(S.pair)liveCall({op:'push-unsub',pair:S.pair.id,member:S.meId,endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe();}}catch(e){}
+  S.push={...(S.push||{}),on:false};save();render();toast('Notifications off');
+}
+// Keep the server's copy of this phone's subscription fresh (Apple can rotate it); once a day is plenty.
+function pushRefresh(){if(S?.push?.on&&S.pair&&pushOK()&&Notification.permission==='granted'&&Date.now()-(S.push.at||0)>864e5)pushSubscribe(false).catch(()=>{});}
+// Tell the partner's phones. Fire and forget; the in-app sync still delivers everything.
+function notifyPartner(kind,title,body,url,tag){if(!S?.pair||!partner())return;liveCall({op:'notify',pair:S.pair.id,member:S.meId,kind,title,body:String(body||'').slice(0,240),url:url||'',tag:tag||''}).catch(()=>{});}
+const myName=()=>me()?.name||'Your partner';
+function pushCardHTML(){
+  const on=S.push?.on&&pushOK()&&Notification.permission==='granted',pr=partner(),pp=pushPrefs();
+  if(!on)return `<div class="setcard"><div class="lab">Notifications</div><p class="small muted" style="margin:0 0 10px">Get a notification on your lock screen when ${pr?esc(pr.name):'your partner'} comments, cheers, likes a photo, posts or finishes a workout, even when Shift Fit is closed.</p>
+    ${inIosSafari()?'<p class="small" style="margin:0 0 10px">On iPhone this only works in the <b>home-screen app</b>: tap Share → Add to Home Screen, open the icon, then come back here.</p>':''}
+    ${S.push?.on&&pushOK()&&Notification.permission==='denied'?'<p class="small" style="margin:0 0 10px">Notifications are blocked for Shift Fit. Turn them on in iPhone <b>Settings → Notifications → Shift Fit</b>.</p>':''}
+    <button class="btn secondary" data-act="push-on">${ic('bell')} Turn on notifications</button></div>`;
+  return `<div class="setcard"><div class="lab">Notifications · on</div>
+    ${PUSH_KINDS.map(([k,n])=>`<label class="cxuni" style="margin:6px 0"><input type="checkbox" data-pp="${k}" ${pp[k]?'checked':''}> ${n}</label>`).join('')}
+    <div class="btns" style="margin-top:10px"><button class="btn secondary" data-act="push-test">Send a test</button><button class="btn ghost" data-act="push-off">Turn off</button></div></div>`;
+}
+// Open the right screen from a tapped notification.
+async function sfOpen(url){
+  if(!S||!url)return;try{if(S.pair)await livePull();}catch(e){}
+  if(url.startsWith('cmt:')){const k=url.slice(4),[o,t,id]=k.split(':'),prof=S.profiles[o];let n='Comments';
+    if(prof){if(t==='f'){for(const es of Object.values(prof.food||{})){const e=es.find(x=>x.id===id);if(e){n=e.name;break;}}}else if(t==='l'){const l=(prof.logs||[]).find(x=>x.id===id);if(l)n=exById(l.ex,prof).n;}else if(t==='p')n=o===S.meId?'Your post':`${prof.name}'s post`;}
+    ui.tab='together';render();ACT['cmt-open']({k,n});return;}
+  if(url==='feed'){ui.tab='together';ui.tg='feed';}else if(url==='tg'){ui.tab='together';ui.tg='us';}
+  closeSheet();render();window.scrollTo(0,0);
+}
+document.addEventListener('change',e=>{const k=e.target?.dataset?.pp;if(!k)return;S.push=S.push||{};S.push.prefs={...pushPrefs(),[k]:!!e.target.checked};save();pushSubscribe(false).catch(()=>{});});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&typeof e.data.sfOpen==='string')sfOpen(e.data.sfOpen);});
 function setLive(st){if(LIVE.state===st)return;LIVE.state=st;const el=document.getElementById('livestat');if(el)el.outerHTML=liveBadge();}
 function liveBadge(){
   const st=LIVE.state,txt=st==='ok'?'Live':st==='off'?'Offline, will catch up':st==='err'?'Sync paused':'Connecting…';
@@ -3296,6 +3354,7 @@ const ACT={
     const min=Math.max(1,Math.round(num($('#end-min').value)||1));
     const s={id:a.id,date,start:a.start,end:a.start+min*60000,name:a.name||'Workout',routineId:a.routineId||null,moodBefore:a.moodBefore||null,moodAfter:ui.emood||null,note:$('#end-note').value.trim()};
     p.sessions.push(s);p.active=null;ui.rest=null;
+    {const sm=sumLogs(p.logs.filter(l=>l.sid===s.id),p);notifyPartner('wo',`${myName()} finished a workout 💪`,`${s.name} · ${min} min${sm.sets?` · ${sm.sets} sets`:''}${sm.prs.length?` · ${sm.prs.length} PR${sm.prs.length>1?'s':''}`:''}`,'tg',s.id);}
     if(ui.emood&&!p.moods[today()])p.moods[today()]={m:ui.emood,tags:[],ts:Date.now()};
     save();closeWorkout();ui.tab='today';render();window.scrollTo(0,0);openSheet(sessionHTML(s,p));
     if(/^beg-/.test(s.routineId||'')&&planOn()){const d=planDone();setTimeout(()=>toast(d>=12?'Beginner Start complete! So proud of you':d%3===0?`Week ${d/3} done! Next week gets a little harder`:`${d} of 12 done`,'trophy'),400);}
@@ -3365,7 +3424,7 @@ const ACT={
   'sess-save-rt':d=>{const p=me(),s=p.sessions.find(x=>x.id===d.id);const n=prompt('Name this routine:','My routine');if(!n)return;
     const ls=p.logs.filter(l=>l.sid===s.id);S.routines.push({id:'r_'+uid(),name:n.trim().slice(0,40),items:ls.map(l=>({ex:l.ex,rest:defRest(l.ex),sets:l.c?[{min:l.c.min,dist:l.c.dist||''}]:l.sets.map(cleanSet)}))});
     s.routineId=S.routines[S.routines.length-1].id;s.name=n.trim().slice(0,40);save();toast('Routine saved','check');},
-  sess:d=>{const p=me(),s=p.sessions.find(x=>x.id===d.id);if(s)openSheet(sessionHTML(s,p));},
+  sess:d=>{const p=(d.o&&S.profiles[d.o])||me(),s=(p.sessions||[]).find(x=>x.id===d.id);if(s)openSheet(sessionHTML(s,p));},
   sessdel:d=>{if(!confirm('Delete this workout record? The exercises you logged stay in your history.'))return;const p=me();p.sessions=p.sessions.filter(x=>x.id!==d.id);for(const l of p.logs)if(l.sid===d.id)delete l.sid;save();closeSheet();render();},
   del:()=>{if(!confirm('Delete this entry?'))return;me().logs=me().logs.filter(l=>l.id!==draft.id);save();closeSheet();render();toast('Deleted');},
   rest:()=>{
@@ -3435,7 +3494,7 @@ const ACT={
   'ph-post':()=>{const dp=ui.draftPost;if(!dp)return;const sid=$('#ph-sid').value||null,s=sid&&me().sessions.find(x=>x.id===sid);
     const post={id:'p_'+rid(9),ts:Date.now(),date:s?s.date:today(),cap:$('#ph-cap').value.trim().slice(0,500),sid,imgs:dp.imgs.map(({id,k,dk,w,h})=>({id,k,dk,w,h}))};
     if(!$('#ph-share').checked)post.priv=true;
-    me().posts.push(post);ui.draftPost=null;save();closeSheet();ui.tab='together';ui.tg='feed';ui.fgrid=false;render();window.scrollTo(0,0);toast('Posted','check');phSync();},
+    me().posts.push(post);ui.draftPost=null;save();if(!post.priv)setTimeout(()=>notifyPartner('po',`${myName()} posted gym photos`,post.cap||`${post.imgs.length} new photo${post.imgs.length>1?'s':''}`,'feed',post.id),8000);closeSheet();ui.tab='together';ui.tg='feed';ui.fgrid=false;render();window.scrollTo(0,0);toast('Posted','check');phSync();},
   'ph-view':d=>openViewer(d.o,d.p,+d.i||0),
   'phv-close':()=>closeViewer(),
   'ph-share':async()=>{const v=ui.phv,po=v&&(S.profiles[v.oid]?.posts||[]).find(x=>x.id===v.pid);if(!po)return;
@@ -3444,7 +3503,7 @@ const ACT={
       if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}
       const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
     catch(e){if(e.name!=='AbortError')toast("Couldn't share that photo");}},
-  like:d=>{const p=me();p.likes=p.likes||{};if(p.likes[d.id])delete p.likes[d.id];else{p.likes[d.id]=Date.now();if(navigator.vibrate)navigator.vibrate(15);}save();const y=window.scrollY;render();window.scrollTo(0,y);},
+  like:d=>{const p=me();p.likes=p.likes||{};if(p.likes[d.id])delete p.likes[d.id];else{p.likes[d.id]=Date.now();if(navigator.vibrate)navigator.vibrate(15);const po=(partner()?.posts||[]).find(x=>x.id===d.id);notifyPartner('lk',`${myName()} liked your post ❤️`,po?.cap||'Your gym photos','feed',d.id);}save();const y=window.scrollY;render();window.scrollTo(0,y);},
   'post-menu':d=>{const po=me().posts.find(x=>x.id===d.id);if(!po)return;
     openSheet(`<div class="row between"><h2>Post</h2></div><div style="display:grid;gap:10px;margin-top:12px">
       <button class="btn secondary" data-act="post-edit" data-id="${po.id}">${ic('pencil')} Edit caption</button>
@@ -3486,12 +3545,16 @@ const ACT={
   'umeal-log':d=>{const u=umeals().find(x=>x.id===d.id);if(u)copyMeal(u.items,ui.fmeal||u.m||defMeal(),`Added ${u.name}`);},
   'umeal-del':d=>{const u=umeals().find(x=>x.id===d.id);if(!u||!confirm(`Delete “${u.name}”? Food you already logged stays.`))return;S.usualMeals=umeals().filter(x=>x.id!==d.id);save();renderFoodResults();},
   water:d=>{const p=me(),dd=ui.fday||today();p.water=p.water||{};const cur=p.water[dd]||0,n=+d.n;p.water[dd]=n===cur?n-1:n;save();const y=window.scrollY;render();window.scrollTo(0,y);if(p.water[dd]===waterGoal()&&cur<n)toast('Water goal reached','drop');},
-  cheer:d=>{S.cheers=S.cheers||{};if(S.cheers[d.d])return;S.cheers[d.d]=Date.now();save();if(navigator.vibrate)navigator.vibrate([20,40,20]);render();toast(`Cheer sent to ${partner()?.name||'your partner'}`,'clap');if(typeof livePush==='function')livePush();},
+  cheer:d=>{S.cheers=S.cheers||{};if(S.cheers[d.d])return;S.cheers[d.d]=Date.now();save();notifyPartner('ch',`${myName()} cheered your workout 👏`,'Keep it up!','tg',d.d);if(navigator.vibrate)navigator.vibrate([20,40,20]);render();toast(`Cheer sent to ${partner()?.name||'your partner'}`,'clap');if(typeof livePush==='function')livePush();},
   'export-csv':()=>exportCSV(),
+  'push-on':()=>pushOn(),'push-off':()=>pushOff(),
+  'push-test':()=>{if(!S.pair)return;liveCall({op:'notify',pair:S.pair.id,member:S.meId,self:true,kind:'cm',title:'Shift Fit',body:'Notifications are working. Lock your phone and ask your partner to cheer you!',url:'tg',tag:'test'}).then(j=>toast(j.sent?'Test sent. It should appear in a few seconds':'Couldn\'t reach this phone. Try turning notifications off and on'),()=>toast('Couldn\'t send a test right now'));},
+  'push-nudge-x':()=>{S.pushNudged=Date.now();save();render();},
   'cmt-open':d=>{ui.cmtK=d.k;ui.cmtN=d.n;cmtMarkRead(d.k);save();openSheet(cmtSheetHTML(d.k,d.n));const c=$('.cmts');if(c)c.lastElementChild?.scrollIntoView({block:'end'});},
   'cmt-send':()=>{const el=$('#cmt-in'),t=(el?.value||'').trim().slice(0,280);if(!t||!ui.cmtK)return;S.cmts=S.cmts||[];S.cmts.push({id:'cm_'+uid(),k:ui.cmtK,t,ts:Date.now()});cmtMarkRead(ui.cmtK);save();
-    updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));$('.cmts')?.lastElementChild?.scrollIntoView({block:'end'});if(typeof livePush==='function')livePush();},
-  'cmt-del':d=>{if(!confirm('Delete this comment?'))return;S.cmts=(S.cmts||[]).filter(c=>c.id!==d.id);save();updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));if(typeof livePush==='function')livePush();},
+    {const owner=ui.cmtK.split(':')[0],nm=ui.cmtN||'';notifyPartner('cm',owner===S.meId?`${myName()} replied${nm?' on '+nm:''}`:`${myName()} commented${nm?' on your '+nm:''}`,t,'cmt:'+ui.cmtK,ui.cmtK);}
+    {const y=window.scrollY;render();window.scrollTo(0,y);}    updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));$('.cmts')?.lastElementChild?.scrollIntoView({block:'end'});if(typeof livePush==='function')livePush();},
+  'cmt-del':d=>{if(!confirm('Delete this comment?'))return;S.cmts=(S.cmts||[]).filter(c=>c.id!==d.id);save();{const y=window.scrollY;render();window.scrollTo(0,y);}updateSheet(cmtSheetHTML(ui.cmtK,ui.cmtN));if(typeof livePush==='function')livePush();},
   'food-pick':d=>{const x=ui.fres?.[+d.i];if(x){document.activeElement?.blur?.();$('#sheet').classList.remove('tall');updateSheet(portionHTML(x));$('#sheet').scrollTop=0;fitSheetToKeyboard();}},
   'food-g':d=>{const i=$('#pg');if(i){i.value=d.g;$('#ptot').innerHTML=portionTot(ui.fitem,pgVal());}},
   'food-meal':d=>{ui.fmeal=d.m;document.querySelectorAll('[data-act="food-meal"]').forEach(b=>b.classList.toggle('on',b.dataset.m===d.m));},
@@ -3601,7 +3664,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!=
   if(j){if(S){joinPair(j,true);if(S.pair?.id===j&&!S.partnerId)ui.tab='together';}else sessionStorage.setItem('sf.join',j);
     // Keep ?join= in Safari so "Add to Home Screen" carries the invite into the installed app.
     if(S&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))history.replaceState(null,'',location.pathname);}
-  if(S?.pair)liveStart();})();
+  if(S?.pair)liveStart();
+  const op=location.hash.match(/^#open=(.+)$/);if(op&&S){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>sfOpen(decodeURIComponent(op[1])),300);}
+  setTimeout(pushRefresh,4000);})();
 if(window.SF_HOLD){window.SF_RESUME=()=>{window.SF_HOLD=false;sfStep('resume');render();};sfHoldScreen();}else{sfStep('render');render();}
 if(navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
 </script>
