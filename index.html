@@ -725,7 +725,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v25';sfStep('script');
+window.SF_VER='v26';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2640,6 +2640,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 11','Import from Hevy',['Settings → Import from Hevy brings in your whole Hevy history: every workout, set, PR and note. You check each exercise match first, days you already logged here are skipped, and Undo removes it all']],
   ['Dec 11','Colour',['Each area has its own colour: orange for streaks, blue for training, green for food, pink for your partner, teal for water. Macros, moods and each muscle group are colour-coded too']],
   ['Dec 11','Cleaner, calmer layout',['Smaller, tidier design with Apple-style spacing: one consistent rhythm, 44-point buttons, iOS-style tabs and lists, and a month calendar that fits on one screen']],
   ['Dec 11','Notifications and feed comments',['<b>Notifications</b>: turn them on in Settings (home-screen app). Get one when your partner comments, cheers, likes a photo, posts or finishes a workout, even with the app closed. Tap it to jump straight there','<b>Comments on gym photos</b> in the feed','Tap the workout on any post, yours or your partner\'s, to see every exercise and comment on each one']],
@@ -3109,6 +3110,8 @@ function settingsHTML(){
     <div class="btns"><button class="btn secondary" data-act="backup">Back up</button><button class="btn secondary" data-act="restore">Restore</button></div>
     <input type="file" id="restore-file" accept=".json,application/json" hidden></div>
   ${pushCardHTML()}
+  <div class="setcard"><div class="lab">Import from Hevy</div><p class="small muted" style="margin:0 0 10px">Bring your Hevy history in. In Hevy: Profile → Settings → Export &amp; Import Data → Export Workouts, then pick that file here. You check every exercise match before anything is saved.</p>
+    <button class="btn secondary" data-act="hv-pick">${ic('plus')} Choose Hevy CSV</button><input type="file" id="hv-file" accept=".csv,text/csv,text/comma-separated-values" hidden></div>
   <div class="setcard"><div class="lab">Export for a spreadsheet</div><p class="small muted" style="margin:0 0 10px">Workouts (every set), body measurements and food as CSV files. Opens in Numbers, Excel or Google Sheets, handy for a coach or doctor.</p>
     <button class="btn secondary" data-act="export-csv">${ic('upload')} Export CSV files</button></div>
   ${partner()?`<div class="setcard"><div class="lab">Partner</div><button class="btn danger" data-act="unlink">Remove ${esc(partner().name)}</button></div>`:''}
@@ -3365,6 +3368,121 @@ async function backup(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
+/* ===== Import from Hevy (v26). Reads Hevy's "Export workouts" CSV on the phone; nothing is uploaded. =====
+   Hevy names map to Shift Fit exercises; ones with no close match become your own exercises (shared with your partner like any you create). */
+const HV_MAP={'pull up':'pull-up','butterfly (pec deck)':'pec-deck','leg extension (machine)':'leg-ext','seated row (machine)':'machine-row',
+  'incline bench press (dumbbell)':'incline-db','lying leg curl (machine)':'ham-curl','rear delt reverse fly (machine)':'reverse-pec-deck',
+  'lat pulldown (cable)':'lat-pulldown','arnold press (dumbbell)':'arnold','seated cable row - v grip (cable)':'cable-row','romanian deadlift (barbell)':'rdl',
+  'single arm lateral raise (cable)':'cable-lateral-raise','lateral raise (cable)':'cable-lateral-raise','leg press horizontal (machine)':'leg-press','leg press (machine)':'leg-press',
+  'chest dip':'dips','preacher curl (machine)':'preacher-curl','preacher curl (barbell)':'preacher-curl','chest press (machine)':'chest-press-machine',
+  'seated calf raise':'seated-calf-raise','triceps kickback (cable)':'tricep-kickback','triceps kickback (dumbbell)':'tricep-kickback','bicep curl (cable)':'cable-curl',
+  'face pull':'face-pull','shoulder press (machine plates)':'machine-shoulder-press','hammer curl (dumbbell)':'hammer-curl','lat pulldown - close grip (cable)':'close-grip-pulldown',
+  'decline bench press (machine)':'decline-bench','decline bench press (barbell)':'decline-bench','bicep curl (dumbbell)':'bicep-curl','shrug (dumbbell)':'shrug','shrug (barbell)':'shrug',
+  'cable fly crossovers':'cable-crossover','incline chest press (machine)':'incline-chest-press-machine','seated palms up wrist curl':'wrist-curl',
+  'treadmill':'treadmill-walk','hack squat (machine)':'hack-squat','hack squat':'hack-squat','triceps pushdown':'tricep-pushdown','triceps pressdown':'tricep-pushdown',
+  'lateral raise (dumbbell)':'lateral-raise','front raise (dumbbell)':'front-raise','overhead triceps extension (cable)':'overhead-tricep',
+  'triceps rope pushdown':'rope-pushdown','chin up (assisted)':'assisted-pull-up','pull up (assisted)':'assisted-pull-up','back extension (machine)':'back-extension',
+  'back extension (hyperextension)':'back-extension','shoulder press (dumbbell)':'seated-db-press','battle ropes':'battle-ropes','russian twist (weighted)':'russian-twist',
+  'russian twist (bodyweight)':'russian-twist','leg raise parallel bars':'leg-raise','walking':'walking','stair machine (steps)':'stairmaster','stair machine':'stairmaster',
+  'bench press (barbell)':'bench','bench press (dumbbell)':'db-bench','incline bench press (barbell)':'incline-bench','squat (barbell)':'back-squat','deadlift (barbell)':'deadlift',
+  'hip thrust (barbell)':'hip-thrust','bent over row (barbell)':'barbell-row','dumbbell row':'db-row','overhead press (barbell)':'ohp','plank':'plank','crunch':'crunch',
+  'running':'running','cycling':'cycling','elliptical trainer':'elliptical','rowing machine':'rowing','push up':'push-up','goblet squat':'goblet-squat','skullcrusher (barbell)':'skull-crusher',
+  'hip abduction (machine)':'abduction','hip adduction (machine)':'adductor-machine','cable crunch':'cable-crunch','hanging knee raise':'hanging-knee-raise','calf raise (machine)':'calf-raise',
+  'standing calf raise (machine)':'calf-raise','bulgarian split squat':'bulgarian','walking lunge (dumbbell)':'walking-lunge','t bar row':'t-bar-row','ez bar biceps curl':'ez-bar-curl'};
+// Known Hevy exercises with no Shift Fit twin: created as your own, with the right muscles. [k, eq, main muscles, others]
+const HV_NEW={'perfect squat':['s','machine',['quads','glutes'],['adductors']],'lat pulldown (machine)':['s','machine',['back'],['biceps']],
+  'seated dip machine':['s','machine',['triceps'],['chest','shoulders']],'hip thrust (machine)':['s','machine',['glutes'],['hams']],
+  'seated leg curl (machine)':['s','machine',['hams'],['calves']],'lateral raise (machine)':['s','machine',['shoulders'],[]],
+  'single arm triceps pushdown (cable)':['s','cable',['triceps'],[]],'bicep curl (machine)':['s','machine',['biceps'],['forearms']],
+  'crunch (machine)':['s','machine',['abs'],[]],'iso-lateral chest press (machine)':['s','machine',['chest'],['triceps','shoulders']],
+  'triceps extension (machine)':['s','machine',['triceps'],[]],'warm up':['c','cardio',['cardio'],[]],'21s bicep curl':['s','barbell',['biceps'],['forearms']],
+  'seated cable row - bar grip':['s','cable',['back'],['biceps']],'behind the back curl (cable)':['s','cable',['biceps'],[]],'supine press':['s','dumbbell',['chest'],['triceps']],
+  'decline crunch (weighted)':['s','other',['abs'],[]],'decline crunch':['s','bodyweight',['abs'],[]],'ab scissors':['s','bodyweight',['abs'],[]],
+  'seated shoulder press (machine)':['s','machine',['shoulders'],['triceps']],'iso-lateral row (machine)':['s','machine',['back'],['biceps']],
+  'reverse curl (cable)':['s','cable',['forearms'],['biceps']],'dependent curl':['s','dumbbell',['biceps'],[]],'rope cable curl':['s','cable',['biceps'],['forearms']],
+  'single arm cable crossover':['s','cable',['chest'],[]],'squat (machine)':['s','machine',['quads','glutes'],[]],'dead hang':['t','bodyweight',['forearms'],['back']]};
+function parseCSV(t){const rows=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=c;}
+  if(f||row.length){row.push(f);rows.push(row);}return rows.filter(r=>r.length>1||r[0]);}
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+// Hevy writes "9 Dec 2026, 20:22"; also accept ISO.
+function hvTime(s){s=String(s||'').trim();let m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4}),?\s+(\d{1,2}):(\d{2})/);
+  if(m&&MON[m[2].toLowerCase()]!==undefined)return new Date(+m[3],MON[m[2].toLowerCase()],+m[1],+m[4],+m[5]).getTime();
+  m=s.match(/^([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s+(\d{4}),?\s+(\d{1,2}):(\d{2})/);if(m&&MON[m[1].toLowerCase()]!==undefined)return new Date(+m[3],MON[m[1].toLowerCase()],+m[2],+m[4],+m[5]).getTime();
+  const t=Date.parse(s);return isNaN(t)?0:t;}
+// Best guess for a Hevy name: your earlier choice, the built-in map, an exact name, then a strong search match.
+function hvGuess(name){const k=name.toLowerCase().trim();
+  if(S.hevyMap?.[k]&&(S.hevyMap[k]==='new'||allEx().some(x=>x.id===S.hevyMap[k])))return S.hevyMap[k];
+  if(HV_MAP[k])return HV_MAP[k];if(HV_NEW[k])return 'new';
+  const mine=allEx().find(x=>x.n.toLowerCase()===k);if(mine)return mine.id;
+  const pm=k.match(/^(.*?)\s*\((.*?)\)\s*$/),q=pm?pm[2]+' '+pm[1]:k;
+  const list=allEx().filter(x=>x.id!=='rest'),top=searchRank(list,q,exFieldsOf)[0];
+  return top&&searchScore(q,exFieldsOf(top))>=200?top.id:'new';}
+function hvParse(text){const rows=parseCSV(text);if(rows.length<2)throw new Error('empty');
+  const H=rows[0].map(h=>h.trim().toLowerCase()),ix=n=>H.indexOf(n);
+  if(ix('exercise_title')<0||ix('start_time')<0)throw new Error('format');
+  const lb=ix('weight_kg')<0&&ix('weight_lbs')>=0,mi=ix('distance_km')<0&&ix('distance_miles')>=0;
+  const g=(r,n)=>{const i=ix(n);return i<0?'':(r[i]||'').trim();};
+  const wos=new Map();
+  for(const r of rows.slice(1)){const ex=g(r,'exercise_title');if(!ex)continue;const st=hvTime(g(r,'start_time'));if(!st)continue;
+    const key=st+'|'+g(r,'title');let w=wos.get(key);
+    if(!w){w={key,start:st,end:hvTime(g(r,'end_time'))||st,name:g(r,'title')||'Workout',note:g(r,'description'),ex:[]};wos.set(key,w);}
+    let it=w.ex[w.ex.length-1];if(!it||it.name!==ex){it={name:ex,note:g(r,'exercise_notes'),sets:[]};w.ex.push(it);}
+    const kg=num(g(r,lb?'weight_lbs':'weight_kg'))*(lb?0.453592:1),km=num(g(r,mi?'distance_miles':'distance_km'))*(mi?1.60934:1);
+    it.sets.push({type:g(r,'set_type')||'normal',kg,reps:num(g(r,'reps')),km,sec:num(g(r,'duration_seconds')),rpe:num(g(r,'rpe'))});}
+  const out=[...wos.values()].sort((a,b)=>a.start-b.start);
+  const names={};for(const w of out)for(const it of w.ex){const n=names[it.name]||(names[it.name]={n:0,reps:0,sec:0,km:0,kg:0});n.n+=it.sets.length;for(const s of it.sets){if(s.reps)n.reps++;if(s.sec)n.sec++;if(s.km)n.km++;if(s.kg)n.kg++;}}
+  return {wos:out,names};}
+function hvPreviewHTML(){const h=ui.hv2;if(!h)return '';const p=me();
+  const logged=new Set(p.logs.filter(l=>l.ex!=='rest').map(l=>l.date));
+  const wos=h.wos.filter(w=>!(h.skipDays&&logged.has(ds(new Date(w.start))))),skipped=h.wos.length-wos.length;
+  const sets=wos.reduce((t,w)=>t+w.ex.reduce((a,it)=>a+it.sets.filter(s=>h.warm||s.type!=='warmup').length,0),0);
+  const list=allEx().filter(x=>x.id!=='rest').slice().sort((a,b)=>a.n.localeCompare(b.n));
+  const opts=sel=>`<option value="new" ${sel==='new'?'selected':''}>➕ Add as my own exercise</option>`+list.map(x=>`<option value="${x.id}" ${sel===x.id?'selected':''}>${esc(x.n)}</option>`).join('');
+  const names=Object.entries(h.names).sort((a,b)=>b[1].n-a[1].n);const nNew=names.filter(([n])=>h.map[n]==='new').length;
+  const f=t=>fmtDate?fmtDate(ds(new Date(t))):ds(new Date(t));
+  return `<h2 style="margin:0 0 2px">Import from Hevy</h2><p class="small muted" style="margin:0">Nothing is saved until you tap Import.</p>
+  <div class="card" style="margin:12px 0"><div class="row between"><div><div style="font-size:28px;font-weight:700;line-height:1">${wos.length}</div><div class="small muted">workouts</div></div>
+    <div><div style="font-size:28px;font-weight:700;line-height:1">${sets}</div><div class="small muted">sets</div></div><div><div style="font-size:28px;font-weight:700;line-height:1">${names.length}</div><div class="small muted">exercises</div></div></div>
+    ${h.wos.length?`<p class="small muted" style="margin:10px 0 0">${f(h.wos[0].start)} to ${f(h.wos[h.wos.length-1].start)}${skipped?` · ${skipped} skipped on days you already logged here`:''}</p>`:''}</div>
+  <label class="row small" style="gap:10px;margin:6px 2px"><input type="checkbox" data-hv="skipDays" ${h.skipDays?'checked':''}> Skip days I've already logged in Shift Fit</label>
+  <label class="row small" style="gap:10px;margin:6px 2px 14px"><input type="checkbox" data-hv="warm" ${h.warm?'checked':''}> Include warm-up sets</label>
+  <div class="lab">Exercises${nNew?` · ${nNew} new`:''}</div><p class="small muted" style="margin:-2px 0 10px">Check each match. Change any that look wrong; your choices are remembered.</p>
+  <div class="card" style="padding:4px 14px">${names.map(([n,c])=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row between" style="gap:8px"><b style="font-size:14px">${esc(n)}</b><span class="small muted" style="flex:none">${c.n} sets</span></div>
+    <select class="field" style="margin-top:6px;padding:8px 10px" data-hvmap="${esc(n)}">${opts(h.map[n])}</select></div>`).join('')}</div>
+  <button class="btn" style="margin-top:16px" data-act="hv-go" ${wos.length?'':'disabled'}>Import ${wos.length} workouts</button>
+  <p class="small muted" style="text-align:center;margin:10px 0 0">Imported workouts sync to ${esc(partner()?.name||'your partner')} and are included in your backup.</p>`;}
+async function hvOpen(file){try{const t=await file.text(),r=hvParse(t);if(!r.wos.length)return toast('No workouts found in that file');
+    const map={};for(const n of Object.keys(r.names))map[n]=hvGuess(n);ui.hv2={...r,map,skipDays:true,warm:false};openSheet(hvPreviewHTML());}
+  catch(e){toast(e.message==='format'?"That doesn't look like a Hevy export":'Could not read that file');}}
+function hvNewEx(name,c){const k=name.toLowerCase().trim(),d=HV_NEW[k];let kind,eq,pm,sm=[];
+  if(d){[kind,eq,pm,sm]=d;}
+  else{kind=c.reps?'s':c.km?'c':c.sec?'t':'s';const pmm=k.match(/\((.*?)\)/);eq={machine:'machine',cable:'cable',dumbbell:'dumbbell',barbell:'barbell',bodyweight:'bodyweight',band:'band'}[(pmm?.[1]||'').split(' ')[0]]||'other';
+    const top=searchRank(allEx().filter(x=>x.id!=='rest'),k.replace(/\(.*?\)/g,''),exFieldsOf)[0];pm=kind==='c'?['cardio']:(top?exMeta(top).p.slice(0,2):['quads']);}
+  const e={id:'c_'+uid(),n:name.trim().slice(0,60),cat:M_CAT(pm[0]),k:kind==='c'?'c':kind==='t'?'t':'s',eq,pm,sm,ds:3,dr:10,dsec:30,dmin:20,rest:0,tip:'Imported from Hevy',src:'hevy'};
+  if(kind==='s'&&!c.kg)e.nw=true;return e;}
+function hvImport(){const h=ui.hv2;if(!h)return;const p=me();S.custom=S.custom||[];S.hevyMap=S.hevyMap||{};
+  const logged=new Set(p.logs.filter(l=>l.ex!=='rest').map(l=>l.date)),done=new Set(p.sessions.map(s=>s.hv).filter(Boolean));
+  const ids={},made=[],newS=[],newL=[];let k=0;
+  for(const [n,c] of Object.entries(h.names)){let id=h.map[n];S.hevyMap[n.toLowerCase().trim()]=id;
+    if(id==='new'){const ex=hvNewEx(n,c);const same=S.custom.find(x=>!x.del&&x.n.toLowerCase()===ex.n.toLowerCase());if(same)id=same.id;else{S.custom.push(ex);made.push(ex.id);id=ex.id;}S.hevyMap[n.toLowerCase().trim()]=id;}
+    ids[n]=id;}
+  for(const w of h.wos){const date=ds(new Date(w.start));if(done.has(w.key)||(h.skipDays&&logged.has(date)))continue;
+    const sid=uid();let any=false;
+    for(const it of w.ex){const ex=exById(ids[it.name]);const ss=it.sets.filter(s=>h.warm||s.type!=='warmup');if(!ss.length)continue;
+      const e={id:uid(),ex:ex.id,date,ts:w.start+(k++),sid,note:it.note||'',src:'hevy'};
+      if(ex.k==='c'){const min=ss.reduce((t,s)=>t+s.sec,0)/60,km=ss.reduce((t,s)=>t+s.km,0);const dist=unitD()==='km'?km:km/1.60934;
+        e.c={min:Math.max(1,Math.round(min||ss.reduce((t,s)=>t+s.reps,0)||1)),dist:Math.round(dist*100)/100||'',du:unitD(),diff:null};}
+      else if(ex.k==='t'){e.sets=ss.map(s=>({sec:Math.max(1,Math.round(s.sec||s.reps||1)),diff:null}));}
+      else{const u=wU(ex);e.wu=u;e.sets=ss.map(s=>{const w=ex.nw?'':(s.kg?Math.round((u==='kg'?s.kg:s.kg*2.20462)*10)/10:'');return {reps:Math.max(1,Math.round(s.reps||1)),w,diff:null};});}
+      newL.push(e);any=true;}
+    if(any)newS.push({id:sid,date,start:w.start,end:Math.max(w.end,w.start+60000),name:w.name.slice(0,60),routineId:null,moodBefore:null,moodAfter:null,note:(w.note||'').slice(0,500),hv:w.key});}
+  const dates=new Set(newS.map(s=>s.date));p.logs=p.logs.filter(l=>!(l.ex==='rest'&&dates.has(l.date))).concat(newL);p.sessions=p.sessions.concat(newS);
+  ui.hv2=null;save();closeSheet();render();
+  toast(`Imported ${newS.length} workouts · ${newL.reduce((t,l)=>t+(l.sets?l.sets.length:1),0)} sets`,'check',{label:'Undo',fn:()=>{const si=new Set(newS.map(s=>s.id)),mi=new Set(made);
+    p.sessions=p.sessions.filter(s=>!si.has(s.id));p.logs=p.logs.filter(l=>!si.has(l.sid));S.custom=S.custom.filter(x=>!mi.has(x.id));save();render();toast('Import undone');}});}
 async function exportCSV(){
   const p=me(),q=v=>{const t=String(v??'');return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;},csv=rows=>rows.map(r=>r.map(q).join(',')).join('\n');
   const sess=Object.fromEntries((p.sessions||[]).map(x=>[x.id,x]));
@@ -3679,6 +3797,8 @@ const ACT={
   water:d=>{const p=me(),dd=ui.fday||today();p.water=p.water||{};const cur=p.water[dd]||0,n=+d.n;p.water[dd]=n===cur?n-1:n;save();const y=window.scrollY;render();window.scrollTo(0,y);if(p.water[dd]===waterGoal()&&cur<n)toast('Water goal reached','drop');},
   cheer:d=>{S.cheers=S.cheers||{};if(S.cheers[d.d])return;S.cheers[d.d]=Date.now();save();notifyPartner('ch',`${myName()} cheered your workout 👏`,'Keep it up!','tg',d.d);if(navigator.vibrate)navigator.vibrate([20,40,20]);render();toast(`Cheer sent to ${partner()?.name||'your partner'}`,'clap');if(typeof livePush==='function')livePush();},
   'export-csv':()=>exportCSV(),
+  'hv-pick':()=>$('#hv-file').click(),
+  'hv-go':()=>hvImport(),
   'push-on':()=>pushOn(),'push-off':()=>pushOff(),
   'push-test':()=>{if(!S.pair)return;liveCall({op:'notify',pair:S.pair.id,member:S.meId,self:true,kind:'cm',title:'Shift Fit',body:'Notifications are working. Lock your phone and ask your partner to cheer you!',url:'tg',tag:'test'}).then(j=>toast(j.sent?'Test sent. It should appear in a few seconds':'Couldn\'t reach this phone. Try turning notifications off and on'),()=>toast('Couldn\'t send a test right now'));},
   'push-nudge-x':()=>{S.pushNudged=Date.now();save();render();},
@@ -3781,6 +3901,9 @@ pullToClose($('#sheet'),closeSheet);
 pullToClose($('#wo'),closeWorkout,e=>!!e.target.closest('.wo-top'));
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='restore-file'&&t.files[0])restore(t.files[0]);
+  if(t.id==='hv-file'&&t.files[0]){const f=t.files[0];t.value='';hvOpen(f);}
+  if(t.dataset.hvmap!==undefined&&ui.hv2){ui.hv2.map[t.dataset.hvmap]=t.value;const sc=$('#sheet').scrollTop;updateSheet(hvPreviewHTML());$('#sheet').scrollTop=sc;}
+  if(t.dataset.hv&&ui.hv2){ui.hv2[t.dataset.hv]=t.checked;const sc=$('#sheet').scrollTop;updateSheet(hvPreviewHTML());$('#sheet').scrollTop=sc;}
   if(t.id==='ph-in'){const f=[...t.files];t.value='';phCompose(f);}
   if(t.id==='cx-img-in'&&t.files[0]){const f=t.files[0];t.value='';shrinkImg(f,160,.72,0,true).then(({c})=>{if(!ui.cx)return;ui.cx.img=c.toDataURL('image/jpeg',.72);const b=document.querySelector('[data-act="cx-img"]');if(b)b.innerHTML=`<img src="${ui.cx.img}" alt="">`;}).catch(()=>toast("Couldn't open that photo"));}
 });
