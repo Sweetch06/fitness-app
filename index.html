@@ -670,6 +670,12 @@ nav button.t-today.on{color:var(--c-orange)}nav button.t-history.on{color:var(--
 .ppdate{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:999px}
 .goalbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c-green) 10%,transparent)}
 .goalbox .row{gap:12px;align-items:center}
+
+/* v29: one-line hints, tap to expand */
+p.clip{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;position:relative;padding-right:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+p.clip::after{content:'';position:absolute;right:4px;top:.45em;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .2s}
+p.clip.open{display:block;-webkit-line-clamp:unset}
+p.clip.open::after{transform:rotate(-135deg);top:.7em}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -733,7 +739,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v28';sfStep('script');
+window.SF_VER='v29';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2619,6 +2625,15 @@ function hydratePhotos(){document.querySelectorAll('img[data-ph]:not([data-on])'
   if(PHURL[id]){el.src=PHURL[id];return;}box?.classList.add('ld');
   phUrl(id).then(u=>{el.src=u;box?.classList.remove('ld');}).catch(()=>{box?.classList.remove('ld');box?.classList.add('err');});});}
 new MutationObserver(()=>{cancelAnimationFrame(hydratePhotos.r);hydratePhotos.r=requestAnimationFrame(hydratePhotos);}).observe(document.body,{childList:true,subtree:true});
+/* v29: long hint text shows as one line; tap it to read the rest (remembered while the app is open). */
+const CLIP_OPEN=new Set();
+function clipHints(){document.querySelectorAll('p.small.muted:not([data-cl]),p.muted:not([data-cl])').forEach(el=>{el.dataset.cl='1';
+  if(el.closest('button,a,label,[data-act],.empty,.cmts')||el.dataset.noclip!==undefined)return;
+  const lh=parseFloat(getComputedStyle(el).lineHeight)||el.getBoundingClientRect().height;if(!el.offsetParent&&!el.closest('#sheet'))return;
+  if(el.scrollHeight>lh*1.6){el.classList.add('clip');if(CLIP_OPEN.has(el.textContent))el.classList.add('open');}});}
+new MutationObserver(()=>{cancelAnimationFrame(clipHints.r);clipHints.r=requestAnimationFrame(clipHints);}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const el=e.target.closest('p.clip');if(!el||e.target.closest('a,button,input,select'))return;el.classList.toggle('open');
+  el.classList.contains('open')?CLIP_OPEN.add(el.textContent):CLIP_OPEN.delete(el.textContent);});
 const PHQ={busy:false};
 async function phSync(){
   if(PHQ.busy||!S||!window.crypto?.subtle)return;PHQ.busy=true;let changed=false;
@@ -2758,6 +2773,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 12','Tidier screens',['Long tips and explanations now show as one line. Tap one (look for the small arrow) to read the rest']],
   ['Dec 12','Old progress photos',['Add photos from your camera roll from any time: the date each was taken is read from the photo, and you can check or change it before saving']],
   ['Dec 12','Portions, progress photos & goals',['Food: measure in cups, tablespoons, teaspoons or pieces (1 banana, 2 eggs, ½ cup rice) as well as grams','Body: private progress photos (front, side, back) with a side-by-side compare and your weight on each date. They never leave your phone','Body: set a goal for weight or any measurement. A dashed goal line, your trend from the last 8 weeks and an estimated date']],
   ['Dec 11','Import from Hevy',['Settings → Import from Hevy brings in your whole Hevy history: every workout, set, PR and note. You check each exercise match first, days you already logged here are skipped, and Undo removes it all']],
