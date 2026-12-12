@@ -30,6 +30,9 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Portions | Cups, tablespoons, teaspoons, scoops and pieces (1 banana, 2 eggs, 1 slice) as well as grams |
 | Progress photos | Private front / side / back photos stored only on the phone, side-by-side compare with weight on each date |
 | Goals | Target for weight or any measurement: dashed goal line, 8-week trend and an estimated date |
+| Rota | Early / late / day / long-day / night / off shifts, copy a week, training days picked around shifts, free rest days on long days and nights, both rotas and shared days off on Together |
+| Cycle tracker | Period days, flow and symptoms, cycle day and phase, next period and fertile window (estimates), phase training tips; shared with the partner only while sharing is on |
+| Appearance | Match iPhone, Light or Dark |
 | App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
 
 ## Now: polish the food draft
@@ -39,10 +42,9 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 
 ## Next
 
-1. **Shift-aware planning**: enter the rota (days, nights, off) and the app suggests which days to train and keeps the streak fair on night-shift weeks
-2. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
-3. **Partner reactions**: weekly joint summary (cheers are live)
-4. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
+1. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
+2. **Partner reactions**: weekly joint summary (cheers are live)
+3. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
 
 ## Later
 

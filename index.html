@@ -676,6 +676,40 @@ p.clip{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;over
 p.clip::after{content:'';position:absolute;right:4px;top:.45em;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .2s}
 p.clip.open{display:block;-webkit-line-clamp:unset}
 p.clip.open::after{transform:rotate(-135deg);top:.7em}
+
+/* v30: rota */
+.shc{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.shc.none{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.rweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.rday{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.rday.past{opacity:.55}.rday.today .shc{outline:2px solid var(--ink);outline-offset:2px}
+.rday.both .shc{box-shadow:0 0 0 2px var(--c-pink)}
+.rmark{height:18px;display:grid;place-items:center;font-style:normal}.rmark .i{width:16px;height:16px}
+.rmark.done{color:var(--c-green)}.rmark.plan{color:var(--c-blue)}.rmark.rest{color:var(--muted)}
+.brushes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.brush{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);background:var(--card)}
+.brush.on{border-color:var(--sc);box-shadow:0 0 0 1px var(--sc)}
+.rgrid{display:grid;grid-template-columns:28px repeat(7,1fr);gap:5px;align-items:center}
+.rcell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink)}
+.rcell.today{box-shadow:inset 0 0 0 1.5px var(--ink)}.rcell .shc{min-width:26px;height:20px;font-size:10px}
+.rcopy{color:var(--muted);display:grid;place-items:center;height:100%}.rcopy .i{width:15px;height:15px}
+
+/* v30: cycle tracker */
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cday{position:relative;height:38px;border-radius:50%;aspect-ratio:1;margin:0 auto;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink);background:transparent}
+.cday.fut{color:var(--muted)}.cday.today{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cday.per{background:var(--c-pink);color:#fff}.cday.spot{box-shadow:inset 0 0 0 2px var(--c-pink)}
+.cday.pred{box-shadow:inset 0 0 0 2px var(--c-pink);color:var(--c-pink);border:0;background:color-mix(in srgb,var(--c-pink) 8%,transparent)}
+.cday.fert{background:color-mix(in srgb,var(--c-teal) 18%,transparent)}
+.cday.ovd{background:var(--c-teal);color:#fff}
+.cday i{position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.7}
+.cday:disabled{opacity:1}
+.clegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}.clegend span{display:flex;align-items:center;gap:6px}
+.clegend .lg{width:12px;height:12px;border-radius:50%;display:inline-block}
+.clegend .lg.per{background:var(--c-pink)}.clegend .lg.pred{box-shadow:inset 0 0 0 2px var(--c-pink)}.clegend .lg.fert{background:color-mix(in srgb,var(--c-teal) 30%,transparent)}.clegend .lg.ovd{background:var(--c-teal)}
+.phasebox{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--pc) 12%,transparent)}.phasebox b{color:var(--pc)}
+.fdot{display:inline-block;border-radius:50%;background:var(--c-pink);margin-right:6px;vertical-align:-1px}.fdot.fl{width:7px;height:7px}.fdot.fm{width:10px;height:10px}.fdot.fh{width:13px;height:13px;vertical-align:-2px}
+.brush{white-space:nowrap;font-size:13px}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -739,10 +773,13 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v29';sfStep('script');
+window.SF_VER='v30';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  chevL:'<path d="m15 6-6 6 6 6"/>',
+  chevR:'<path d="m9 6 6 6-6 6"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
   chat:'<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
   drop:'<path d="M12 3.5c3 3.6 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 3-6.9 6-10.5z"/>',
@@ -1307,7 +1344,7 @@ const unitD=()=>S.units==='kg'?'km':'mi';
 function daysOf(p){return new Set(p.logs.map(l=>l.date));}
 function streakOf(set){let d=today();if(!set.has(d))d=shiftD(d,-1);let n=0;while(set.has(d)){n++;d=shiftD(d,-1);}return n;}
 function bestOf(set){const a=[...set].sort();let best=0,cur=0,prev=null;for(const d of a){cur=(prev&&shiftD(prev,1)===d)?cur+1:1;if(cur>best)best=cur;prev=d;}return best;}
-function restCountThisWeek(p){const from=shiftD(today(),-6);return p.logs.filter(l=>l.ex==='rest'&&l.date>=from).length;}
+function restCountThisWeek(p){const from=shiftD(today(),-6);return p.logs.filter(l=>l.ex==='rest'&&l.date>=from&&!hardShift(shiftOn(p,l.date))).length;}
 
 /* Personal records: compares an entry with every earlier entry of the same exercise */
 const isBefore=(a,b)=>a.date<b.date||(a.date===b.date&&(a.ts||0)<(b.ts||0));
@@ -1558,11 +1595,13 @@ function viewToday(){
     ${weekDots(p)}
   </div>
   ${partnerCard}
+  ${rotaCardHTML(p)}
+  ${cycCardHTML(p,true)}
   ${foodCardHTML()}
   ${dailyCardHTML(p)}
   <div class="${todays.length?'':'btns'}" style="margin-bottom:14px">
     <button class="btn secondary" data-act="start">${ic('plus')} ${p.active?'Open workout':'Empty workout'}</button>
-    ${todays.length?'':`<button class="btn secondary" data-act="rest">${ic('moon')} Rest day <span class="muted" style="font-weight:500">${Math.max(0,restLeft)} left</span></button>`}
+    ${todays.length?'':`<button class="btn secondary" data-act="rest">${ic('moon')} Rest day <span class="muted" style="font-weight:500">${hardShift(shiftOn(p,t))?'free on '+SH[shiftOn(p,t)][1].toLowerCase()+'s':Math.max(0,restLeft)+' left'}</span></button>`}
   </div>
   <div class="card"><h2>How are you feeling today?</h2>
     <div class="moods">${MOODS.map(([v,e,l])=>`<button class="m${v} ${mood?.m===v?'on':''}" data-act="mood" data-v="${v}"><b>${moodIcon(e,'30px')}</b>${l}</button>`).join('')}</div>
@@ -2755,6 +2794,14 @@ function viewTogether(){
   return `<div class="top"><div><h1>Together</h1><div class="sub">${S.pair?liveBadge():`${esc(pr.name)} last synced ${fmtAgo(pr.syncedAt)}`}</div></div></div>${tgSeg()}
   ${!S.push?.on&&!S.pushNudged&&pushOK()&&!inIosSafari()?`<div class="card row" style="gap:12px;align-items:center">${ic('bell','',"width:26px;height:26px;flex:none")}<div class="grow small"><b>Get notified</b> when ${esc(pr.name)} comments, cheers or finishes a workout.</div><button class="pillbtn tap" data-act="push-on">Turn on</button><button class="x" data-act="push-nudge-x" aria-label="Dismiss" style="padding:4px;color:var(--muted)">${ic('x')}</button></div>`:''}
   ${pa?`<div class="card livewo"><span class="pulse"></span><div class="grow"><b>${esc(pr.name)} is working out</b><div class="small muted">${esc(pa.name)} · ${durTxt(Date.now()-pa.start)} · ${pa.sets} set${pa.sets!==1?'s':''} done</div></div></div>`:''}
+  ${(()=>{const pr=partner();if(!pr||(!Object.keys(rotaOf(me())).length&&!Object.keys(rotaOf(pr)).length))return '';const ws=weekStart(),t=today(),days=[...Array(14)].map((_,i)=>shiftD(ws,i)).filter(d=>d>=t);
+    const both=days.filter(d=>{const a=shiftOn(me(),d),b=shiftOn(pr,d);return a==='o'&&b==='o';});
+    const row=(who,nm)=>`<div class="row" style="gap:6px;align-items:center"><span class="small" style="width:48px;flex:none;font-weight:600">${esc(nm)}</span>${days.slice(0,7).map(d=>`<div class="rday ${both.includes(d)?'both':''}">${shiftChip(shiftOn(who,d),1)}</div>`).join('')}</div>`;
+    return `<div class="card"><h2>${ic('calendar','',"color:var(--c-purple)")} Shifts</h2>
+      <div class="row" style="gap:6px;margin-bottom:4px"><span style="width:48px;flex:none"></span>${days.slice(0,7).map(d=>`<div class="rday"><span class="small muted">${'MTWTFSS'[(parseD(d).getDay()+6)%7]}</span></div>`).join('')}</div>
+      <div style="display:grid;gap:6px">${row(me(),'You')}${row(pr,pr.name)}</div>
+      <p class="small" style="margin:10px 0 0">${both.length?`${ic('heart','',"width:14px;height:14px;vertical-align:-2px;color:var(--c-pink)")} <b>Both off:</b> ${both.slice(0,4).map(d=>esc(fmtDate(d))).join(', ')}. Train together?`:'<span class="muted">No shared days off in the next two weeks.</span>'}</p></div>`;})()}
+  ${partner()&&cycOn(partner())?cycCardHTML(partner(),false):''}
   <div class="together"><div>${ic('heart','',"width:30px;height:30px;color:var(--c-pink);fill:var(--c-pink)")}</div><div class="num">${ts}</div><div style="font-weight:600">day together streak</div>
     <div class="small" style="opacity:.9;margin-top:4px">Days you both trained or rested. Best: ${tb}</div></div>
   <div class="duo">
@@ -2773,6 +2820,8 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 12','Cycle tracker',['Settings → Cycle tracking: log period days, flow and how you feel; see your cycle day, phase, next period and fertile window (estimates); training tips change with your phase','Share it with your partner if you want: they see your cycle on Together with tips on how to support you. Turn sharing off any time']],
+  ['Dec 12','Rota & appearance',['Your rota: add early, late, day, long-day, night and off shifts (copy a week to repeat a pattern). Today shows your week with the best training days picked around your shifts','Rest days logged on a long day or night shift are free: they don\'t use your 2 weekly rest days','Together shows both rotas and the days you\'re both off','Settings → Appearance: Match iPhone, Light or Dark']],
   ['Dec 12','Tidier screens',['Long tips and explanations now show as one line. Tap one (look for the small arrow) to read the rest']],
   ['Dec 12','Old progress photos',['Add photos from your camera roll from any time: the date each was taken is read from the photo, and you can check or change it before saving']],
   ['Dec 12','Portions, progress photos & goals',['Food: measure in cups, tablespoons, teaspoons or pieces (1 banana, 2 eggs, ½ cup rice) as well as grams','Body: private progress photos (front, side, back) with a side-by-side compare and your weight on each date. They never leave your phone','Body: set a goal for weight or any measurement. A dashed goal line, your trend from the last 8 weeks and an estimated date']],
@@ -2789,7 +2838,7 @@ const UPDATES=[
   ['Dec 9','Faster logging',['Swipe a set left or right to delete it, with Undo','RPE slider instead of a dropdown','Real exercise photos','X button and pull down to close any sheet']],
   ['Dec 9','Live together',['Live partner sync: invite link, updates in a few seconds, "working out now" banner','Beginner Start: a 4-week beginner gym plan']],
 ];
-const NEXT_UP=['Shift-aware planning from your rota','Gentle reminders on days off','A weekly summary for the two of you','Calories on training days versus rest days'];
+const NEXT_UP=['Gentle reminders on days off','A weekly summary for the two of you','Calories on training days versus rest days'];
 function viewGuide(){
   const rpe=[[1,'Barely any effort'],[3,'Easy. Could chat the whole time'],[5,'Moderate. Breathing harder, could do 5+ more reps'],[7,'Hard. About 3 reps left in the tank'],[8,'Very hard. About 2 reps left'],[9,'Maybe 1 more rep'],[10,'All-out. Nothing left']];
   const byCat=Object.entries(CATS).map(([k,[n,icn]])=>`<details><summary>${ic(icn)} ${n}</summary><div class="doc">${allEx().filter(e=>e.cat===k).map(e=>`<div class="exdoc"><b>${esc(e.n)}</b><span class="muted">${esc(e.tip||'Your own exercise.')}</span>
@@ -3233,6 +3282,9 @@ function settingsHTML(){
     <div class="rcode">${fmtCode(S.backup?.code)}</div>
     <div class="small muted" id="bkstat" style="margin:6px 0 10px">${S.backup?.at?'Backed up '+fmtAgo(S.backup.at):'Backing up…'}</div>
     <div class="btns"><button class="btn secondary" data-act="code-copy">Copy code</button><button class="btn secondary" data-act="code-open">Restore with a code</button></div></div>
+  <div class="setcard"><div class="lab">Appearance</div><div class="seg" style="box-shadow:none;background:var(--bg)">${[['auto','Match iPhone'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button class="${(S.theme||'auto')===k?'on':''}" data-act="set-theme" data-t="${k}">${n}</button>`).join('')}</div></div>
+  <div class="setcard"><div class="lab">Cycle tracking</div><p class="small muted" style="margin:0 0 10px">Track your period and symptoms, see predictions and get training tips for each phase.${partner()?` You choose whether ${esc(partner().name)} can see it.`:''}</p>
+    <button class="btn secondary" data-act="${me().cycle?.on?'cyc-open':'cyc-setup'}" data-o="${me().id}">${me().cycle?.on?'Open cycle tracker':'Turn on cycle tracking'}</button></div>
   <div class="setcard"><div class="lab">Name</div><input class="field" id="set-name" value="${esc(p.name)}" maxlength="24">
     <div class="lab" style="margin-top:12px">Your color</div><div class="swatches">${AV_COLORS.map(c=>`<button class="${c===avColor(p)?'on':''}" style="background:${c}" data-act="set-color" data-c="${c}" aria-label="Color"></button>`).join('')}</div>
     <div class="lab" style="margin-top:12px">Units</div><div class="seg" style="box-shadow:none;background:var(--bg)"><button class="${S.units==='lb'?'on':''}" data-act="set-units" data-u="lb">lb · miles</button><button class="${S.units==='kg'?'on':''}" data-act="set-units" data-u="kg">kg · km</button></div>
@@ -3314,12 +3366,14 @@ function myPayload(){
   return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes,food,fg:{kcal:S.kcalGoal||0,p:S.protGoal||0},cx,mf,
     water:Object.fromEntries(Object.entries(p.water||{}).filter(([d,n])=>d>=fcut&&n>0)),wg:waterGoal(),
     ch:Object.fromEntries(Object.entries(S.cheers||{}).filter(([d])=>d>=fcut)),
+    cyc:cycPayload(),
+    rota:Object.fromEntries(Object.entries(p.rota||{}).filter(([d,k])=>d>=shiftD(today(),-14)&&d<=shiftD(today(),70)&&SH[k])),
     cm:(S.cmts||[]).filter(c=>c.ts>Date.now()-90*864e5).slice(-400).map(({id,k,t,ts})=>({id,k,t,ts}))};
 }
 function myCode(){return 'SHIFTFIT:'+b64e(JSON.stringify({...myPayload(),at:Date.now()}));}
 function applyPartner(d,at){
   const old=S.profiles[d.id];
-  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},water:d.water&&typeof d.water==='object'?d.water:{},wg:nOr(d.wg,8),ch:d.ch&&typeof d.ch==='object'?d.ch:{},cm:Array.isArray(d.cm)?d.cm.filter(c=>c&&typeof c.id==='string'&&typeof c.k==='string'&&c.k.length<120&&typeof c.t==='string'&&Number.isFinite(+c.ts)).slice(-400).map(c=>({id:c.id.slice(0,40),k:c.k,t:c.t.slice(0,280),ts:+c.ts})):[],syncedAt:at||d.at||Date.now()};
+  S.profiles[d.id]={id:d.id,name:String(d.name||'Partner').slice(0,24),emoji:'',color:/^#[0-9a-f]{6}$/i.test(d.color||'')?d.color:'',logs:Array.isArray(d.logs)?d.logs:[],favs:[],exNames:d.exNames||{},moods:d.moods||{},sessions:d.sessions||[],active:d.active||null,posts:Array.isArray(d.posts)?d.posts.filter(x=>x&&x.id&&Array.isArray(x.imgs)&&x.imgs.length).slice(-300):[],likes:d.likes&&typeof d.likes==='object'?d.likes:{},food:d.food&&typeof d.food==='object'?d.food:{},fg:d.fg&&typeof d.fg==='object'?d.fg:{},water:d.water&&typeof d.water==='object'?d.water:{},wg:nOr(d.wg,8),ch:d.ch&&typeof d.ch==='object'?d.ch:{},cyc:cleanCyc(d.cyc),rota:d.rota&&typeof d.rota==='object'?Object.fromEntries(Object.entries(d.rota).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&SH[v]).slice(0,120)):{},cm:Array.isArray(d.cm)?d.cm.filter(c=>c&&typeof c.id==='string'&&typeof c.k==='string'&&c.k.length<120&&typeof c.t==='string'&&Number.isFinite(+c.ts)).slice(-400).map(c=>({id:c.id.slice(0,40),k:c.k,t:c.t.slice(0,280),ts:+c.ts})):[],syncedAt:at||d.at||Date.now()};
   if(S.partnerId&&S.partnerId!==d.id)delete S.profiles[S.partnerId];
   S.partnerId=d.id;
   // A new cheer from the partner on one of your workout days
@@ -3619,6 +3673,132 @@ function hvImport(){const h=ui.hv2;if(!h)return;const p=me();S.custom=S.custom||
   ui.hv2=null;save();closeSheet();render();
   toast(`Imported ${newS.length} workouts · ${newL.reduce((t,l)=>t+(l.sets?l.sets.length:1),0)} sets`,'check',{label:'Undo',fn:()=>{const si=new Set(newS.map(s=>s.id)),mi=new Set(made);
     p.sessions=p.sessions.filter(s=>!si.has(s.id));p.logs=p.logs.filter(l=>!si.has(l.sid));S.custom=S.custom.filter(x=>!mi.has(x.id));save();render();toast('Import undone');}});}
+
+/* v30: Appearance. Match iPhone (default), Light or Dark: rewrites the dark-mode CSS blocks live. */
+const THEMED=new WeakSet();
+function applyTheme(){const t=(typeof S!=='undefined'&&S&&S.theme)||'auto';
+  for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules;}catch(e){continue;}
+    for(const r of rs){if(!r.media)continue;if(/prefers-color-scheme/.test(r.media.mediaText))THEMED.add(r);if(!THEMED.has(r))continue;
+      r.media.mediaText=t==='dark'?'all':t==='light'?'not all':'(prefers-color-scheme:dark)';}}
+  document.documentElement.style.colorScheme=t==='auto'?'':t;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{if(!m.dataset.m)m.dataset.m=m.getAttribute('media')||'';m.setAttribute('media',t==='auto'?m.dataset.m:(/dark/.test(m.dataset.m)===(t==='dark')?'all':'not all'));});}
+/* ===== v30: Rota. Shifts per day, training-day suggestions, fair rest on long days and nights, shared with your partner. ===== */
+const SHIFTS=[['e','Early','E','var(--c-yellow)'],['t','Late','L','var(--c-orange)'],['d','Day','D','var(--c-blue)'],['l','Long day','LD','var(--c-indigo)'],['n','Night','N','var(--c-purple)'],['o','Off','Off','var(--c-green)']];
+const SH=Object.fromEntries(SHIFTS.map(x=>[x[0],x]));
+const rotaOf=p=>p?.rota||{};
+const shiftOn=(p,d)=>rotaOf(p)[d]||'';
+const hardShift=k=>k==='n'||k==='l';
+const SHIFT_TIP={o:'Day off: your best day for a full session.',ob:'Recovery day after nights. Sleep first, then a walk or the 10-minute stretch counts.',
+  e:'Early shift: a short session after work, or rest if you\'re wiped.',t:'Late shift: train in the morning before you go in.',
+  d:'Day shift: a short 20–30 minute session, or the post-shift stretch.',l:'Long day: rest. Logging rest today won\'t use your weekly rest days.',
+  n:'Night shift: rest. Logging rest today won\'t use your weekly rest days.'};
+function dayScore(p,d){const k=shiftOn(p,d),prev=shiftOn(p,shiftD(d,-1));
+  if(k==='o'||!k)return prev==='n'?1.1:(k?3:2);return {e:1.8,t:2,d:1.5,l:.3,n:.2}[k]??2;}
+// Suggested training days for the week starting ws (Monday): days already trained count first, then the best upcoming days, spaced out.
+function rotaPlan(p,ws){const days=[...Array(7)].map((_,i)=>shiftD(ws,i)),t=today(),goal=S.goal||4;
+  const trained=new Set(p.logs.filter(l=>l.ex!=='rest'&&l.date>=ws&&l.date<=days[6]).map(l=>l.date));
+  const pick=new Set([...trained]);const cand=days.filter(d=>d>=t&&!trained.has(d));
+  while(pick.size<goal&&cand.length){let best=null,bs=-9;for(const d of cand){if(pick.has(d))continue;let sc=dayScore(p,d);
+      if(pick.has(shiftD(d,-1)))sc-=.7;if(pick.has(shiftD(d,1)))sc-=.7;if(sc>bs){bs=sc;best=d;}}
+    if(!best||bs<.25)break;pick.add(best);}
+  return {days,trained,pick};}
+function shiftChip(k,big){const x=SH[k];if(!x)return `<span class="shc none">${big?'–':''}</span>`;return `<span class="shc" style="--sc:${x[3]}">${x[2]}</span>`;}
+function rotaTodayTip(p){const t=today(),k=shiftOn(p,t);if(!k)return '';const after=k==='o'&&shiftOn(p,shiftD(t,-1))==='n';return SHIFT_TIP[after?'ob':k];}
+function rotaCardHTML(p){const ws=weekStart(),hasAny=Object.keys(rotaOf(p)).some(d=>d>=shiftD(ws,-7));
+  if(!hasAny)return `<button class="card row tap" style="width:100%;text-align:left;gap:12px" data-act="rota-open">${ic('calendar','',"color:var(--c-purple);width:26px;height:26px")}
+    <div class="grow"><div style="font-weight:600">Plan around your shifts</div><div class="small muted">Add your rota and Shift Fit picks your best training days</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;
+  const {days,trained,pick}=rotaPlan(p,ws),t=today(),tip=rotaTodayTip(p),left=[...pick].filter(d=>!trained.has(d)&&d>=t).length;
+  return `<div class="card"><div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${ic('calendar','',"color:var(--c-purple)")} This week</h2><button class="pillbtn" data-act="rota-open">${ic('pencil')} Rota</button></div>
+    <div class="rweek">${days.map(d=>{const k=shiftOn(p,d),st=trained.has(d)?'done':pick.has(d)&&d>=t?'plan':p.logs.some(l=>l.ex==='rest'&&l.date===d)?'rest':'';
+      return `<div class="rday ${d===t?'today':''} ${d<t?'past':''}"><span class="small muted">${'MTWTFSS'[(parseD(d).getDay()+6)%7]}</span>${shiftChip(k,1)}<i class="rmark ${st}">${st==='done'?ic('check'):st==='plan'?ic('dumbbell'):st==='rest'?ic('moon'):''}</i></div>`;}).join('')}</div>
+    <p class="small" style="margin:10px 0 0">${tip?`<b>Today:</b> ${tip}`:''}${left?`${tip?' ':''}<span class="muted">${ic('dumbbell','',"width:14px;height:14px;vertical-align:-2px;color:var(--c-blue)")} ${left} training day${left>1?'s':''} planned to hit your ${S.goal||4}.</span>`:trained.size>=(S.goal||4)?' <span class="muted">Weekly goal done. Rest well.</span>':''}</p></div>`;}
+function rotaSheetHTML(){const p=me(),w0=ui.rotaW||weekStart(),br=ui.rotaBrush||'o',t=today();
+  const weeks=[0,1,2,3].map(i=>shiftD(w0,i*7));
+  return `<h2>Your rota</h2><p class="small muted" style="margin:-4px 0 12px">Pick a shift, then tap the days. Tap a day again to clear it. ${partner()?`${esc(partner().name)} sees your shifts so you can plan together.`:''}</p>
+  <div class="brushes">${SHIFTS.map(([k,n,a,c])=>`<button class="brush ${br===k?'on':''}" style="--sc:${c}" data-act="rota-brush" data-k="${k}"><span class="shc" style="--sc:${c}">${a}</span>${n}</button>`).join('')}</div>
+  <div class="row between" style="margin:14px 0 6px"><button class="iconbtn" data-act="rota-w" data-d="-28" aria-label="Earlier">${ic('chevL')}</button><b>${esc(fmtDate(weeks[0]).replace(/^\w+, /,''))} – ${esc(fmtDate(shiftD(weeks[3],6)).replace(/^\w+, /,''))}</b><button class="iconbtn" data-act="rota-w" data-d="28" aria-label="Later">${ic('chevR')}</button></div>
+  <div class="rgrid"><span></span>${'MTWTFSS'.split('').map(c=>`<span class="small muted" style="text-align:center">${c}</span>`).join('')}
+  ${weeks.map(ws=>`<button class="rcopy" data-act="rota-copy" data-w="${ws}" aria-label="Copy this week to the next">${ic('copy')}</button>`+[0,1,2,3,4,5,6].map(i=>{const d=shiftD(ws,i),k=shiftOn(p,d);
+    return `<button class="rcell ${d===t?'today':''}" data-act="rota-set" data-d="${d}"><span class="small">${parseD(d).getDate()}</span>${shiftChip(k)}</button>`;}).join('')).join('')}</div>
+  <p class="small muted" style="margin:10px 0 14px">${ic('copy','',"width:13px;height:13px;vertical-align:-2px")} copies a week onto the next one, handy for a repeating pattern.</p>
+  <button class="btn" data-act="close">Done</button>`;}
+
+/* ===== v30: Cycle tracker. Period days, flow and symptoms, predictions, and training tips by phase.
+   Stored on the phone; shared with the partner only while "Share" is on. Estimates only, not contraception. ===== */
+const FLOW=[['s','Spotting'],['l','Light'],['m','Medium'],['h','Heavy']];
+const SYMS=[['cramps','Cramps'],['head','Headache'],['bloat','Bloating'],['tired','Tired'],['crave','Cravings'],['back','Back pain'],['breast','Tender breasts'],['acne','Skin breakout'],['low','Low mood'],['anx','Anxious'],['energy','Good energy'],['sleep','Poor sleep']];
+const cycOf=p=>p&&(p===me()?p.cycle:p.cyc)||null;
+const cycOn=p=>!!cycOf(p)?.on;
+function cycStarts(c){const ds_=Object.keys(c.pd||{}).filter(d=>c.pd[d]!=='s').sort(),st=[];let prev=null;for(const d of ds_){if(!prev||shiftD(prev,2)<d)st.push(d);prev=d;}return st;}
+function cycStats(c){const st=cycStarts(c),gaps=[];for(let i=1;i<st.length;i++){const g=Math.round((+parseD(st[i])-+parseD(st[i-1]))/864e5);if(g>=15&&g<=60)gaps.push(g);}
+  const g6=gaps.slice(-6),len=g6.length?Math.round(g6.reduce((a,b)=>a+b)/g6.length):(c.len||28);
+  const runs=[];for(const s0 of st.slice(-6)){let n=0,d=s0;while((c.pd||{})[d]&&c.pd[d]!=='s'){n++;d=shiftD(d,1);}if(n)runs.push(n);}
+  const per=runs.length?Math.round(runs.reduce((a,b)=>a+b)/runs.length):(c.per||5);
+  const vary=g6.length>=3?Math.max(...g6)-Math.min(...g6):null;return {st,len,per,last:st[st.length-1]||null,n:gaps.length,vary};}
+// Day info for any date: cycle day, phase, predicted period / fertile / ovulation
+function cycDay(c,d,S_=cycStats(c)){const {st,len,per}=S_;const pd=(c.pd||{})[d];
+  let start=null;for(const x of st)if(x<=d)start=x;
+  if(!start){return {logged:pd,day:null,phase:null};}
+  let day=Math.round((+parseD(d)-+parseD(start))/864e5)+1;const last=S_.last;
+  // past the last logged cycle: project forward
+  let k=day;if(start===last&&day>len){k=((day-1)%len)+1;}
+  const ov=len-14,fert=k>=ov-5&&k<=ov+1,pred=!pd&&start===last&&day>len&&k<=per,predOv=k===ov;
+  const phase=pd&&pd!=='s'||k<=per&&!(start===last&&day>len&&d<=today())?'period':k<ov-1?'follicular':k<=ov+1?'ovulation':'luteal';
+  return {logged:pd,day,k,phase,fert,ov:predOv,pred,late:start===last&&day>len&&d<=today()?day-len:0};}
+const PHASE={period:['Period','var(--c-pink)','Lighter sessions are fine if you\'re cramping or tired. Gentle movement and walking often ease cramps. Iron-rich food and water help.'],
+  follicular:['Follicular','var(--c-teal)','Energy often rises now: a good window to push weights and try for PRs.'],
+  ovulation:['Ovulation (est.)','var(--c-indigo)','Often strong and energetic. Warm up well: some people feel looser joints around now.'],
+  luteal:['Luteal','var(--c-orange)','You may feel more tired or hungry, especially late in this phase. Steady sessions, a bit more carbs and good sleep help.']};
+function cycSummary(c){const S_=cycStats(c),t=today(),i=cycDay(c,t,S_);if(!S_.last)return {txt:'Log your last period to start',sub:'',i};
+  const next=(()=>{let n=shiftD(S_.last,S_.len);while(n<=t&&!i.late)n=shiftD(n,S_.len);return n;})();
+  const inDays=Math.round((+parseD(next)-+parseD(t))/864e5);
+  let sub=i.phase==='period'?`Period day ${i.k}`:i.late?`Period ${i.late} day${i.late>1?'s':''} late`:inDays<=0?'Period due today':`Period in ${inDays} day${inDays>1?'s':''}`;
+  return {txt:`Cycle day ${i.late?i.day:i.k}`,sub,i,next,S_};}
+function cycRing(c,size=64){const sm=cycSummary(c),i=sm.i;const L=sm.S_?.len||28,k=Math.min(i.k||0,L),r=size/2-6,C=2*Math.PI*r,col=i.phase?PHASE[i.phase][1]:'var(--line)';
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-k/L)}" transform="rotate(-90 ${size/2} ${size/2})"/>
+    <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${size/3.4}" font-weight="700" fill="var(--ink)">${i.late?i.day:i.k||'–'}</text></svg>`;}
+function cycCardHTML(prof,mine){const c=cycOf(prof);if(!c?.on)return '';const sm=cycSummary(c),ph=sm.i.phase?PHASE[sm.i.phase]:null;
+  return `<button class="card row tap" style="width:100%;text-align:left;gap:14px" data-act="cyc-open" data-o="${prof.id}">${cycRing(c,56)}
+    <div class="grow" style="min-width:0"><div class="small muted">${mine?'Your cycle':esc(prof.name)+"'s cycle"}</div><div style="font-weight:700;font-size:17px">${esc(sm.sub||sm.txt)}</div>
+    ${ph?`<div class="small" style="color:${ph[1]};font-weight:600">${ph[0]} phase</div>`:''}</div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;}
+function cycSheetHTML(oid){const prof=S.profiles[oid]||me(),mine=prof===me(),c=cycOf(prof);if(!c)return '<p>Nothing shared.</p>';
+  const S_=cycStats(c),t=today(),sm=cycSummary(c),i=sm.i,ph=i.phase?PHASE[i.phase]:null,td=(c.days||{})[t]||{};
+  const m0=ui.cycM||t.slice(0,7)+'-01',first=parseD(m0),startDow=(first.getDay()+6)%7,dim=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+  const cells=[];for(let k=0;k<startDow;k++)cells.push('<span></span>');
+  for(let n=1;n<=dim;n++){const d=m0.slice(0,8)+String(n).padStart(2,'0'),x=cycDay(c,d,S_),dd=(c.days||{})[d];
+    const cls=[x.logged&&x.logged!=='s'?'per':x.logged==='s'?'spot':'',x.pred&&d>t?'pred':'',x.fert&&!x.logged&&S_.last?'fert':'',x.ov&&!x.logged&&S_.last?'ovd':'',d===t?'today':'',d>t?'fut':''].join(' ');
+    cells.push(`<button class="cday ${cls}" ${mine&&d<=t?`data-act="cyc-day" data-d="${d}"`:'disabled'}>${n}${dd?.sym?.length?'<i></i>':''}</button>`);}
+  return `<div class="row" style="gap:16px;align-items:center;margin-bottom:6px">${cycRing(c,84)}<div><div class="small muted">${mine?'Your cycle':esc(prof.name)+"'s cycle"}</div>
+    <div style="font-size:22px;font-weight:700">${esc(sm.sub||sm.txt)}</div>${ph?`<div class="small" style="color:${ph[1]};font-weight:700">${ph[0]} phase</div>`:''}
+    ${sm.next&&!i.late&&i.phase!=='period'?`<div class="small muted">Next period around ${esc(fmtDate(sm.next))}</div>`:''}</div></div>
+  ${ph?`<div class="phasebox" style="--pc:${ph[1]}"><b>${mine?'Training tip':'How to support'}</b><p class="small" style="margin:4px 0 0">${mine?ph[2]:{period:'Cramps and tiredness are common. Offer a heat pack, a walk together or an easy evening.',follicular:'Energy often rises: a good week for a workout together.',ovulation:'Often a high-energy few days. Plan something active together.',luteal:'Tiredness and cravings are common late in this phase. Extra patience and a good snack go a long way.'}[i.phase]}</p></div>`:''}
+  ${mine?`<div class="lab" style="margin-top:14px">Today</div>
+    <div class="wrapchips">${FLOW.map(([k,n])=>`<button class="chip ${(c.pd||{})[t]===k?'on':''}" data-act="cyc-flow" data-k="${k}">${k==='s'?'':'<span class="fdot f'+k+'"></span>'}${n}</button>`).join('')}${(c.pd||{})[t]?`<button class="chip" data-act="cyc-flow" data-k="">No period</button>`:''}</div>
+    <div class="lab" style="margin-top:12px">How you feel</div>
+    <div class="wrapchips">${SYMS.map(([k,n])=>`<button class="chip ${(td.sym||[]).includes(k)?'on':''}" data-act="cyc-sym" data-k="${k}">${n}</button>`).join('')}</div>`
+  :(td.sym?.length||(c.pd||{})[t]?`<p class="small" style="margin-top:12px"><b>Today:</b> ${[(c.pd||{})[t]?FLOW.find(f=>f[0]===c.pd[t])?.[1]+' flow':'',...(td.sym||[]).map(k=>SYMS.find(s=>s[0]===k)?.[1]).filter(Boolean)].filter(Boolean).join(' · ')}</p>`:'')}
+  <div class="row between" style="margin:16px 0 8px"><button class="iconbtn" data-act="cyc-m" data-d="-1" aria-label="Previous month">${ic('chevL')}</button><b>${first.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button class="iconbtn" data-act="cyc-m" data-d="1" aria-label="Next month">${ic('chevR')}</button></div>
+  <div class="cgrid">${'MTWTFSS'.split('').map(x=>`<span class="small muted">${x}</span>`).join('')}${cells.join('')}</div>
+  <div class="clegend small muted"><span><i class="lg per"></i>Period</span><span><i class="lg pred"></i>Expected</span><span><i class="lg fert"></i>Fertile (est.)</span><span><i class="lg ovd"></i>Ovulation (est.)</span></div>
+  ${mine?`<p class="small muted" style="margin:6px 0 0">Tap a past day to mark or unmark it as a period day.</p>`:''}
+  <div class="stats tight" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px"><div class="stat"><b>${S_.len}</b><span>day cycle${S_.n?'':' (usual)'}</span></div><div class="stat"><b>${S_.per}</b><span>day period</span></div><div class="stat"><b>${S_.vary!=null?'±'+Math.ceil(S_.vary/2):'–'}</b><span>variation</span></div></div>
+  ${mine?`<div class="setcard" style="margin-top:14px"><label class="row between" style="gap:12px"><span><b>Share with ${esc(partner()?.name||'your partner')}</b><br><span class="small muted">They see your cycle day, phase, period days and symptoms. Turn off any time and they stop seeing it.</span></span><input type="checkbox" data-cyc="share" ${c.share?'checked':''}></label>
+    <div class="row" style="gap:10px;margin-top:12px"><label class="grow"><span class="lab">Usual cycle (days)</span><input class="field" type="text" inputmode="numeric" id="cyc-len" value="${c.len||28}"></label><label class="grow"><span class="lab">Usual period (days)</span><input class="field" type="text" inputmode="numeric" id="cyc-per" value="${c.per||5}"></label></div>
+    <p class="small muted" style="margin:6px 0 10px">Used until you've logged a few cycles, then your own average takes over.</p>
+    <button class="btn secondary" data-act="cyc-save">Save</button><button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="cyc-off">Turn off cycle tracking</button></div>`:''}
+  <p class="small muted" style="margin-top:12px">Predictions are estimates from ${mine?'your own':esc(prof.name)+"'s"} history. They're not a form of contraception. Very irregular or painful periods are worth a chat with a GP.</p>`;}
+function cycSetupHTML(){return `<h2>Cycle tracking</h2><p class="small muted" style="margin:-4px 0 12px">Log your period and how you feel. Shift Fit predicts your next period and tailors training tips to your phase.</p>
+  <div class="lab">When did your last period start?</div><input class="field" type="date" id="cs-start" max="${today()}" value="${shiftD(today(),-14)}" style="margin-bottom:12px">
+  <div class="row" style="gap:10px"><label class="grow"><span class="lab">Usual cycle (days)</span><input class="field" type="text" inputmode="numeric" id="cs-len" value="28"></label><label class="grow"><span class="lab">Usual period (days)</span><input class="field" type="text" inputmode="numeric" id="cs-per" value="5"></label></div>
+  ${partner()?`<label class="row between setcard" style="gap:12px;margin-top:12px"><span><b>Share with ${esc(partner().name)}</b><br><span class="small muted">You can turn this off any time.</span></span><input type="checkbox" id="cs-share" checked></label>`:''}
+  <button class="btn" style="margin-top:14px" data-act="cyc-start">Start tracking</button>`;}
+function cycPayload(){const c=me().cycle;if(!c?.on||!c.share)return null;const cut=shiftD(today(),-200);
+  return {on:1,len:c.len||28,per:c.per||5,pd:Object.fromEntries(Object.entries(c.pd||{}).filter(([d])=>d>=cut)),days:Object.fromEntries(Object.entries(c.days||{}).filter(([d])=>d>=shiftD(today(),-60)).map(([d,v])=>[d,{sym:(v.sym||[]).slice(0,12)}]))};}
+function cleanCyc(x){if(!x||typeof x!=='object'||!x.on)return null;const okD=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+  return {on:1,len:Math.min(60,Math.max(15,+x.len||28)),per:Math.min(14,Math.max(1,+x.per||5)),pd:Object.fromEntries(Object.entries(x.pd||{}).filter(([d,v])=>okD(d)&&FLOW.some(f=>f[0]===v)).slice(-200)),
+    days:Object.fromEntries(Object.entries(x.days||{}).filter(([d])=>okD(d)).slice(-90).map(([d,v])=>[d,{sym:Array.isArray(v?.sym)?v.sym.filter(k=>SYMS.some(s=>s[0]===k)):[]}]))};}
+function cycRefresh(){const sc=$('#sheet').scrollTop;updateSheet(cycSheetHTML(ui.cycO));$('#sheet').scrollTop=sc;render();}
 async function exportCSV(){
   const p=me(),q=v=>{const t=String(v??'');return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;},csv=rows=>rows.map(r=>r.map(q).join(',')).join('\n');
   const sess=Object.fromEntries((p.sessions||[]).map(x=>[x.id,x]));
@@ -3815,7 +3995,7 @@ const ACT={
   del:()=>{if(!confirm('Delete this entry?'))return;me().logs=me().logs.filter(l=>l.id!==draft.id);save();closeSheet();render();toast('Deleted');},
   rest:()=>{
     const p=me();if(p.logs.some(l=>l.date===today()))return;
-    if(restCountThisWeek(p)>=2){toast('You have used both rest days this week. Even a 5-minute stretch counts!');return;}
+    if(!hardShift(shiftOn(p,today()))&&restCountThisWeek(p)>=2){toast('You have used both rest days this week. Even a 5-minute stretch counts!');return;}
     p.logs.push({id:uid(),ex:'rest',date:today(),ts:Date.now()});save();render();toast('Rest day logged. Streak protected','moon');
   },
   custom:()=>{cxNew();ui.cxFrom=null;openSheet(customHTML());},
@@ -3914,6 +4094,24 @@ const ACT={
   'mgoal-del':d=>{const p=me();if(p.mgoals)delete p.mgoals[d.k];save();closeSheet();render();},
   'pp-pose':d=>{ui.ppPose=d.p;ui.ppA=ui.ppB=null;render();},
   'pp-add':()=>$('#pp-in').click(),
+  'cyc-setup':()=>openSheet(cycSetupHTML()),
+  'cyc-start':()=>{const st=$('#cs-start').value,len=Math.round(num($('#cs-len').value))||28,per=Math.round(num($('#cs-per').value))||5;const p=me();
+    const c=p.cycle||{pd:{},days:{}};c.on=true;c.len=Math.min(60,Math.max(15,len));c.per=Math.min(14,Math.max(1,per));c.share=$('#cs-share')?$('#cs-share').checked:false;c.pd=c.pd||{};c.days=c.days||{};
+    if(st){for(let i=0;i<c.per;i++){const d=shiftD(st,i);if(d<=today())c.pd[d]=c.pd[d]||'m';}}p.cycle=c;save();ui.cycO=p.id;ui.cycM=null;openSheet(cycSheetHTML(p.id));$('#sheet').classList.add('tall');render();},
+  'cyc-open':d=>{ui.cycO=d.o||me().id;ui.cycM=null;openSheet(cycSheetHTML(ui.cycO));$('#sheet').classList.add('tall');},
+  'cyc-m':d=>{const b=parseD((ui.cycM||today().slice(0,7)+'-01'));b.setMonth(b.getMonth()+(+d.d));ui.cycM=ds(b).slice(0,8)+'01';cycRefresh();},
+  'cyc-day':d=>{const c=me().cycle;if(!c)return;c.pd=c.pd||{};if(c.pd[d.d])delete c.pd[d.d];else c.pd[d.d]='m';save();cycRefresh();},
+  'cyc-flow':d=>{const c=me().cycle;if(!c)return;c.pd=c.pd||{};const t=today();if(!d.k)delete c.pd[t];else c.pd[t]=d.k;save();cycRefresh();},
+  'cyc-sym':d=>{const c=me().cycle;if(!c)return;c.days=c.days||{};const t=today(),x=c.days[t]=c.days[t]||{sym:[]};x.sym=x.sym||[];x.sym=x.sym.includes(d.k)?x.sym.filter(k=>k!==d.k):x.sym.concat(d.k);if(!x.sym.length)delete c.days[t];save();cycRefresh();},
+  'cyc-save':()=>{const c=me().cycle;if(!c)return;c.len=Math.min(60,Math.max(15,Math.round(num($('#cyc-len').value))||28));c.per=Math.min(14,Math.max(1,Math.round(num($('#cyc-per').value))||5));save();cycRefresh();toast('Saved','check');},
+  'cyc-off':()=>{if(!confirm('Turn off cycle tracking? Your logged days stay on this phone, so you can turn it back on later.'))return;me().cycle.on=false;save();closeSheet();render();},
+  'rota-open':()=>{ui.rotaW=weekStart();openSheet(rotaSheetHTML());$('#sheet').classList.add('tall');},
+  'rota-brush':d=>{ui.rotaBrush=d.k;updateSheet(rotaSheetHTML());},
+  'rota-w':d=>{ui.rotaW=shiftD(ui.rotaW||weekStart(),+d.d);updateSheet(rotaSheetHTML());},
+  'rota-set':d=>{const p=me();p.rota=p.rota||{};const br=ui.rotaBrush||'o';if(p.rota[d.d]===br)delete p.rota[d.d];else p.rota[d.d]=br;save();const sc=$('#sheet').scrollTop;updateSheet(rotaSheetHTML());$('#sheet').scrollTop=sc;render();},
+  'rota-copy':d=>{const p=me();p.rota=p.rota||{};let n=0;for(let i=0;i<7;i++){const a=shiftD(d.w,i),b=shiftD(d.w,i+7);if(p.rota[a]){p.rota[b]=p.rota[a];n++;}else delete p.rota[b];}
+    save();const sc=$('#sheet').scrollTop;updateSheet(rotaSheetHTML());$('#sheet').scrollTop=sc;render();toast(n?'Copied to the next week':'Nothing to copy in that week','copy');},
+  'set-theme':d=>{S.theme=d.t==='auto'?undefined:d.t;save();applyTheme();document.querySelectorAll('[data-act="set-theme"]').forEach(b=>b.classList.toggle('on',b.dataset.t===d.t));},
   'pp-dates':()=>{document.querySelectorAll('[data-ppd]').forEach(el=>{const x=(S.pphotos||[]).find(y=>y.id===el.dataset.ppd);if(x&&el.value)x.date=el.value<=today()?el.value:today();});
     document.querySelectorAll('[data-ppp]').forEach(el=>{const x=(S.pphotos||[]).find(y=>y.id===el.dataset.ppp);if(x)x.pose=el.value;});
     for(const x of S.pphotos||[])delete x.found;ui.ppNew=null;ui.ppA=ui.ppB=null;save();closeSheet();render();toast('Photos saved','check');},
@@ -4050,6 +4248,7 @@ pullToClose($('#sheet'),closeSheet);
 pullToClose($('#wo'),closeWorkout,e=>!!e.target.closest('.wo-top'));
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='restore-file'&&t.files[0])restore(t.files[0]);
+  if(t.dataset.cyc==='share'&&me().cycle){me().cycle.share=t.checked;save();toast(t.checked?`Shared with ${partner()?.name||'your partner'}`:'Stopped sharing','check');}
   if(t.id==='pp-in'&&t.files.length){const f=[...t.files];t.value='';ppAdd(f);}
   if(t.dataset.ppcmp){if(t.dataset.ppcmp==='A')ui.ppA=t.value;else ui.ppB=t.value;render();}
   if(t.id==='hv-file'&&t.files[0]){const f=t.files[0];t.value='';hvOpen(f);}
@@ -4073,6 +4272,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!=
   if(S?.pair)liveStart();
   const op=location.hash.match(/^#open=(.+)$/);if(op&&S){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>sfOpen(decodeURIComponent(op[1])),300);}
   setTimeout(pushRefresh,4000);})();
+try{applyTheme();}catch(e){}
 if(window.SF_HOLD){window.SF_RESUME=()=>{window.SF_HOLD=false;sfStep('resume');render();};sfHoldScreen();}else{sfStep('render');render();}
 if(navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
 </script>
