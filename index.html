@@ -715,6 +715,11 @@ p.clip.open::after{transform:rotate(-135deg);top:.7em}
 .streak .dot.rest,.weekplain .dot.rest{border:0!important;background:color-mix(in srgb,var(--c-orange) 16%,transparent)!important;color:var(--c-orange)!important}
 .streak .dot.rest .i,.weekplain .dot.rest .i{width:16px;height:16px;fill:currentColor;stroke:none;transform:translateX(1px)}
 .streak .dot.today,.weekplain .dot.today{outline:1.5px solid var(--c-orange);outline-offset:3px}
+
+/* v35: calmer cards */
+.rtcard h3{margin:0}
+.rtcard{padding-top:14px;padding-bottom:14px}
+.entry .cmtic{flex:none;color:var(--muted);background:transparent;border:0}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -778,7 +783,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v34';sfStep('script');
+window.SF_VER='v35';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -1398,9 +1403,8 @@ function statsHTML(s,tight){
   const all=[[s.mins,'min trained'],[s.sets,'sets'],[s.reps,'reps'],[s.cmin,'cardio min'],[s.secs,'sec held'],[s.n,s.n!==1?'exercises':'exercise'],[s.vol,`${unitW()} lifted`]].filter(x=>x[0]);
   if(!all.length)all.push([0,'exercises']);
   const main=all.slice(0,3),extra=all.slice(3).map(([v,l])=>`${v.toLocaleString()} ${l}`);
-  if(s.prs.length)extra.push(`${ic('trophy')} ${s.prs.length} PR${s.prs.length!==1?'s':''}`);
   return `<div class="stats ${tight?'tight':''}">${main.map(([v,l])=>`<div class="stat"><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join('')}</div>
-  ${extra.length?`<div class="pills">${extra.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
+  ${extra.length?`<div class="small muted" style="margin-top:8px">${extra.join(' · ')}</div>`:''}`;
 }
 // Weekly goal (calendar week, Monday start)
 function weekStart(){const d=new Date();const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return ds(d);}
@@ -1411,7 +1415,7 @@ function ringHTML(done,goal){
     <circle cx="32" cy="32" r="${r}" stroke="var(--c-orange)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 32 32)"/></svg>
     <div class="rin"><b>${done}/${goal}</b></div><div class="rlab">${done>=goal?'goal hit!':'this week'}</div></div>`;
 }
-const prListHTML=prs=>prs.length?`<ul class="prlist">${prs.map(([n,p])=>`<li>${ic('trophy')} <b>${esc(n)}</b>: ${esc(p)}</li>`).join('')}</ul>`:'';
+const prListHTML=prs=>prs.length?`<p class="small muted" style="margin:8px 0 0"><span style="color:var(--c-orange)">${ic('trophy')} ${prs.length} PR${prs.length!==1?'s':''}</span> · ${prs.map(([n,p])=>`${esc(n)} ${esc(String(p).replace(/^Heaviest:\s*/i,''))}`).join(' · ')}</p>`:'';
 const durTxt=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}:${pad(m)}:${pad(s)}`:`${m}:${pad(s)}`;};
 
 /* Videos */
@@ -1462,7 +1466,7 @@ function entryRow(l,prof,editable){
   const prs=prsOf(l,prof);
   return `<${tag} class="entry ${editable?'tap':''}" ${editable?`data-act="edit" data-id="${l.id}"`:''}>
     <div class="ico cat-${l.ex==='rest'?'rest':ex.cat}">${icon}</div><div class="grow"><div class="t">${esc(ex.n)}${prs.length?` <span class="pr">${ic('trophy')} PR</span>`:''}</div><div class="s">${esc(summary(l,prof))}</div></div>
-    ${editable?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>':''}</${tag}>${l.ex==='rest'?'':cmtStrip(prof?.id,'l',l.id,ex.n)}`;
+    ${editable?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>':''}${(()=>{if(editable||l.ex==='rest'||!partner()||!prof?.id)return '';const k=cmtKey(prof.id,'l',l.id);return cmtThread(k).length?'':`<button class="iconbtn sm cmtic" data-act="cmt-open" data-k="${esc(k)}" data-n="${esc(ex.n)}" aria-label="Comment on ${esc(ex.n)}">${ic('chat')}</button>`;})()}</${tag}>${l.ex==='rest'||(!editable&&prof?.id&&!cmtThread(cmtKey(prof.id,'l',l.id)).length)?'':cmtStrip(prof?.id,'l',l.id,ex.n)}`;
 }
 /* Comments: both partners can comment on each other's food and exercises, and reply.
    Each person's own comments live in S.cmts and sync to the partner (payload "cm").
@@ -1642,7 +1646,7 @@ function viewLog(){
     <h2 style="font-size:20px;margin:22px 0 10px">Routines</h2>
     <div class="btns" style="margin-bottom:16px"><button class="bigrow tap" data-act="rt-new">${ic('clip')} New Routine</button><button class="bigrow tap" data-act="rt-explore">${ic('search')} Explore</button></div>
     ${mine.length?`<div class="daylabel">My routines (${mine.length})</div>${mine.map(routineCard).join('')}`
-      :`<div class="card small muted">No routines of your own yet. Tap <b>New Routine</b>, or save one from Explore below and edit it.</div>`}
+      :''}
     ${planOn()&&planDone()<12?`<div class="daylabel">Beginner Start · week ${planWeek()} of 4</div>${['A','B','C'].map(L=>routineCard(beginnerRoutine(L))).join('')}`
       :`<div class="card"><h2>${ic('leaf','',"color:var(--accent)")} New to working out?</h2><p class="small muted" style="margin:-4px 0 12px">Beginner Start is a 4-week beginner gym plan: 12 full-body sessions with machines, dumbbells and cables. It gets a little harder each week.</p><button class="btn secondary" data-act="plan-start">Start Beginner Start</button></div>`}
     <div class="daylabel" id="explore">Explore · ${worksShifts()?'shift-friendly ':''}routines</div>${built.map(routineCard).join('')}`;
@@ -1732,7 +1736,7 @@ function calHTML(){
     body=`<div class="card"><div class="calnav"><button class="iconbtn" data-act="cal-nav" data-d="-1" aria-label="Previous month">${ic('left')}</button><b>${label}</b><button class="iconbtn" data-act="cal-nav" data-d="1" aria-label="Next month">${ic('right')}</button></div>
       <div class="calgrid">${['M','T','W','T','F','S','S'].map(x=>`<div class="calh">${x}</div>`).join('')}
       ${cells.map(x=>{const st=dayState(p,x),md=p.moods[x]?.m;return `<button class="calday ${x.startsWith(m)?'':'out'} ${st} ${x===t?'today':''} ${x===ui.selDay?'sel':''}" data-act="cal-day" data-d="${x}"><span>${parseD(x).getDate()}</span><i class="${md?'md':''}" style="${md?`opacity:${.35+md*.13}`:''}"></i></button>`;}).join('')}</div>
-      <div class="pills" style="margin-top:12px"><span>${active} active day${active!==1?'s':''}</span><span>${s.sets} sets</span>${mins?`<span>${fmtHM(mins)} trained</span>`:''}${s.vol?`<span>${s.vol.toLocaleString()} ${unitW()}</span>`:''}${s.prs.length?`<span>${ic('trophy')} ${s.prs.length} PR${s.prs.length!==1?'s':''}</span>`:''}</div>
+      <div class="small muted" style="margin-top:12px">${[`${active} active day${active!==1?'s':''}`,`${s.sets} sets`,mins&&`${fmtHM(mins)} trained`,s.vol&&`${s.vol.toLocaleString()} ${unitW()}`,s.prs.length&&`${s.prs.length} PR${s.prs.length!==1?'s':''}`].filter(Boolean).join(' · ')}</div>
       <div class="callegend small muted"><span><i class="lg on"></i>Trained</span><span><i class="lg rst"></i>Rest day</span><span><i class="lg md"></i>Mood logged</span></div></div>`;
   }else{
     const w=ui.calW||MON0(t),days=Array.from({length:7},(_,i)=>shiftD(w,i));
@@ -1740,7 +1744,7 @@ function calHTML(){
     const mins=trainMins(p,w,days[6]).t;
     const kc=days.map(d=>foodTot(d).kcal).filter(Boolean);
     body=`<div class="card"><div class="calnav"><button class="iconbtn" data-act="cal-nav" data-d="-1" aria-label="Previous week">${ic('left')}</button><b>${fmtDate(w)} – ${fmtDate(days[6])}</b><button class="iconbtn" data-act="cal-nav" data-d="1" aria-label="Next week">${ic('right')}</button></div>
-      <div class="pills" style="margin:0 0 6px"><span>${days.filter(d=>dayState(p,d)==='on').length}/${S.goal||4} workout days</span><span>${s.sets} sets</span>${mins?`<span>${fmtHM(mins)} trained</span>`:''}${s.vol?`<span>${s.vol.toLocaleString()} ${unitW()}</span>`:''}${kc.length?`<span>avg ${Math.round(kc.reduce((a,b)=>a+b,0)/kc.length).toLocaleString()} kcal</span>`:''}</div>
+      <div class="small muted" style="margin:0 0 6px">${[`${days.filter(d=>dayState(p,d)==='on').length}/${S.goal||4} workout days`,`${s.sets} sets`,mins&&`${fmtHM(mins)} trained`,s.vol&&`${s.vol.toLocaleString()} ${unitW()}`,kc.length&&`avg ${Math.round(kc.reduce((a,b)=>a+b,0)/kc.length).toLocaleString()} kcal`].filter(Boolean).join(' · ')}</div>
       ${days.map(d=>{const st=dayState(p,d),x=daySum(p,d),k=foodTot(d).kcal,tm=trainMins(p,d,d).t;
         const bits=st==='on'?[tm&&fmtHM(tm),x.sets&&`${x.sets} sets`,x.cmin&&`${x.cmin} cardio min`,x.prs.length&&`${x.prs.length} PR`].filter(Boolean).join(' · ')||'Trained':st==='rst'?'Rest day':'–';
         return `<button class="weekrow tap ${d===t?'today':''} ${d===ui.selDay?'sel':''}" data-act="cal-day" data-d="${d}"><div class="wd"><b>${parseD(d).toLocaleDateString(undefined,{weekday:'short'})}</b><span>${parseD(d).getDate()}</span></div>
@@ -2308,7 +2312,7 @@ const waterGoal=()=>S.waterGoal||8;
 function waterHTML(who,d,mine){
   const n=(who.water||{})[d]||0,g=mine?waterGoal():(who.wg||8);if(!mine&&!n)return '';
   let cups='';for(let i=0;i<Math.max(g,n);i++)cups+=mine?`<button class="cup ${i<n?'on':''}" data-act="water" data-n="${i+1}" aria-label="${i+1} glass${i?'es':''}">${ic('drop')}</button>`:`<span class="cup ${i<n?'on':''}">${ic('drop')}</span>`;
-  return `<div class="card"><div class="row between"><h2 style="margin:0">${ic('drop','',"color:var(--c-teal)")} Water</h2><span class="small muted">${n} of ${g} glasses · ${r1(n*.25)} L</span></div><div class="cups">${cups}</div>${mine?`<div class="small muted" style="margin-top:8px">Tap a glass to fill up to it. Tap the last full one to empty it.</div>`:''}</div>`;
+  return `<div class="card"><div class="row between"><h2 style="margin:0">${ic('drop','',"color:var(--c-teal)")} Water</h2><span class="small muted">${n} of ${g} glasses · ${r1(n*.25)} L</span></div><div class="cups">${cups}</div></div>`;
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
 function foodAddHTML(){
@@ -2821,12 +2825,13 @@ function viewTogether(){
     ${statsHTML(ps,true)}${prListHTML(ps.prs)}
     ${(S.cheers||{})[lastDay]?`<div class="cheered">${ic('clap')} You cheered ${esc(pr.name)} ${fmtAgo(S.cheers[lastDay])}</div>`:`<button class="btn secondary" style="margin-top:12px" data-act="cheer" data-d="${lastDay}">${ic('clap')} Cheer ${esc(pr.name)} on</button>`}</div>`:''}
   <div class="card weekplain"><h2>This week</h2><div class="mini-week">${head}${row(p)}${row(pr)}</div></div>
-  <div class="card"><h2>${esc(pr.name)}'s recent workouts</h2>${recent.length?recent.map(l=>`<div class="small muted" style="margin-top:8px">${fmtDate(l.date)}</div>`+entryRow(l,pr,false)).join(''):'<div class="empty">Nothing yet.</div>'}</div>
+  <div class="card"><h2>${esc(pr.name)}'s recent workouts</h2>${recent.length?recent.map((l,i)=>(i===0||recent[i-1].date!==l.date?`<div class="lab" style="margin:${i?14:4}px 0 2px">${fmtDate(l.date)}</div>`:'')+entryRow(l,pr,false)).join(''):'<div class="empty">Nothing yet.</div>'}</div>
   ${S.pair?`<p class="small muted" style="text-align:center">Updates arrive within a few seconds while the app is open.</p>${moreDev}`
     :`<div class="card"><h2>Go live</h2><p class="small muted" style="margin-top:-4px">You're linked with an old sync code. Send a live invite so updates happen automatically.</p><button class="btn" data-act="invite">${ic('heart')} Invite ${esc(pr.name)}</button></div>`}`;
 }
 
 const UPDATES=[
+  ['Dec 12','A calmer app',['Today\'s workout, routines, Quick log, stats and PRs now take far less space. Exercise lists live behind View','Comment on your partner\'s exercises with the speech-bubble icon']],
   ['Dec 12','Reminders',['A morning nudge on your day off (or when your week is getting tight), and an evening streak check if nothing is logged yet. Never on a day you\'ve already logged','Switch each one on or off in Settings → Notifications']],
   ['Dec 12','Shifts are per person',['Settings → I work shifts. Turn it off and the rota, shift tips and shift mood tags disappear for you. You still see your partner\'s shift today on Today, their week on Together, and their full calendar from there']],
   ['Dec 12','Cycle tracker',['Settings → Cycle tracking: log period days, flow and how you feel; see your cycle day, phase, next period and fertile window (estimates); training tips change with your phase','Share it with your partner if you want: they see your cycle on Together with tips on how to support you. Turn sharing off any time']],
@@ -3073,8 +3078,8 @@ function dailyCardHTML(p){
 function routineCard(r){
   return `<div class="card rtcard"><div class="row between"><button class="tap grow" style="text-align:left" data-act="rt-view" data-id="${r.id}"><h3>${esc(r.name)}</h3></button>
     <button class="iconbtn sm" data-act="rt-menu" data-id="${r.id}" aria-label="Routine options">${ic('dots')}</button></div>
-    <div class="rt-names">${esc(r.items.map(it=>exById(it.ex).n).join(', '))}</div>
-    <button class="btn" data-act="rt-start" data-id="${r.id}">Start Routine</button></div>`;
+    <div class="row between" style="margin-top:2px"><span class="small muted">~${estMin(r)} min · ${r.items.length} exercise${r.items.length!==1?'s':''}</span>
+    <button class="btn secondary sm" style="width:auto;padding:8px 18px;min-height:0" data-act="rt-start" data-id="${r.id}">Start</button></div></div>`;
 }
 function setTable(ex,sets){
   const cols=exFields(ex).map(f=>f[1]);
