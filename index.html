@@ -722,6 +722,7 @@ p.clip.open::after{transform:rotate(-135deg);top:.7em}
 .rtcard h3{margin:0}
 .rtcard{padding-top:14px;padding-bottom:14px}
 .entry .cmtic{flex:none;color:var(--muted);background:transparent;border:0}
+.pkrow{gap:8px}.pkrow .pkq{width:62px;flex:none;margin:0;padding:8px 6px;text-align:center;font-weight:700}.pkrow .pku{width:54px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -785,7 +786,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v36';sfStep('script');
+window.SF_VER='v37';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2282,7 +2283,8 @@ function viewFood(){
   <div class="card"><div class="row between" style="align-items:flex-end"><div><b style="font-size:24px">${r0(t.kcal).toLocaleString()}</b> <span class="muted">/ ${g.toLocaleString()} kcal</span></div><span class="small" style="color:${left<0?'var(--danger)':'var(--muted)'}">${left<0?`${r0(-left)} over`:`${r0(left)} left`}</span></div>
     <div class="fbar" style="margin:10px 0 14px"><i style="width:${Math.min(100,t.kcal/g*100)}%"></i></div>
     ${mac('Protein',t.p,protGoal(who),'var(--c-pink)')}${mac('Carbs',t.c,0,'var(--c-orange)')}${mac('Fat',t.f,0,'var(--c-purple)')}</div>
-  ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-add" data-m="">${ic('search')} Search foods</button><button class="btn secondary" data-act="food-scan">${ic('scan')} Scan barcode</button></div>`:''}
+  ${mine?`<div class="btns" style="margin-bottom:14px"><button class="btn" data-act="food-add" data-m="">${ic('search')} Search foods</button><button class="btn secondary" data-act="food-scan" data-top="1">${ic('scan')} Scan barcode</button></div>
+    <div class="lab" style="margin:0 0 6px">Saved meals</div><div class="chips" style="margin-bottom:10px">${umeals().map(u=>`<button class="chip tap" data-act="pk-open" data-id="${u.id}">${esc(u.name)} <span class="muted">· ${umealKcal(u)}</span></button>`).join('')}<button class="chip tap" data-act="pk-new">+ New meal</button></div>`:''}
   ${!mine&&!items.length?`<div class="card small muted" style="text-align:center">${esc(who.name)} hasn't logged food ${d===today()?'today':'this day'}${who.syncedAt?` · synced ${fmtAgo(who.syncedAt)}`:''}</div>`:''}
   ${MEALS.map(([m,n])=>{const es=items.filter(e=>e.meal===m),k=es.reduce((a,e)=>a+num(e.kcal),0);
     if(!mine&&!es.length)return '';const row=e=>`<div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.g?`${fAmt(e)} · `:''}P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</div></div><b class="small">${r0(e.kcal)}</b>`;
@@ -2298,7 +2300,7 @@ function mealTools(d,m,es){
   const b=[];
   if(!es.length&&d===today()){const y=foodDay(shiftD(d,-1)).filter(e=>e.meal===m);if(y.length)b.push(`<button class="linkbtn small" data-act="food-copy" data-from="${shiftD(d,-1)}" data-m="${m}">${ic('hist')} Same as yesterday · ${r0(y.reduce((a,e)=>a+num(e.kcal),0))} kcal</button>`);}
   if(es.length&&d!==today())b.push(`<button class="linkbtn small" data-act="food-copy" data-from="${d}" data-m="${m}">${ic('plus')} Copy to today</button>`);
-  if(es.length>=2)b.push(`<button class="linkbtn small" data-act="umeal-new" data-from="${d}" data-m="${m}">${ic('star')} Save as a usual meal</button>`);
+  if(es.length)b.push(`<button class="linkbtn small" data-act="umeal-new" data-from="${d}" data-m="${m}">${ic('star')} Save as a meal</button>`);
   return b.length?`<div class="mealtools">${b.join('')}</div>`:'';
 }
 const entryCopy=e=>{const {id,ts,...x}=e;return x;};
@@ -2309,6 +2311,31 @@ function copyMeal(items,meal,label){
 }
 const umeals=()=>S.usualMeals||[];
 const umealKcal=u=>r0(u.items.reduce((a,e)=>a+num(e.kcal),0));
+/* Saved meals (v37): a set of foods you eat often. Open one, change amounts, remove or add foods, then log it,
+   update it or save it as a new meal. Kept in S.usualMeals as {id,name,m,items}. */
+function pkQty(e){if(e.per){if(e.pu)return [r1(num(e.g)/100),'portions'];if(e.hu&&num(e.hu.q)>0)return [r1(e.hu.q),plur(2,e.hu.l)];return [r0(num(e.g)),'g'];}return [r1(e.x||1),'×'];}
+function pkSet(e,v){v=num(v);if(!(v>0))return;
+  if(e.per){let g;if(e.pu)g=v*100;else if(e.hu&&num(e.hu.q)>0&&num(e.g)>0){g=v*num(e.g)/num(e.hu.q);e.hu={...e.hu,q:v};}else g=v;
+    e.g=r1(g);const k=g/100;e.kcal=r1(e.per.kcal*k);e.p=r1(e.per.p*k);e.c=r1(e.per.c*k);e.f=r1(e.per.f*k);}
+  else{if(!e.b)e.b={kcal:num(e.kcal)/(e.x||1),p:num(e.p)/(e.x||1),c:num(e.c)/(e.x||1),f:num(e.f)/(e.x||1)};e.x=v;for(const k of ['kcal','p','c','f'])e[k]=r1(e.b[k]*v);}}
+function pkTotTxt(){const t=(ui.pk?.items||[]).reduce((a,e)=>({kcal:a.kcal+num(e.kcal),p:a.p+num(e.p),c:a.c+num(e.c),f:a.f+num(e.f)}),{kcal:0,p:0,c:0,f:0});
+  return `${r0(t.kcal)} kcal · Protein ${r0(t.p)} g · Carbs ${r0(t.c)} g · Fat ${r0(t.f)} g`;}
+const pkSub=e=>`${r0(e.kcal)} kcal · P ${r1(e.p)}`;
+function pkHTML(){const k=ui.pk,mn=(MEALS.find(x=>x[0]===k.m)||MEALS[0])[1];
+  return `<div class="row between"><h2>${k.id?'Saved meal':'New meal'}</h2></div>
+  <input class="field" id="pk-name" value="${esc(k.name)}" maxlength="40" autocomplete="off" placeholder="Name, e.g. Usual breakfast" style="font-weight:700;margin-bottom:10px">
+  <div class="seg" style="margin-bottom:6px">${MEALS.map(([m,n])=>`<button class="${k.m===m?'on':''}" data-act="pk-meal" data-m="${m}">${n}</button>`).join('')}</div>
+  ${k.items.map((e,i)=>{const [q,u]=pkQty(e);return `<div class="entry pkrow"><div class="grow" style="min-width:0"><div class="t">${esc(e.name)}</div><div class="s" data-pks="${i}">${pkSub(e)}</div></div>
+    <input class="field pkq" type="text" inputmode="decimal" autocomplete="off" data-i="${i}" value="${q}" aria-label="Amount of ${esc(e.name)} in ${esc(u)}"><span class="small muted pku">${esc(u)}</span>
+    <button class="x" data-act="pk-rm" data-i="${i}" aria-label="Remove ${esc(e.name)}" style="padding:6px;color:var(--muted)">${ic('x')}</button></div>`;}).join('')||'<p class="small muted" style="margin:10px 0">No foods yet. Add the foods you usually have.</p>'}
+  <button class="linkbtn small" style="margin:8px 0 0" data-act="pk-add">${ic('plus')} Add food</button>
+  <p class="small muted" id="pk-tot" style="margin:10px 0 12px">${pkTotTxt()}</p>
+  ${k.items.length&&!k.noLog?`<button class="btn" data-act="pk-log">${ic('check')} Log to ${mn.toLowerCase()}</button>`:''}
+  ${k.items.length?(k.id?`<div class="btns" style="margin-top:8px"><button class="btn secondary" data-act="pk-save">Save changes</button><button class="btn secondary" data-act="pk-saveas">Save as new</button></div>`
+    :`<button class="btn ${k.noLog?'':'secondary'}" style="margin-top:8px" data-act="pk-saveas">Save meal</button>`):''}
+  ${k.id?`<button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="pk-del">Delete this saved meal</button>`:''}`;}
+const pkCopy=items=>items.map(e=>JSON.parse(JSON.stringify(entryCopy(e))));
+function pkOpen(k){ui.pkAdd=false;ui.pk=k;const s=$('#sheet');if(s.classList.contains('open')){s.classList.remove('tall');updateSheet(pkHTML());s.scrollTop=0;}else openSheet(pkHTML());}
 /* Water: glasses of about 250 ml. Shared with the partner like food. */
 const waterGoal=()=>S.waterGoal||8;
 function waterHTML(who,d,mine){
@@ -2318,7 +2345,7 @@ function waterHTML(who,d,mine){
 }
 const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<21?'d':'s';};
 function foodAddHTML(){
-  return `<div class="row between"><h2>Add food</h2></div>
+  return `<div class="row between"><h2>${ui.pkAdd?`Add to ${esc(ui.pk?.name||'meal')}`:'Add food'}</h2>${ui.pkAdd?`<button class="x" data-act="pk-back">Back</button>`:''}</div>
   <input class="search" id="fq" type="search" placeholder="Search foods, e.g. greek yogurt" autocomplete="off" enterkeyhint="search" style="margin-bottom:10px">
   <div class="btns" style="margin-bottom:10px"><button class="btn secondary" data-act="food-scan">${ic('scan')} Scan barcode</button><button class="btn secondary" data-act="food-manual">${ic('pencil')} New food</button></div>
   <div id="fres"></div>`;
@@ -2335,9 +2362,9 @@ function renderFoodResults(){
   const rec=(S.foodRecent||[]).filter(x=>!(x.fid&&mineIds.has(x.fid))),loc=(q?searchRank(FOOD_DB,q,ff,SYN_FOOD):FOOD_DB).slice(0,q?20:12);
   const recM=(q?searchRank(rec,q,ff,SYN_FOOD):rec).slice(0,8);
   ui.fres=[...mineM,...recM,...loc];
-  const um=(q?searchRank(umeals(),q,u=>[[u.name,1],[u.items.map(e=>e.name).join(' '),.5]],SYN_FOOD):umeals()).slice(0,6);
+  const um=ui.pkAdd?[]:(q?searchRank(umeals(),q,u=>[[u.name,1],[u.items.map(e=>e.name).join(' '),.5]],SYN_FOOD):umeals()).slice(0,6);
   const row=(x,i)=>`<button class="entry tap" data-act="food-pick" data-i="${i}"><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${foodSub(x)}</div></div>${ic('plus')}</button>`;
-  let h=um.length?`<div class="lab" style="margin-top:6px">Usual meals</div>`+um.map(u=>`<div class="entry"><button class="grow x" style="text-align:left;color:var(--ink);min-width:0;padding:0" data-act="umeal-log" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">${umealKcal(u)} kcal · ${esc(u.items.map(e=>e.name).join(', ').slice(0,70))}</div></button><button class="x" data-act="umeal-del" data-id="${u.id}" aria-label="Delete ${esc(u.name)}" style="padding:6px;color:var(--muted)">${ic('trash')}</button><button class="x" data-act="umeal-log" data-id="${u.id}" aria-label="Add" style="color:var(--ink);padding:6px 0 6px 6px">${ic('plus')}</button></div>`).join(''):'',o=0;const sec=(t,arr)=>{if(arr.length)h+=`<div class="lab" style="margin-top:${h?10:6}px">${t}</div>`+arr.map((x,i)=>row(x,o+i)).join('');o+=arr.length;};
+  let h=um.length?`<div class="lab" style="margin-top:6px">Saved meals</div>`+um.map(u=>`<div class="entry"><button class="grow x" style="text-align:left;color:var(--ink);min-width:0;padding:0" data-act="umeal-log" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">${umealKcal(u)} kcal · ${esc(u.items.map(e=>e.name).join(', ').slice(0,70))}</div></button><button class="x" data-act="pk-open" data-id="${u.id}" aria-label="Edit ${esc(u.name)}" style="padding:6px;color:var(--muted)">${ic('pencil')}</button><button class="x" data-act="umeal-log" data-id="${u.id}" aria-label="Add" style="color:var(--ink);padding:6px 0 6px 6px">${ic('plus')}</button></div>`).join(''):'',o=0;const sec=(t,arr)=>{if(arr.length)h+=`<div class="lab" style="margin-top:${h?10:6}px">${t}</div>`+arr.map((x,i)=>row(x,o+i)).join('');o+=arr.length;};
   sec(partner()?`Our foods · you and ${esc(partner().name)}`:'My foods',mineM);sec('Recent',recM);sec('Common foods',loc);
   h+=`<div id="foff">${q.length>=3?'<p class="small muted" style="margin:12px 0">Searching food databases…</p>':q?'':`<p class="small muted" style="margin:12px 0">Type at least 3 letters to search thousands more foods${foodCCs().length?` (products sold in ${foodCCs().map(c=>CC_NAME[c]||c).join(' & ')} first)`:''}.</p>`}</div>`;
   el.innerHTML=h||'<div class="empty">No matches.</div>';
@@ -2484,6 +2511,7 @@ function manualHTML(code,e){
   ${e?`<button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="food-del" data-id="${e.id}">Remove</button>`:''}`;
 }
 function addFoodEntry(ent,id){
+  if(ui.pkAdd&&!id&&ui.pk){ui.pkAdd=false;const {meal,...x}=ent;ui.pk.items.push(JSON.parse(JSON.stringify(x)));FOOD_VOCAB=null;openSheet(pkHTML());toast(`Added ${ent.name}`,'check');return;}
   const p=me(),d=ui.fday||today();p.food=p.food||{};const day=p.food[d]=p.food[d]||[];
   if(id){const i=day.findIndex(x=>x.id===id);if(i>=0)day[i]={...day[i],...ent};}else day.push({id:'f_'+uid(),ts:Date.now(),...ent});
   if(ent.per){S.foodRecent=[{name:ent.name,brand:ent.brand||'',code:ent.code||'',per:ent.per,serving:ent.serving||0,src:ent.src,fid:ent.fid,pu:ent.pu||0},...(S.foodRecent||[]).filter(x=>(x.code||x.name)!==(ent.code||ent.name))].slice(0,25);}
@@ -2833,6 +2861,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 12','Saved meals',['<b>Saved meals</b> on the Food tab: tap one to log your usual meal. Change amounts, remove or add foods first if today is different, then save the changes or save it as a new meal','Save any meal you\'ve logged with <b>Save as a meal</b>, or start one with <b>+ New meal</b>']],
   ['Dec 12','A calmer app',['Today\'s workout, routines, Quick log, stats and PRs now take far less space. Exercise lists live behind View','Comment on your partner\'s exercises with the speech-bubble icon']],
   ['Dec 12','Reminders',['A morning nudge on your day off (or when your week is getting tight), and an evening streak check if nothing is logged yet. Never on a day you\'ve already logged','Switch each one on or off in Settings → Notifications']],
   ['Dec 12','Shifts are per person',['Settings → I work shifts. Turn it off and the rota, shift tips and shift mood tags disappear for you. You still see your partner\'s shift today on Today, their week on Together, and their full calendar from there']],
@@ -3847,7 +3876,7 @@ function setTab(t){if(t==='food'&&ui.tab!=='food')ui.fwho='me';ui.tab=t;render()
 
 const ACT={
   tab:d=>setTab(d.t),
-  close:()=>closeSheet(),
+  close:()=>{ui.pkAdd=false;closeSheet();},
   settings:()=>openSheet(settingsHTML()),
   'ob-color':d=>{window._obColor=d.c;const n=$('#ob-name')?.value;render();if(n)$('#ob-name').value=n;},
   'ob-new':d=>{window._obNew=d.v==='1';const n=$('#ob-name')?.value;render();if(n)$('#ob-name').value=n;},
@@ -4147,15 +4176,25 @@ const ACT={
   'fwho-go':()=>{ui.fwho='pr';ui.fday=today();ui.tab='food';render();window.scrollTo(0,0);},
   'food-nav':d=>{const n=shiftD(ui.fday||today(),+d.d);if(n>today())return;ui.fday=n;render();},
   'food-day':d=>{ui.fday=d.d;ui.tab='food';render();window.scrollTo(0,0);},
-  'food-add':d=>{if(d.m)ui.fmeal=d.m;openSheet(foodAddHTML());$('#sheet').classList.add('tall');renderFoodResults();},
+  'food-add':d=>{ui.pkAdd=false;if(d.m)ui.fmeal=d.m;openSheet(foodAddHTML());$('#sheet').classList.add('tall');renderFoodResults();},
   'food-copy':d=>{const items=foodDay(d.from).filter(e=>e.meal===d.m);if(!items.length)return;ui.fday=today();copyMeal(items,d.m,d.from===shiftD(today(),-1)?'Copied yesterday\'s '+MEALS.find(x=>x[0]===d.m)[1].toLowerCase():'Copied to today');},
-  'umeal-new':d=>{const items=foodDay(d.from).filter(e=>e.meal===d.m);if(!items.length)return;ui.umealSrc={from:d.from,m:d.m};const mn=MEALS.find(x=>x[0]===d.m)[1];
-    openSheet(`<div class="row between"><h2>Save as a usual meal</h2></div><p class="small muted">Log all ${items.length} items again with one tap from <b>Add food</b>.</p>
-      <div class="lab">Name</div><input class="field" id="um-name" value="My usual ${mn.toLowerCase()}" autocomplete="off" maxlength="40" style="margin-bottom:10px">
-      <div class="small muted" style="margin-bottom:12px">${esc(items.map(e=>e.name).join(', '))} · ${r0(items.reduce((a,e)=>a+num(e.kcal),0))} kcal</div>
-      <button class="btn" data-act="umeal-save">Save meal</button>`);},
-  'umeal-save':()=>{const src=ui.umealSrc;if(!src)return;const items=foodDay(src.from).filter(e=>e.meal===src.m).map(entryCopy);const name=($('#um-name').value||'').trim().slice(0,40)||'My usual meal';
-    S.usualMeals=[{id:'um_'+uid(),name,m:src.m,items},...umeals()].slice(0,40);save();closeSheet();render();toast(`Saved “${name}”. Find it in Add food`,'star');},
+  'umeal-new':d=>{const items=foodDay(d.from).filter(e=>e.meal===d.m);if(!items.length)return;const mn=MEALS.find(x=>x[0]===d.m)[1];
+    pkOpen({id:null,name:`Usual ${mn.toLowerCase()}`,m:d.m,items:pkCopy(items),noLog:1});},
+  'pk-open':d=>{const u=umeals().find(x=>x.id===d.id);if(u)pkOpen({id:u.id,name:u.name,m:u.m||defMeal(),items:pkCopy(u.items)});},
+  'pk-new':()=>pkOpen({id:null,name:'',m:defMeal(),items:[]}),
+  'pk-meal':d=>{if(!ui.pk)return;ui.pk.m=d.m;updateSheet(pkHTML());},
+  'pk-rm':d=>{if(!ui.pk)return;ui.pk.items.splice(+d.i,1);updateSheet(pkHTML());},
+  'pk-add':()=>{if(!ui.pk)return;document.activeElement?.blur?.();ui.pkAdd=true;ui.fmeal=ui.pk.m;updateSheet(foodAddHTML());$('#sheet').classList.add('tall');$('#sheet').scrollTop=0;renderFoodResults();},
+  'pk-back':()=>{ui.pkAdd=false;$('#sheet').classList.remove('tall');updateSheet(pkHTML());$('#sheet').scrollTop=0;},
+  'pk-log':()=>{const k=ui.pk;if(!k?.items.length)return;ui.pkAdd=false;copyMeal(k.items,k.m,`Added ${k.name.trim()||'meal'}`);},
+  'pk-save':()=>{const k=ui.pk,u=k&&umeals().find(x=>x.id===k.id);if(!u||!k.items.length)return;
+    Object.assign(u,{name:k.name.trim().slice(0,40)||u.name,m:k.m,items:pkCopy(k.items)});save();closeSheet();render();toast(`Updated “${u.name}”`,'check');},
+  'pk-saveas':()=>{const k=ui.pk;if(!k?.items.length)return;let name=k.name.trim().slice(0,40)||`My ${MEALS.find(x=>x[0]===k.m)[1].toLowerCase()}`;
+    if(umeals().some(x=>x.name.toLowerCase()===name.toLowerCase())){let n=2;while(umeals().some(x=>x.name.toLowerCase()===`${name} ${n}`.toLowerCase()))n++;name=`${name} ${n}`;}
+    const u={id:'um_'+uid(),name,m:k.m,items:pkCopy(k.items)};S.usualMeals=[u,...umeals()].slice(0,40);save();render();
+    if(k.noLog){closeSheet();toast(`Saved “${name}”. It's on the Food tab`,'star');return;}
+    Object.assign(k,{id:u.id,name});updateSheet(pkHTML());toast(`Saved “${name}”`,'star');},
+  'pk-del':()=>{const k=ui.pk,u=k&&umeals().find(x=>x.id===k.id);if(!u||!confirm(`Delete “${u.name}”? Food you already logged stays.`))return;S.usualMeals=umeals().filter(x=>x.id!==u.id);save();closeSheet();render();toast('Saved meal deleted');},
   'umeal-log':d=>{const u=umeals().find(x=>x.id===d.id);if(u)copyMeal(u.items,ui.fmeal||u.m||defMeal(),`Added ${u.name}`);},
   'umeal-del':d=>{const u=umeals().find(x=>x.id===d.id);if(!u||!confirm(`Delete “${u.name}”? Food you already logged stays.`))return;S.usualMeals=umeals().filter(x=>x.id!==d.id);save();renderFoodResults();},
   water:d=>{const p=me(),dd=ui.fday||today();p.water=p.water||{};const cur=p.water[dd]||0,n=+d.n;p.water[dd]=n===cur?n-1:n;save();const y=window.scrollY;render();window.scrollTo(0,y);if(p.water[dd]===waterGoal()&&cur<n)toast('Water goal reached','drop');},
@@ -4199,7 +4238,7 @@ const ACT={
     <button class="btn" data-act="food-goals-save">Save goals</button>`),
   'g-prot-set':d=>{const el=$('#g-prot');if(el)el.value=d.v;},
   'food-goals-save':()=>{const k=num($('#g-kcal').value),pp=num($('#g-prot').value);if(k)S.kcalGoal=Math.round(k);if(pp)S.protGoal=Math.round(pp);const wg=num($('#g-water')?.value);if(wg>0&&wg<=30)S.waterGoal=Math.round(wg);const cc=$('#g-cc')?.value;if(cc==='auto')delete S.foodCC;else if(cc!=null)S.foodCC=cc;const c2=$('#g-cc2')?.value;if(c2!=null)S.foodCC2=c2;save();closeSheet();render();toast('Goals saved','check');},
-  'food-scan':()=>openScanner(),
+  'food-scan':d=>{if(d.top)ui.pkAdd=false;openScanner();},
   'food-retry':()=>{const q=($('#fq')?.value||'').trim().toLowerCase();if(q.length>=3){$('#foff').innerHTML='<p class="small muted" style="margin:12px 0">Searching food databases…</p>';offSearch(q);}},
   'scan-close':()=>closeScanner(),
   'scan-type':()=>{const c=$('#scan-code')?.value;closeScanner();lookupBarcode(c);},
@@ -4223,6 +4262,8 @@ document.addEventListener('input',e=>{
   if(t.id==='q'){ui.q=t.value;renderExList();return;}
   if(t.id==='pq'){renderPickList();return;}
   if(t.id==='fq'){renderFoodResults();return;}
+  if(t.id==='pk-name'&&ui.pk){ui.pk.name=t.value;return;}
+  if(t.classList.contains('pkq')&&ui.pk){const e=ui.pk.items[+t.dataset.i];if(e&&num(t.value)>0){pkSet(e,t.value);const sb=$(`[data-pks="${t.dataset.i}"]`);if(sb)sb.textContent=pkSub(e);$('#pk-tot').textContent=pkTotTxt();}return;}
   if(t.id==='exq'){ui.exq=t.value;$('#exslist').innerHTML=exsListHTML();return;}
   if(t.id==='pg'&&ui.fitem){$('#ptot').innerHTML=portionTot(ui.fitem,pgVal());return;}
   if(t.id==='fe-kj'||t.id==='fe-kcal'){const o=$(t.id==='fe-kj'?'#fe-kcal':'#fe-kj');if(o&&(o.value===''||o.dataset.auto)){o.value=t.value===''?'':t.id==='fe-kj'?r0(num(t.value)/4.184):r0(num(t.value)*4.184);o.dataset.auto=o.value?'1':'';}t.dataset.auto='';return;}
