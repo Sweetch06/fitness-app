@@ -733,7 +733,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v27';sfStep('script');
+window.SF_VER='v28';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -1805,29 +1805,47 @@ function mgoalSheet(k){const [,n,u]=MEAS.find(x=>x[0]===k),g=me().mgoals?.[k];
   <button class="btn" data-act="mgoal-save" data-k="${k}">Save goal</button>${g!=null?`<button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="mgoal-del" data-k="${k}">Remove goal</button>`:''}`;}
 /* Progress photos (v27): front / side / back, stored only on this phone (IndexedDB). Never synced or uploaded. */
 const POSES=[['front','Front'],['side','Side'],['back','Back']];
+const ppD=d=>fmtDate(d).replace(/^\w+, /,'')+(d.slice(0,4)!==today().slice(0,4)?' '+d.slice(0,4):'');
 const ppList=pose=>(S.pphotos||[]).filter(x=>!pose||x.pose===pose).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
 function measOn(d,k='w'){const ms=(me().meas||[]).filter(m=>m[k]!==''&&m[k]!=null&&m.date<=d).sort((a,b)=>b.date.localeCompare(a.date));return ms[0]?num(ms[0][k]):null;}
 function ppCardHTML(){const pose=ui.ppPose||'front',list=ppList(pose),all=ppList();
   let cmp='';if(list.length>=2){const ids=list.map(x=>x.id),a=list.find(x=>x.id===ui.ppA)||list[list.length-1],b=list.find(x=>x.id===ui.ppB)||list[0];
-    const sel=(w,cur)=>`<select class="field" style="padding:8px 10px" data-ppcmp="${w}">${list.map(x=>`<option value="${x.id}" ${x.id===cur.id?'selected':''}>${esc(fmtDate(x.date))}${x.date.slice(0,4)!==today().slice(0,4)?' '+x.date.slice(0,4):''}</option>`).join('')}</select>`;
+    const sel=(w,cur)=>`<select class="field" style="padding:8px 10px" data-ppcmp="${w}">${list.map(x=>`<option value="${x.id}" ${x.id===cur.id?'selected':''}>${esc(ppD(x.date))}</option>`).join('')}</select>`;
     const side=(x,w)=>{const kg=measOn(x.date);return `<div>${sel(w,x)}<button class="phbox tap" style="aspect-ratio:3/4;margin-top:8px" data-act="pp-open" data-id="${x.id}"><img data-ph="${x.id}" alt=""></button><div class="small muted" style="text-align:center;margin-top:4px">${kg!=null?`${kg} ${unitW()}`:'&nbsp;'}</div></div>`;};
     const days=Math.round((+parseD(b.date)-+parseD(a.date))/864e5),ka=measOn(a.date),kb=measOn(b.date);
     cmp=`<div class="lab" style="margin-top:16px">Compare</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${side(a,'A')}${side(b,'B')}</div>
       <p class="small muted" style="text-align:center;margin:6px 0 0">${Math.abs(days)} days apart${ka!=null&&kb!=null&&ka!==kb?` · ${kb-ka>0?'+':''}${Math.round((kb-ka)*10)/10} ${unitW()}`:''}</p>`;}
   return `<div class="card"><h2>${ic('camera','',"color:var(--c-purple)")} Progress photos</h2>
-    <p class="small muted" style="margin:-4px 0 12px">Only on this phone: never synced, shared or uploaded. Same light, same spot, same time of day makes changes easiest to see.</p>
+    <p class="small muted" style="margin:-4px 0 12px">Only on this phone: never synced, shared or uploaded. Add old photos too: the date they were taken is picked up automatically. Same light, same spot, same time of day makes changes easiest to see.</p>
     <div class="seg" style="margin-bottom:12px">${POSES.map(([k,n])=>`<button class="${pose===k?'on':''}" data-act="pp-pose" data-p="${k}">${n}${ppList(k).length?` · ${ppList(k).length}`:''}</button>`).join('')}</div>
-    <div class="ppgrid"><button class="phbox addp tap" style="aspect-ratio:3/4" data-act="pp-add">${ic('plus')}<span class="small">Add ${pose}</span></button>${list.slice(0,11).map(x=>`<button class="phbox tap" style="aspect-ratio:3/4" data-act="pp-open" data-id="${x.id}"><img data-ph="${x.id}" alt=""><span class="ppdate">${esc(fmtDate(x.date).replace(/^\w+, /,''))}</span></button>`).join('')}</div>
+    <div class="ppgrid"><button class="phbox addp tap" style="aspect-ratio:3/4" data-act="pp-add">${ic('plus')}<span class="small">Add ${pose}</span></button>${list.slice(0,11).map(x=>`<button class="phbox tap" style="aspect-ratio:3/4" data-act="pp-open" data-id="${x.id}"><img data-ph="${x.id}" alt=""><span class="ppdate">${esc(ppD(x.date))}</span></button>`).join('')}</div>
     <input type="file" id="pp-in" accept="image/*" multiple hidden>
     ${cmp}${!all.length?'':''}</div>`;}
 function ppViewHTML(x){return `<div class="phbox" style="aspect-ratio:${x.w&&x.h?x.w+'/'+x.h:'3/4'};margin-bottom:12px"><img data-ph="${x.id}" alt=""></div>
   <div class="row" style="gap:10px"><label class="grow"><span class="lab">Date</span><input class="field" type="date" id="pp-date" value="${x.date}" max="${today()}"></label>
   <label class="grow"><span class="lab">Pose</span><select class="field" id="pp-pose">${POSES.map(([k,n])=>`<option value="${k}" ${x.pose===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
   <button class="btn" style="margin-top:12px" data-act="pp-save" data-id="${x.id}">Save</button><button class="btn ghost" style="margin-top:8px;color:var(--danger)" data-act="pp-del" data-id="${x.id}">Delete photo</button>`;}
-async function ppAdd(files){const pose=ui.ppPose||'front';S.pphotos=S.pphotos||[];let n=0;
-  for(const f of files.slice(0,6)){try{const {blob,w,h}=await shrinkImg(f,1440,.84,700*1024);const id='pp_'+uid();await idbPut(id,blob);PHURL[id]=URL.createObjectURL(blob);
-    S.pphotos.push({id,date:today(),pose,w,h,ts:Date.now()+n});n++;}catch(e){toast("Couldn't add that photo");}}
-  if(n){save();render();toast(n>1?`${n} photos added`:'Photo added. Tap it to change the date','check');}}
+// Date a photo was taken: EXIF DateTimeOriginal in a JPEG, else the file's own date. Lets old photos land on the right day.
+async function photoDate(f){try{const b=new DataView(await f.slice(0,262144).arrayBuffer());if(b.getUint16(0)!==0xFFD8)throw 0;let o=2;
+    while(o<b.byteLength-4){const mk=b.getUint16(o),len=b.getUint16(o+2);if(mk===0xFFE1&&b.getUint32(o+4)===0x45786966){const t=o+10,le=b.getUint16(t)===0x4949,u16=x=>b.getUint16(x,le),u32=x=>b.getUint32(x,le);
+        const ifd=(start,want)=>{const n=u16(start);for(let i=0;i<n;i++){const e=start+2+i*12;if(want.includes(u16(e)))return {tag:u16(e),v:u32(e+8)};}return null;};
+        const rd=off=>{let str='';for(let i=0;i<19;i++)str+=String.fromCharCode(b.getUint8(t+off+i));return str;};
+        const i0=t+u32(t+4),ex=ifd(i0,[0x8769]);if(ex){const d=ifd(t+ex.v,[0x9003,0x9004]);if(d){const m=rd(d.v).match(/^(\d{4}):(\d{2}):(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;}}
+        const d0=ifd(i0,[0x0132]);if(d0){const m=rd(d0.v).match(/^(\d{4}):(\d{2}):(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;}break;}
+      if((mk&0xFF00)!==0xFF00)break;o+=2+len;}}catch(e){}
+  const lm=f.lastModified&&ds(new Date(f.lastModified));return lm&&lm<today()?lm:null;}
+async function ppAdd(files){const pose=ui.ppPose||'front';S.pphotos=S.pphotos||[];const added=[];
+  for(const [n,f] of files.slice(0,12).entries()){try{const when=await photoDate(f);const {blob,w,h}=await shrinkImg(f,1440,.84,700*1024);const id='pp_'+uid();await idbPut(id,blob);PHURL[id]=URL.createObjectURL(blob);
+    const x={id,date:when&&when<=today()?when:today(),pose,w,h,ts:Date.now()+n,found:!!when};S.pphotos.push(x);added.push(x);}catch(e){toast("Couldn't add that photo");}}
+  if(!added.length)return;save();render();ui.ppNew=added.map(x=>x.id);openSheet(ppDatesHTML());}
+// After picking: check the date and pose of each new photo (handy for old photos).
+function ppDatesHTML(){const xs=(ui.ppNew||[]).map(id=>(S.pphotos||[]).find(y=>y.id===id)).filter(Boolean);
+  return `<h2>${xs.length>1?`${xs.length} photos added`:'Photo added'}</h2><p class="small muted" style="margin:-4px 0 12px">Check when ${xs.length>1?'each was':'it was'} taken so old photos sit in the right place on your timeline.</p>
+  ${xs.map(x=>`<div class="row" style="gap:12px;align-items:center;margin-bottom:12px"><div class="phbox" style="flex:0 0 72px;width:72px;aspect-ratio:3/4"><img data-ph="${x.id}" alt=""></div>
+    <div class="grow" style="min-width:0"><input class="field" type="date" data-ppd="${x.id}" value="${x.date}" max="${today()}" style="margin-bottom:6px">
+    <div class="small muted" style="margin:-2px 0 6px">${x.found?'Date read from the photo':'No date in the photo, so it is set to today'}</div>
+    <select class="field" style="padding:8px 10px" data-ppp="${x.id}">${POSES.map(([k,n])=>`<option value="${k}" ${x.pose===k?'selected':''}>${n}</option>`).join('')}</select></div></div>`).join('')}
+  <button class="btn" data-act="pp-dates">Done</button>`;}
 function measSheetHTML(m){
   m=m||{date:today()};
   return `<div class="row between"><h2>${m.id?'Edit':'Log'} measurements</h2></div>
@@ -2740,6 +2758,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 12','Old progress photos',['Add photos from your camera roll from any time: the date each was taken is read from the photo, and you can check or change it before saving']],
   ['Dec 12','Portions, progress photos & goals',['Food: measure in cups, tablespoons, teaspoons or pieces (1 banana, 2 eggs, ½ cup rice) as well as grams','Body: private progress photos (front, side, back) with a side-by-side compare and your weight on each date. They never leave your phone','Body: set a goal for weight or any measurement. A dashed goal line, your trend from the last 8 weeks and an estimated date']],
   ['Dec 11','Import from Hevy',['Settings → Import from Hevy brings in your whole Hevy history: every workout, set, PR and note. You check each exercise match first, days you already logged here are skipped, and Undo removes it all']],
   ['Dec 11','Colour',['Each area has its own colour: orange for streaks, blue for training, green for food, pink for your partner, teal for water. Macros, moods and each muscle group are colour-coded too']],
@@ -3879,6 +3898,9 @@ const ACT={
   'mgoal-del':d=>{const p=me();if(p.mgoals)delete p.mgoals[d.k];save();closeSheet();render();},
   'pp-pose':d=>{ui.ppPose=d.p;ui.ppA=ui.ppB=null;render();},
   'pp-add':()=>$('#pp-in').click(),
+  'pp-dates':()=>{document.querySelectorAll('[data-ppd]').forEach(el=>{const x=(S.pphotos||[]).find(y=>y.id===el.dataset.ppd);if(x&&el.value)x.date=el.value<=today()?el.value:today();});
+    document.querySelectorAll('[data-ppp]').forEach(el=>{const x=(S.pphotos||[]).find(y=>y.id===el.dataset.ppp);if(x)x.pose=el.value;});
+    for(const x of S.pphotos||[])delete x.found;ui.ppNew=null;ui.ppA=ui.ppB=null;save();closeSheet();render();toast('Photos saved','check');},
   'pp-open':d=>{const x=(S.pphotos||[]).find(y=>y.id===d.id);if(x)openSheet(ppViewHTML(x));},
   'pp-save':d=>{const x=(S.pphotos||[]).find(y=>y.id===d.id);if(!x)return;x.date=$('#pp-date').value||x.date;x.pose=$('#pp-pose').value||x.pose;save();closeSheet();render();},
   'pp-del':d=>{if(!confirm('Delete this photo from your phone? This can\'t be undone.'))return;S.pphotos=(S.pphotos||[]).filter(y=>y.id!==d.id);idbDel(d.id).catch(()=>{});save();closeSheet();render();toast('Photo deleted');},
