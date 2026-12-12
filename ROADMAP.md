@@ -26,22 +26,23 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Comments | Comment threads on each other's food entries and exercises, both ways, live, with unread dots and pop-ups |
 | Notifications | Real push notifications (iPhone home-screen app, iOS 16.4+) for comments, cheers, likes, new photos and finished workouts; per-type switches; tap opens the right screen |
 | Cheers & export | Cheer a partner's workout; CSV export of sets, body and food |
+| Hevy import | Settings → Import from Hevy: whole history with an editable exercise-match preview, skips days already logged, Undo |
+| Portions | Cups, tablespoons, teaspoons, scoops and pieces (1 banana, 2 eggs, 1 slice) as well as grams |
+| Progress photos | Private front / side / back photos stored only on the phone, side-by-side compare with weight on each date |
+| Goals | Target for weight or any measurement: dashed goal line, 8-week trend and an estimated date |
 | App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
 
 ## Now: polish the food draft
 
 - Test barcode scanning on real iPhones in different light; tune the scan area
-- Better portions: pieces, cups, tablespoons as well as grams
 - Food quality: hide Open Food Facts results with missing nutrition, prefer local (UK, EU, Nigeria) products
 
 ## Next
 
-1. **Progress photos**: private front/side body photos (the gym feed is live; this is the private compare view) stored on the phone, side-by-side compare by date
-2. **Goals and targets**: goal weight or measurement with a trend line and a projected date
-3. **Shift-aware planning**: enter the rota (days, nights, off) and the app suggests which days to train and keeps the streak fair on night-shift weeks
-4. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
-5. **Partner reactions**: weekly joint summary (cheers are live)
-6. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
+1. **Shift-aware planning**: enter the rota (days, nights, off) and the app suggests which days to train and keeps the streak fair on night-shift weeks
+2. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
+3. **Partner reactions**: weekly joint summary (cheers are live)
+4. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
 
 ## Later
 
