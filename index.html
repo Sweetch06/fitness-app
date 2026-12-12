@@ -773,7 +773,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v31';sfStep('script');
+window.SF_VER='v32';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2822,6 +2822,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 12','Reminders',['A morning nudge on your day off (or when your week is getting tight), and an evening streak check if nothing is logged yet. Never on a day you\'ve already logged','Switch each one on or off in Settings → Notifications']],
   ['Dec 12','Shifts are per person',['Settings → I work shifts. Turn it off and the rota, shift tips and shift mood tags disappear for you. You still see your partner\'s shift today on Today, their week on Together, and their full calendar from there']],
   ['Dec 12','Cycle tracker',['Settings → Cycle tracking: log period days, flow and how you feel; see your cycle day, phase, next period and fertile window (estimates); training tips change with your phase','Share it with your partner if you want: they see your cycle on Together with tips on how to support you. Turn sharing off any time']],
   ['Dec 12','Rota & appearance',['Your rota: add early, late, day, long-day, night and off shifts (copy a week to repeat a pattern). Today shows your week with the best training days picked around your shifts','Rest days logged on a long day or night shift are free: they don\'t use your 2 weekly rest days','Together shows both rotas and the days you\'re both off','Settings → Appearance: Match iPhone, Light or Dark']],
@@ -2841,7 +2842,7 @@ const UPDATES=[
   ['Dec 9','Faster logging',['Swipe a set left or right to delete it, with Undo','RPE slider instead of a dropdown','Real exercise photos','X button and pull down to close any sheet']],
   ['Dec 9','Live together',['Live partner sync: invite link, updates in a few seconds, "working out now" banner','Beginner Start: a 4-week beginner gym plan']],
 ];
-const NEXT_UP=['Gentle reminders on days off','A weekly summary for the two of you','Calories on training days versus rest days'];
+const NEXT_UP=['A weekly summary for the two of you','Calories on training days versus rest days'];
 function viewGuide(){
   const rpe=[[1,'Barely any effort'],[3,'Easy. Could chat the whole time'],[5,'Moderate. Breathing harder, could do 5+ more reps'],[7,'Hard. About 3 reps left in the tank'],[8,'Very hard. About 2 reps left'],[9,'Maybe 1 more rep'],[10,'All-out. Nothing left']];
   const byCat=Object.entries(CATS).map(([k,[n,icn]])=>`<details><summary>${ic(icn)} ${n}</summary><div class="doc">${allEx().filter(e=>e.cat===k).map(e=>`<div class="exdoc"><b>${esc(e.n)}</b><span class="muted">${esc(e.tip||'Your own exercise.')}</span>
@@ -3370,7 +3371,7 @@ function myPayload(){
   return {v:2,id:p.id,name:p.name,color:avColor(p),logs,exNames,moods,sessions,active:act,posts,likes,food,fg:{kcal:S.kcalGoal||0,p:S.protGoal||0},cx,mf,
     water:Object.fromEntries(Object.entries(p.water||{}).filter(([d,n])=>d>=fcut&&n>0)),wg:waterGoal(),
     ch:Object.fromEntries(Object.entries(S.cheers||{}).filter(([d])=>d>=fcut)),
-    cyc:cycPayload(),ns:S.noShifts?1:0,
+    cyc:cycPayload(),ns:S.noShifts?1:0,goal:S.goal||4,
     rota:Object.fromEntries(Object.entries(p.rota||{}).filter(([d,k])=>d>=shiftD(today(),-14)&&d<=shiftD(today(),70)&&SH[k])),
     cm:(S.cmts||[]).filter(c=>c.ts>Date.now()-90*864e5).slice(-400).map(({id,k,t,ts})=>({id,k,t,ts}))};
 }
@@ -3435,16 +3436,16 @@ async function liveCall(body){
 /* ============ Push notifications ============
    Real lock-screen notifications from your partner, even when the app is closed.
    iPhone: only in the home-screen app (iOS 16.4+). The server sends them through Apple/Google push. */
-const PUSH_KINDS=[['cm','Comments and replies'],['ch','Cheers'],['lk','Likes on your photos'],['po','New gym photos'],['wo','Finished workouts']];
+const PUSH_KINDS=[['cm','Comments and replies'],['ch','Cheers'],['lk','Likes on your photos'],['po','New gym photos'],['wo','Finished workouts'],['rm','Morning nudge on a good training day'],['st','Evening streak check if nothing is logged']];
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-const pushPrefs=()=>({cm:true,ch:true,lk:true,po:true,wo:true,...(S.push?.prefs||{})});
+const pushPrefs=()=>({cm:true,ch:true,lk:true,po:true,wo:true,rm:true,st:true,...(S.push?.prefs||{})});
 const ub64=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));};
 async function pushSubscribe(ask){
   if(!pushOK())throw new Error('unsupported');if(!S.pair)throw new Error('nopair');
   const perm=ask?await Notification.requestPermission():Notification.permission;if(perm!=='granted')throw new Error(perm==='denied'?'denied':'dismissed');
   const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
   if(!sub){const {key}=await liveCall({op:'push-key'});sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(key)});}
-  await liveCall({op:'push-sub',pair:S.pair.id,member:S.meId,sub:sub.toJSON(),prefs:pushPrefs()});
+  await liveCall({op:'push-sub',pair:S.pair.id,member:S.meId,sub:sub.toJSON(),prefs:pushPrefs(),tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})()});
   S.push={...(S.push||{}),on:true,endpoint:sub.endpoint,at:Date.now(),prefs:pushPrefs()};localStorage.setItem(KEY,JSON.stringify(S));return sub;
 }
 async function pushOn(){
@@ -3459,7 +3460,7 @@ async function pushOff(){
   S.push={...(S.push||{}),on:false};save();render();toast('Notifications off');
 }
 // Keep the server's copy of this phone's subscription fresh (Apple can rotate it); once a day is plenty.
-function pushRefresh(){if(S?.push?.on&&S.pair&&pushOK()&&Notification.permission==='granted'&&Date.now()-(S.push.at||0)>864e5)pushSubscribe(false).catch(()=>{});}
+function pushRefresh(){if(S?.push?.on&&S.pair&&pushOK()&&Notification.permission==='granted'&&(Date.now()-(S.push.at||0)>864e5||!S.push.rem))pushSubscribe(false).then(()=>{S.push.rem=1;save();}).catch(()=>{});}
 // Tell the partner's phones. Fire and forget; the in-app sync still delivers everything.
 function notifyPartner(kind,title,body,url,tag){if(!S?.pair||!partner())return;liveCall({op:'notify',pair:S.pair.id,member:S.meId,kind,title,body:String(body||'').slice(0,240),url:url||'',tag:tag||''}).catch(()=>{});}
 const myName=()=>me()?.name||'Your partner';
@@ -3470,7 +3471,10 @@ function pushCardHTML(){
     ${S.push?.on&&pushOK()&&Notification.permission==='denied'?'<p class="small" style="margin:0 0 10px">Notifications are blocked for Shift Fit. Turn them on in iPhone <b>Settings → Notifications → Shift Fit</b>.</p>':''}
     <button class="btn secondary" data-act="push-on">${ic('bell')} Turn on notifications</button></div>`;
   return `<div class="setcard"><div class="lab">Notifications · on</div>
-    ${PUSH_KINDS.map(([k,n])=>`<label class="cxuni" style="margin:6px 0"><input type="checkbox" data-pp="${k}" ${pp[k]?'checked':''}> ${n}</label>`).join('')}
+    ${(()=>{const box=([k,n])=>`<label class="cxuni" style="margin:6px 0"><input type="checkbox" data-pp="${k}" ${pp[k]?'checked':''}> ${n}</label>`;
+      return `<div class="small muted" style="margin:2px 0">From ${pr?esc(pr.name):'your partner'}</div>${PUSH_KINDS.slice(0,5).map(box).join('')}
+      <div class="small muted" style="margin:12px 0 2px">Reminders for you</div>${PUSH_KINDS.slice(5).map(box).join('')}
+      <p class="small muted" style="margin:4px 0 0">${worksShifts()?'Mornings around 8 on your days off':'Mornings around 8 when your week is getting tight'}, and evenings around 6 if your streak needs a log. Never on a day you've already logged.</p>`;})()}
     <div class="btns" style="margin-top:10px"><button class="btn secondary" data-act="push-test">Send a test</button><button class="btn ghost" data-act="push-off">Turn off</button></div></div>`;
 }
 // Open the right screen from a tapped notification.

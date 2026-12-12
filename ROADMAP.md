@@ -33,6 +33,7 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 | Rota | Early / late / day / long-day / night / off shifts, copy a week, training days picked around shifts, free rest days on long days and nights, both rotas and shared days off on Together |
 | Cycle tracker | Period days, flow and symptoms, cycle day and phase, next period and fertile window (estimates), phase training tips; shared with the partner only while sharing is on |
 | Appearance | Match iPhone, Light or Dark |
+| Reminders | Morning nudge on days off (or when the week is tight) and an evening streak check, sent by a daily server job; per-person switches, never after something is logged |
 | App | Installs to the home screen, works offline, black-and-ivory design, X and pull-down to close |
 
 ## Now: polish the food draft
@@ -42,7 +43,6 @@ Status key: **Shipped** (live now) · **Now** (being built) · **Next** (planned
 
 ## Next
 
-1. **Reminders**: one gentle nudge on off-days and a "rest day logged?" check (web push now works for home-screen apps on iPhone)
 2. **Partner reactions**: weekly joint summary (cheers are live)
 3. **Food + training together**: protein per kg of bodyweight, calories on training versus rest days in the week view
 

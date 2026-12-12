@@ -11,7 +11,7 @@
 // POST /api/sync  { op:'img-get', id }                -> { data } or 404
 // POST /api/sync  { op:'img-del', id, dk }            -> { ok }
 // POST /api/sync  { op:'push-key' }                  -> { key }   (public VAPID key for web push)
-// POST /api/sync  { op:'push-sub', pair, member, sub, prefs } -> { ok }   (save this phone's push subscription)
+// POST /api/sync  { op:'push-sub', pair, member, sub, prefs, tz } -> { ok }   (save this phone's push subscription)
 // POST /api/sync  { op:'push-unsub', pair, member, endpoint } -> { ok }
 // POST /api/sync  { op:'notify', pair, member, kind, title, body, url } -> { sent }  (to the other member's phones)
 // Backups are stored under a hash of the restore code, so the code itself is never stored.
@@ -152,10 +152,12 @@ module.exports = async (req, res) => {
       if (op === 'push-sub') {
         const sub = b.sub || {};
         if (!WP.validSub(sub)) return send(res, 400, { error: 'bad subscription' });
-        const prefs = {}; for (const k of ['cm', 'ch', 'lk', 'po', 'wo']) prefs[k] = !(b.prefs && b.prefs[k] === false);
+        const prefs = {}; for (const k of ['cm', 'ch', 'lk', 'po', 'wo', 'rm', 'st']) prefs[k] = !(b.prefs && b.prefs[k] === false);
+        const tz = /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(String(b.tz || '')) ? String(b.tz) : 'Europe/London';
         const list = (await load(member)).filter(x => x.endpoint !== sub.endpoint);
-        list.push({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth }, prefs, at: Date.now() });
-        await redis([['SET', PK(member), JSON.stringify(list.slice(-4)), 'EX', TTL]]);
+        list.push({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth }, prefs, tz, at: Date.now() });
+        // sf:rem lists everyone with a phone subscribed, for the daily reminder job (api/remind.js)
+        await redis([['SET', PK(member), JSON.stringify(list.slice(-4)), 'EX', TTL], ['SADD', 'sf:rem', `${pair}|${member}`]]);
         return send(res, 200, { ok: true });
       }
       if (op === 'push-unsub') {
