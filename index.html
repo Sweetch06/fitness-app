@@ -786,7 +786,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v37';sfStep('script');
+window.SF_VER='v38';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -1614,7 +1614,7 @@ function viewToday(){
   ${dailyCardHTML(p)}
   <div class="${todays.length?'':'btns'}" style="margin-bottom:14px">
     <button class="btn secondary" data-act="start">${ic('plus')} ${p.active?'Open workout':'Empty workout'}</button>
-    ${todays.length?'':`<button class="btn secondary" data-act="rest">${ic('moon')} Rest day <span class="muted" style="font-weight:500">${hardShift(shiftOn(p,t))?'free on '+SH[shiftOn(p,t)][1].toLowerCase()+'s':Math.max(0,restLeft)+' left'}</span></button>`}
+    ${todays.length?'':`<button class="btn secondary" data-act="rest">${ic('moon')} Rest day <span class="muted" style="font-weight:500">${hardShift(shiftOn(p,t))?'free today':Math.max(0,restLeft)+' left'}</span></button>`}
   </div>
   <div class="card"><h2>How are you feeling today?</h2>
     <div class="moods">${MOODS.map(([v,e,l])=>`<button class="m${v} ${mood?.m===v?'on':''}" data-act="mood" data-v="${v}"><b>${moodIcon(e,'30px')}</b>${l}</button>`).join('')}</div>
@@ -2861,6 +2861,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 14','Weeks ahead',['Today\'s week card has arrows: step forward up to 8 weeks to see your shifts and the training days picked around them. <b>Rota</b> opens on the week you\'re looking at']],
   ['Dec 12','Saved meals',['<b>Saved meals</b> on the Food tab: tap one to log your usual meal. Change amounts, remove or add foods first if today is different, then save the changes or save it as a new meal','Save any meal you\'ve logged with <b>Save as a meal</b>, or start one with <b>+ New meal</b>']],
   ['Dec 12','A calmer app',['Today\'s workout, routines, Quick log, stats and PRs now take far less space. Exercise lists live behind View','Comment on your partner\'s exercises with the speech-bubble icon']],
   ['Dec 12','Reminders',['A morning nudge on your day off (or when your week is getting tight), and an evening streak check if nothing is logged yet. Never on a day you\'ve already logged','Switch each one on or off in Settings → Notifications']],
@@ -3751,14 +3752,19 @@ function rotaPlan(p,ws){const days=[...Array(7)].map((_,i)=>shiftD(ws,i)),t=toda
   return {days,trained,pick};}
 function shiftChip(k,big){const x=SH[k];if(!x)return `<span class="shc none">${big?'–':''}</span>`;return `<span class="shc" style="--sc:${x[3]}">${x[2]}</span>`;}
 function rotaTodayTip(p){const t=today(),k=shiftOn(p,t);if(!k)return '';const after=k==='o'&&shiftOn(p,shiftD(t,-1))==='n';return SHIFT_TIP[after?'ob':k];}
+const ROTA_AHEAD=8;
 function rotaCardHTML(p){if(!worksShifts())return '';const ws=weekStart(),hasAny=Object.keys(rotaOf(p)).some(d=>d>=shiftD(ws,-7));
   if(!hasAny)return `<button class="card row tap" style="width:100%;text-align:left;gap:12px" data-act="rota-open">${ic('calendar','',"color:var(--c-purple);width:26px;height:26px")}
     <div class="grow"><div style="font-weight:600">Plan around your shifts</div><div class="small muted">Add your rota and Shift Fit picks your best training days</div><span class="linkbtn small" style="margin-top:6px;display:inline-block;text-decoration:underline;color:var(--muted)" data-act="noshifts">I don't work shifts</span></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;
-  const {days,trained,pick}=rotaPlan(p,ws),t=today(),tip=rotaTodayTip(p),left=[...pick].filter(d=>!trained.has(d)&&d>=t).length;
-  return `<div class="card"><div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${ic('calendar','',"color:var(--c-purple)")} This week</h2><button class="pillbtn" data-act="rota-open">${ic('pencil')} Rota</button></div>
+  const off=Math.max(0,Math.min(ROTA_AHEAD,ui.rwk||0)),w=shiftD(ws,off*7),cur=!off;
+  const {days,trained,pick}=rotaPlan(p,w),t=today(),tip=cur?rotaTodayTip(p):'',left=[...pick].filter(d=>!trained.has(d)&&d>=t).length,noRota=!cur&&!days.some(d=>shiftOn(p,d));
+  const ttl=cur?'This week':off===1?'Next week':`w/c ${fmtDate(w).replace(/^\w+, /,'')}`;
+  return `<div class="card"><div class="row between" style="margin-bottom:10px;gap:4px"><button class="iconbtn" style="flex:none${cur?';opacity:.3':''}" data-act="rwk" data-d="-1" aria-label="Previous week" ${cur?'disabled':''}>${ic('chevL')}</button>
+    <h2 class="grow" style="margin:0;white-space:nowrap">${ic('calendar','',"color:var(--c-purple)")} ${ttl}</h2>
+    <button class="iconbtn" style="flex:none${off>=ROTA_AHEAD?';opacity:.3':''}" data-act="rwk" data-d="1" aria-label="Next week" ${off>=ROTA_AHEAD?'disabled':''}>${ic('chevR')}</button><button class="pillbtn" data-act="rota-open" data-w="${w}">${ic('pencil')} Rota</button></div>
     <div class="rweek">${days.map(d=>{const k=shiftOn(p,d),st=trained.has(d)?'done':pick.has(d)&&d>=t?'plan':p.logs.some(l=>l.ex==='rest'&&l.date===d)?'rest':'';
       return `<div class="rday ${d===t?'today':''} ${d<t?'past':''}"><span class="small muted">${'MTWTFSS'[(parseD(d).getDay()+6)%7]}</span>${shiftChip(k,1)}<i class="rmark ${st}">${st==='done'?ic('check'):st==='plan'?ic('dumbbell'):st==='rest'?ic('moon'):''}</i></div>`;}).join('')}</div>
-    <p class="small" style="margin:10px 0 0">${tip?`<b>Today:</b> ${tip}`:''}${left?`${tip?' ':''}<span class="muted">${ic('dumbbell','',"width:14px;height:14px;vertical-align:-2px;color:var(--c-blue)")} ${left} training day${left>1?'s':''} planned to hit your ${S.goal||4}.</span>`:trained.size>=(S.goal||4)?' <span class="muted">Weekly goal done. Rest well.</span>':''}</p></div>`;}
+    <p class="small" style="margin:10px 0 0">${noRota?'<span class="muted">No rota for this week yet. Tap <b>Rota</b> to add it and the training days move around your shifts.</span> ':''}${tip?`<b>Today:</b> ${tip}`:''}${left?`${tip?' ':''}<span class="muted">${ic('dumbbell','',"width:14px;height:14px;vertical-align:-2px;color:var(--c-blue)")} ${left} training day${left>1?'s':''} planned to hit your ${S.goal||4}${cur?'':' that week'}.</span>`:trained.size>=(S.goal||4)?' <span class="muted">Weekly goal done. Rest well.</span>':''}</p></div>`;}
 function rotaSheetHTML(){const p=ui.rotaO&&S.profiles[ui.rotaO]||me(),mine=p===me(),w0=ui.rotaW||weekStart(),br=ui.rotaBrush||'o',t=today();
   const weeks=[0,1,2,3].map(i=>shiftD(w0,i*7));
   return `<h2>${mine?'Your rota':esc(p.name)+"'s shifts"}</h2>${mine?`<p class="small muted" style="margin:-4px 0 12px">Pick a shift, then tap the days. Tap a day again to clear it. ${partner()?`${esc(partner().name)} sees your shifts so you can plan together.`:''}</p>
@@ -4153,7 +4159,8 @@ const ACT={
   'cyc-sym':d=>{const c=me().cycle;if(!c)return;c.days=c.days||{};const t=today(),x=c.days[t]=c.days[t]||{sym:[]};x.sym=x.sym||[];x.sym=x.sym.includes(d.k)?x.sym.filter(k=>k!==d.k):x.sym.concat(d.k);if(!x.sym.length)delete c.days[t];save();cycRefresh();},
   'cyc-save':()=>{const c=me().cycle;if(!c)return;c.len=Math.min(60,Math.max(15,Math.round(num($('#cyc-len').value))||28));c.per=Math.min(14,Math.max(1,Math.round(num($('#cyc-per').value))||5));save();cycRefresh();toast('Saved','check');},
   'cyc-off':()=>{if(!confirm('Turn off cycle tracking? Your logged days stay on this phone, so you can turn it back on later.'))return;me().cycle.on=false;save();closeSheet();render();},
-  'rota-open':d=>{ui.rotaO=d?.o||null;ui.rotaW=weekStart();openSheet(rotaSheetHTML());$('#sheet').classList.add('tall');},
+  'rwk':d=>{ui.rwk=Math.max(0,Math.min(ROTA_AHEAD,(ui.rwk||0)+ +d.d));const y=window.scrollY;render();window.scrollTo(0,y);},
+  'rota-open':d=>{ui.rotaO=d?.o||null;ui.rotaW=d?.w||weekStart();openSheet(rotaSheetHTML());$('#sheet').classList.add('tall');},
   'rota-brush':d=>{ui.rotaBrush=d.k;updateSheet(rotaSheetHTML());},
   'rota-w':d=>{ui.rotaW=shiftD(ui.rotaW||weekStart(),+d.d);updateSheet(rotaSheetHTML());},
   'rota-set':d=>{const p=me();p.rota=p.rota||{};const br=ui.rotaBrush||'o';if(p.rota[d.d]===br)delete p.rota[d.d];else p.rota[d.d]=br;save();const sc=$('#sheet').scrollTop;updateSheet(rotaSheetHTML());$('#sheet').scrollTop=sc;render();},
