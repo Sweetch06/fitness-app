@@ -847,6 +847,33 @@ nav button.on svg{filter:drop-shadow(0 0 6px currentColor)}
 .rlegend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .rlegend>span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:4px 10px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .rlegend .shc{min-width:26px;height:20px;font-size:10px}
+
+/* v54 weekly league */
+.lgbadge{flex:none;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
+.lgrow{display:flex;gap:12px;align-items:center;padding:12px 10px;margin:8px -10px 0;border-radius:16px}
+.lgrow.win{background:linear-gradient(90deg,color-mix(in srgb,#f5c542 12%,transparent),transparent 80%)}
+.lgpos{width:14px;flex:none;text-align:center;font-weight:800;font-size:15px;color:var(--muted)}
+.lgrow.win .lgpos{color:#d4a72c}
+.lgcrown{font-size:13px}
+.lgpts{font-size:17px;white-space:nowrap}.lgpts span{font-size:12px;font-weight:500;color:var(--muted)}
+.lglead{margin-top:10px;font-size:13.5px;font-weight:600}
+.lghist{display:grid;gap:5px 4px;align-items:center}
+.lgwkd{font-size:10.5px;color:var(--muted);white-space:nowrap;text-align:center;padding:2px 0;border-radius:6px}
+.lgwkd.on{color:var(--ink);font-weight:700}
+.lgwho{font-size:12.5px;padding-right:6px;white-space:nowrap;max-width:76px;overflow:hidden;text-overflow:ellipsis}
+.lgcell{position:relative;display:grid;place-items:center;padding:6px 0;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.lgcell.top{background:color-mix(in srgb,#f5c542 16%,transparent)}
+.lgcell.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lgcell i{position:absolute;top:-6px;right:0;font-size:10px;font-style:normal}
+.lgladder{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.lgstep{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;opacity:.55}
+.lgstep.here{opacity:1;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lgstep b{font-size:11px}.lgstep span{font-size:10px;color:var(--muted)}
+.lgseg{display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lgseg button{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.lgseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.lgcount{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lgcount span{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted)}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -910,7 +937,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v53';sfStep('script');
+window.SF_VER='v54';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -3002,6 +3029,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 15','Weekly league',['The leaderboard is now a weekly league: it resets every Monday, so every week is a fresh competition.','Each rank has its own badge, from Rookie to Diamond. Tap past weeks to see who won.']],
   ['Dec 15','How-to steps & leaderboard',['Form now has step-by-step how-to text, with the hardest point of each rep highlighted in its resistance-profile colour.','New leaderboard (Together and Progress → Charts) ranks you and your partner, with a tier from Rookie to Diamond based on your whole training history plus double for the last 4 weeks.']],
   ['Dec 15','Resistance profiles & better videos',['Every exercise now shows where it is hardest: at the stretch, mid-range or at the squeeze.','Each routine shows its resistance profile mix, with a tip if a part of the range is missing.','Form videos checked and replaced where they showed the wrong exercise or machine.']],
   ['Dec 15','Cleaner look',['A softer glow on cards in dark and light mode, and a one-line summary for each exercise when you view a workout','Hide the workout card from Today: <b>Settings → Workout card on Today → Hide</b>']],
@@ -3493,37 +3521,79 @@ function howtoHTML(id){
   return `<div class="howto"><div class="lab" style="margin:0 0 8px">How to do it</div><ol class="htsteps">${h.steps.map((s,i)=>`<li><span class="htn">${i+1}</span><div>${esc(s)}</div></li>${i===at?hardRow:''}`).join('')}${at<0||at>=h.steps.length?hardRow:''}</ol></div>`;
 }
 
-/* ============ Leaderboard (per person) ============
-   Each person's points come from their whole history plus their current form:
-   1 pt per set + 10 per workout day, ever; the last 4 weeks count double. Tier comes from points. */
-const LB_TIERS=[[0,'Rookie','#9ca3af'],[150,'Bronze','#b07a4a'],[500,'Silver','#94a3b8'],[1200,'Gold','#d4a72c'],[2500,'Platinum','#5eb8c9'],[5000,'Diamond','#7c8cf8']];
+/* ============ Weekly league ============
+   A fresh competition every week (Mon–Sun). Points = 1 per set + 10 per workout day that week.
+   Your badge for the week comes from your points; past weeks stay viewable. */
+const LB_TIERS=[[0,'Rookie','#cbd5e1','#64748b'],[40,'Bronze','#f0b07a','#9a5b2e'],[90,'Silver','#f1f5f9','#8a99ad'],[150,'Gold','#fde68a','#c9921a'],[220,'Platinum','#a5f3fc','#2f9bb3'],[300,'Diamond','#c7d2fe','#5b5bd6']];
 const lbTier=pts=>{let t=0;LB_TIERS.forEach((x,i)=>{if(pts>=x[0])t=i;});return t;};
-const LB_WIN=[['7','7 days',7],['14','14 days',14],['90','90 days',90],['A','All-time',0]];
-function personStats(p){
-  const t=today(),logs=(p?.logs||[]).filter(l=>l.ex!=='rest'),n=l=>l.sets?l.sets.length:(l.c?1:0);
-  const win=(from,to)=>{let s=0;const d=new Set();for(const l of logs)if(l.date>=from&&l.date<=to){s+=n(l);d.add(l.date);}return {sets:s,days:d.size,pts:s+10*d.size};};
-  const o={all:win('0000',t)};
-  for(const [k,,N] of LB_WIN)if(N){o[k]=win(shiftD(t,-(N-1)),t);o[k].prev=win(shiftD(t,-(2*N-1)),shiftD(t,-N)).pts;}
-  o.A=o.all;o.rank=o.all.pts+win(shiftD(t,-27),t).pts; // tier: whole history + last 4 weeks counted again
-  o.streak=streakOf(daysOf(p));return o;
+function badgeSVG(ti,size=36){
+  const [, ,a,b]=LB_TIERS[ti],g='bg'+ti+'_'+size;
+  const sym=[
+    '<circle style="fill:none;stroke:#fff;stroke-width:2.4;opacity:.95" cx="20" cy="22" r="5"/>',
+    '<path style="fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round" d="M13 20l7 5 7-5"/>',
+    '<path style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round" d="M13 16l7 5 7-5M13 23l7 5 7-5"/>',
+    '<path style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" d="M13 13l7 5 7-5M13 19.5l7 5 7-5M13 26l7 5 7-5"/>',
+    '<path style="fill:#fff" d="M20 12.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/>',
+    '<path style="fill:#fff" d="M14 16h12l4 5-10 11-10-11z"/><path style="fill:none;stroke:'+b+';stroke-width:1.2;stroke-linejoin:round;opacity:.55" d="M10 21h20M17 16l-1.5 5 4.5 11 4.5-11-1.5-5"/>'][ti];
+  return `<svg class="lgbadge" viewBox="0 0 40 44" aria-hidden="true" style="width:${size}px!important;height:${Math.round(size*1.1)}px!important;stroke:none"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <path style="fill:url(#${g});stroke:none" d="M20 2l16 7v13c0 10.5-7 18-16 21C11 40 4 32.5 4 22V9z"/>
+    <path style="fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:1.2" d="M20 2l16 7v13c0 10.5-7 18-16 21C11 40 4 32.5 4 22V9z"/>
+    <path style="fill:#fff;opacity:.18;stroke:none" d="M20 4.5L33.5 10.4V16C27 13 13 13 6.5 16v-5.6z"/>${sym}</svg>`;
+}
+function weekStats(p,ws){const we=shiftD(ws,6);let s=0;const d=new Set();
+  for(const l of p?.logs||[]){if(l.ex==='rest'||l.date<ws||l.date>we)continue;s+=l.sets?l.sets.length:(l.c?1:0);d.add(l.date);}
+  return {sets:s,days:d.size,pts:s+10*d.size};}
+function lbAllHTML(ppl,nm){
+  const first=ppl.flatMap(p=>(p.logs||[]).filter(l=>l.ex!=='rest').map(l=>l.date)).sort()[0];
+  const ws0=MON0(first),w0=weekStart(),weeks=[];for(let w=ws0;w<=w0;w=shiftD(w,7))weeks.push(w);
+  const st=ppl.map(p=>{const wk=weeks.map(w=>weekStats(p,w)),tot=wk.reduce((a,x)=>({pts:a.pts+x.pts,days:a.days+x.days,sets:a.sets+x.sets}),{pts:0,days:0,sets:0});
+    const best=Math.max(0,...wk.map(x=>x.pts));return {p,wk,tot,best};});
+  st.forEach((x,j)=>{x.won=weeks.filter((w,i)=>w<w0&&x.wk[i].pts>0&&st.every((y,k)=>k===j||y.wk[i].pts<x.wk[i].pts)).length;
+    x.top=LB_TIERS.map((_,t)=>x.wk.filter((y,i)=>weeks[i]<w0&&lbTier(y.pts)===t).length);});
+  st.sort((a,b)=>b.won-a.won||b.tot.pts-a.tot.pts);
+  const rows=st.map((x,i)=>{const bt=lbTier(x.best),clear=ppl.length>1&&i===0&&(x.won>st[1].won||(x.won===st[1].won&&x.tot.pts>st[1].tot.pts));
+    return `<div class="lgrow ${clear?'win':''}"><div class="lgpos">${ppl.length>1?i+1:1}</div>${badgeSVG(bt,38)}
+      <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${nm(x.p)}${clear?' <span class="lgcrown">👑</span>':''}</b><b class="lgpts">${x.won}<span> week${x.won!==1?'s':''} won</span></b></div>
+      <div class="small muted">${x.tot.pts.toLocaleString()} pts · ${x.tot.days} days · best <b style="color:${LB_TIERS[bt][3]}">${LB_TIERS[bt][1]}</b></div>
+      <div class="lgcount">${LB_TIERS.map((T,t)=>x.top[t]?`<span>${badgeSVG(t,16)}×${x.top[t]}</span>`:'').join('')}</div></div></div>`;}).join('');
+  return `${rows}<div class="small muted" style="margin-top:10px">Since ${parseD(ws0).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}. Ranked by weeks won, then total points. Badges show how many weeks each person finished at each rank.</div>`;
 }
 function lbHTML(){
   const ppl=[me(),partner()].filter(Boolean);if(!ppl.some(p=>p.logs?.some(l=>l.ex!=='rest')))return '';
-  const k=LB_WIN.some(w=>w[0]===ui.lbk)?ui.lbk:'7',W=LB_WIN.find(w=>w[0]===k);
-  const st=ppl.map(p=>({p,s:personStats(p)})).sort((a,b)=>b.s[k].pts-a.s[k].pts||b.s.all.pts-a.s.all.pts);
-  const chips=LB_WIN.map(([x,l])=>`<button class="chip ${k===x?'on':''}" data-act="lbk" data-k="${x}">${l}</button>`).join('');
-  const rows=st.map((x,i)=>{const s=x.s,w=s[k],ti=lbTier(s.rank),T=LB_TIERS[ti],N=LB_TIERS[ti+1];
-    const d=w.prev==null?0:w.pts-w.prev,trend=d>0?`<span class="lbup">▲ ${d.toLocaleString()}</span>`:d<0?`<span class="lbdn">▼ ${(-d).toLocaleString()}</span>`:'';
-    const pct=N?Math.min(100,Math.round((s.rank-T[0])/(N[0]-T[0])*100)):100;
-    return `<div class="lbrow ${i===0&&ppl.length>1?'lead':''}"><div class="lbrank">${ppl.length>1?['🥇','🥈'][i]||i+1:'★'}</div>${avatar(x.p,40)}
-      <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${esc(x.p===me()?'You':x.p.name)}</b><span class="lbtier" style="--tc:${T[2]}">${T[1]}</span></div>
-      <div class="lbstats"><div><b>${w.pts.toLocaleString()}</b><span>points</span></div><div><b>${w.days}</b><span>workout days</span></div><div><b>${w.sets.toLocaleString()}</b><span>sets</span></div><div><b>${s.streak}</b><span>streak</span></div></div>
-      <div class="lbbar"><span style="width:${pct}%;background:${T[2]}"></span></div>
-      <div class="small muted" style="font-size:11.5px">${N?`${(N[0]-s.rank).toLocaleString()} pts to ${N[1]}`:'Top tier'}${trend?` · ${trend} vs previous ${W[2]} days`:''}</div></div></div>`;}).join('');
-  const lead=st.length>1?(()=>{const [a,b]=st,g=a.s[k].pts-b.s[k].pts;return g?`${a.p===me()?'You lead':esc(a.p.name)+' leads'} ${W[2]?`the last ${W[2]} days`:'all-time'} by ${g.toLocaleString()} pts.`:'Dead level.';})():'';
-  return `<div class="card lbcard"><h2 style="margin:0 0 10px">${ic('bars','',"color:var(--accent)")} Leaderboard</h2>
-    <div class="chips lbchips">${chips}</div>${rows}
-    <div class="small muted" style="margin-top:10px">${lead?lead+' ':''}Points: 1 per set and 10 per workout day in the period. Your tier comes from your whole history plus the last 4 weeks.</div></div>`;
+  const mode=ui.lbm==='all'?'all':'wk',tabs=`<div class="lgseg"><button class="${mode==='wk'?'on':''}" data-act="lbm" data-m="wk">Weekly</button><button class="${mode==='all'?'on':''}" data-act="lbm" data-m="all">All-time</button></div>`;
+  if(mode==='all'){const nm=p=>p===me()?'You':esc(p.name);return `<div class="card lgcard"><div class="row between" style="gap:8px;margin-bottom:4px"><h2 style="margin:0">League</h2>${tabs}</div>${lbAllHTML(ppl,nm)}</div>`;}
+  const off=Math.max(0,Math.min(12,ui.lbw||0)),w0=weekStart(),ws=shiftD(w0,-7*off),cur=!off,t=today();
+  const st=ppl.map(p=>({p,s:weekStats(p,ws)})).sort((a,b)=>b.s.pts-a.s.pts||b.s.days-a.s.days);
+  const nm=p=>p===me()?'You':esc(p.name);
+  const left=6-((parseD(t).getDay()+6)%7);
+  const wl=d=>parseD(d).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  const sub=cur?(left?`Ends in ${left} day${left>1?'s':''}`:'Final day'):`${wl(ws)} – ${wl(shiftD(ws,6))}`;
+  const rows=st.map((x,i)=>{const s=x.s,ti=lbTier(s.pts),T=LB_TIERS[ti],N=LB_TIERS[ti+1];
+    const pct=N?Math.min(100,Math.round((s.pts-T[0])/(N[0]-T[0])*100)):100;
+    const pos=ppl.length>1?(s.pts===st[0].s.pts?1:i+1):1,clear=ppl.length>1&&i===0&&s.pts>0&&s.pts>(st[1]?.s.pts??0);
+    return `<div class="lgrow ${clear?'win':''}"><div class="lgpos">${pos}</div>${badgeSVG(ti,38)}
+      <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${nm(x.p)}${clear?' <span class="lgcrown">👑</span>':''}</b><b class="lgpts">${s.pts}<span> pts</span></b></div>
+      <div class="row between small muted" style="gap:8px"><span><b style="color:${T[3]}">${T[1]}</b> · ${s.days} day${s.days!==1?'s':''} · ${s.sets} sets</span>${N&&cur?`<span>${N[0]-s.pts} to ${N[1]}</span>`:''}</div>
+      <div class="lbbar"><span style="width:${pct}%;background:linear-gradient(90deg,${T[2]},${T[3]})"></span></div></div></div>`;}).join('');
+  // past weeks: each person's badge, crown for the week's winner
+  const hist=[1,2,3,4,5,6].map(i=>{const w=shiftD(w0,-7*i),r=ppl.map(p=>weekStats(p,w).pts),top=Math.max(...r);return {w,r,top};});
+  const wins=ppl.map((_,j)=>hist.filter(h=>h.top>0&&h.r[j]===h.top&&h.r.filter(v=>v===h.top).length===1).length);
+  const hw=hist.slice().reverse();
+  const histHTML=`<div class="lghist" style="grid-template-columns:auto repeat(${hw.length},1fr)"><span></span>${hw.map(x=>`<button class="lgwkd ${off===hist.indexOf(x)+1?'on':''}" data-act="lbw" data-w="${hist.indexOf(x)+1}">${wl(x.w)}</button>`).join('')}
+    ${ppl.map((p,j)=>`<b class="lgwho">${nm(p)}</b>${hw.map(x=>{const win=ppl.length>1&&x.top>0&&x.r[j]===x.top&&x.r.filter(v=>v===x.top).length===1;
+      return `<button class="lgcell ${win?'top':''} ${off===hist.indexOf(x)+1?'on':''}" data-act="lbw" data-w="${hist.indexOf(x)+1}" aria-label="${nm(p)}: ${LB_TIERS[lbTier(x.r[j])][1]}, ${x.r[j]} pts">${badgeSVG(lbTier(x.r[j]),22)}${win?'<i>👑</i>':''}</button>`;}).join('')}`).join('')}</div>
+    ${ppl.length>1?`<div class="small muted" style="margin-top:8px">Weeks won: ${ppl.map((p,j)=>`${nm(p)} <b style="color:var(--ink)">${wins[j]}</b>`).join(' · ')}. Tap a week to see it.</div>`:''}`;
+  const ladder=`<div class="lgladder">${LB_TIERS.map((T,i)=>`<div class="lgstep ${st.some(x=>lbTier(x.s.pts)===i)?'here':''}">${badgeSVG(i,30)}<b>${T[1]}</b><span>${T[0]}+</span></div>`).join('')}</div>`;
+  const lead=st.length>1?(()=>{const [a,b]=st,g=a.s.pts-b.s.pts;return !a.s.pts?'Nobody has trained yet this week.':g?`${a.p===me()?'You lead':esc(a.p.name)+' leads'} by ${g} pts${cur?'':''}.`:'Dead level.';})():'';
+  return `<div class="card lgcard">
+    <div class="row between" style="gap:8px;margin-bottom:10px"><h2 style="margin:0">League</h2>${tabs}</div>
+    <div class="row between" style="gap:8px;margin-bottom:4px"><div><b>${cur?'This week':'Week of '+wl(ws)}</b><div class="small muted">${sub}</div></div>
+      <div class="wknav"><button class="x" data-act="lbw" data-w="${off+1}" aria-label="Previous week" ${off>=12?'disabled':''}>${ic('chevL')}</button><button class="x" data-act="lbw" data-w="${off-1}" aria-label="Next week" ${cur?'disabled':''}>${ic('chevR')}</button></div></div>
+    ${rows}
+    ${lead?`<div class="lglead">${lead}</div>`:''}
+    <div class="lab" style="margin:16px 0 8px">Past weeks</div>${histHTML}
+    <div class="lab" style="margin:16px 0 8px">Ranks</div>${ladder}
+    <div class="small muted" style="margin-top:10px">Resets every Monday. 1 point per set, 10 per workout day.</div></div>`;
 }
 function rtViewHTML(r){
   return `<div class="row between"><h2>${esc(r.name)}</h2></div>
@@ -4413,6 +4483,8 @@ const ACT={
   'rt-start':d=>{const r=routineById(d.id);if(!r)return;if(me().active&&!confirm('You have a workout in progress. Discard it and start this routine?'))return;
     if(me().active){me().active=null;}ui.pendingStart={name:r.name,routineId:r.id,items:r.items};ui.smood=me().moods[today()]?.m||null;openSheet(startHTML());},
   lbk:d=>{ui.lbk=d.k;render();},
+  lbm:d=>{ui.lbm=d.m;const y=window.scrollY;render();window.scrollTo(0,y);},
+  lbw:d=>{ui.lbw=Math.max(0,Math.min(12,+d.w||0));const y=window.scrollY;render();window.scrollTo(0,y);},
   'rt-view':d=>{ui.rtView=d.id;const r=routineById(d.id);if(r)openSheet(rtViewHTML(r));},
   chart:d=>{ui.chartM=d.m;const r=routineById(ui.rtView);if(r)updateSheet(rtViewHTML(r));},
   'rt-explore':()=>document.getElementById('explore')?.scrollIntoView({behavior:'smooth'}),
