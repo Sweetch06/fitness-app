@@ -744,6 +744,12 @@ nav .plus span.p{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 24px -4px rgba
 .rt-ex2 .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt-ex2 .s{font-size:13px;color:var(--muted);margin-top:2px}.rt-ex2 .dot2{opacity:.5}
 .formbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.formbtn svg{width:14px;height:14px;margin-left:2px}
+/* v47: compact routine cards, empty states */
+.rtc2{display:flex;align-items:center;gap:6px}.rtc2 h3{font-size:16px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rtc2 .rtdots{color:var(--muted);padding:8px 4px;display:inline-flex;flex:none}.rtc2 .rtdots svg{width:18px;height:18px}
+.emptyc{text-align:center;padding:28px 20px}.emptyc b{font-size:17px;display:block;margin-top:12px}.emptyc p{margin:6px auto 0;max-width:290px;line-height:1.45}
+.emptyic{width:56px;height:56px;border-radius:18px;margin:0 auto;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}.emptyic svg{width:26px;height:26px}
+.daylabel{letter-spacing:.06em}
 /* v45: premium glow in light mode (the dark-mode block below overrides this) */
 .card,.streak,.together,.stat,.person{position:relative;isolation:isolate;border-color:transparent!important}
 .card::before,.streak::before,.together::before,.stat::before,.person::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
@@ -846,7 +852,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v46';sfStep('script');
+window.SF_VER='v47';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -1702,15 +1708,15 @@ function viewLog(){
   }
   if(ui.logMode==='workout'){
     const mine=myRoutines(),built=builtinRoutines(),a=me().active;
-    return `<div class="top"><div><h1>Workout</h1><div class="sub">Start a routine or an empty workout</div></div></div>
+    return `<div class="top"><div><h1>Workout</h1></div></div>
     ${seg}
     ${a?`<button class="btn startbtn" data-act="wo-open" style="margin-bottom:6px">${ic('play')} Resume ${esc(a.name)}</button>`
-      :`<button class="bigrow tap" data-act="start">${ic('plus')} Start Empty Workout</button>`}
+      :`<button class="bigrow tap" data-act="start">${ic('plus')} Start empty workout</button>`}
     <h2 style="font-size:20px;margin:22px 0 10px">Routines</h2>
-    <div class="btns" style="margin-bottom:16px"><button class="bigrow tap" data-act="rt-new">${ic('clip')} New Routine</button><button class="bigrow tap" data-act="rt-explore">${ic('search')} Explore</button></div>
+    <div class="btns" style="margin-bottom:16px"><button class="bigrow tap" data-act="rt-new">${ic('clip')} New routine</button><button class="bigrow tap" data-act="rt-explore">${ic('search')} Explore</button></div>
     ${mine.length?`<div class="daylabel">My routines (${mine.length})</div>${mine.map(routineCard).join('')}`
       :''}
-    ${planOn()&&planDone()<12?`<div class="daylabel">Beginner Start · week ${planWeek()} of 4</div>${['A','B','C'].map(L=>routineCard(beginnerRoutine(L))).join('')}`
+    ${planOn()&&planDone()<12?`<div class="daylabel">Beginner Start</div>${['A','B','C'].map(L=>routineCard(beginnerRoutine(L))).join('')}`
       :`<div class="card"><h2>${ic('leaf','',"color:var(--accent)")} New to working out?</h2><p class="small muted" style="margin:-4px 0 12px">Beginner Start is a 4-week beginner gym plan: 12 full-body sessions with machines, dumbbells and cables. It gets a little harder each week.</p><button class="btn secondary" data-act="plan-start">Start Beginner Start</button></div>`}
     <div class="daylabel" id="explore">Explore · ${worksShifts()?'shift-friendly ':''}routines</div>${built.map(routineCard).join('')}`;
   }
@@ -1854,6 +1860,7 @@ function exSeries(p,id){
   return {pts:Object.keys(by).sort().map(d=>({d,v:by[d]})),unit};
 }
 function chartsHTML(){
+  if(!me().logs.some(l=>l.ex!=='rest'))return `<div class="card emptyc"><div class="emptyic">${ic('bars')}</div><b>Your charts start here</b><div class="small muted" style="margin:6px auto 0;max-width:290px;line-height:1.45">Training time, workouts per week, volume and exercise progress fill in as you log workouts.</div><button class="btn" style="margin-top:14px" data-act="tab" data-t="log">${ic('plus')} Log a workout</button></div>`;
   const p=me(),wk=weeksBack(12),lab=wk.map(w=>`${parseD(w).getDate()}/${parseD(w).getMonth()+1}`);
   const per=wk.map(w=>Array.from({length:7},(_,i)=>shiftD(w,i)).filter(d=>dayState(p,d)==='on').length);
   const vol=wk.map(w=>sumLogs(p.logs.filter(l=>l.date>=w&&l.date<=shiftD(w,6)),p).vol);
@@ -3010,7 +3017,7 @@ function viewGuide(){
     <p>Turn it on or off in Settings, or on the Workout tab.</p></div></details>
   <details><summary>${ic('list')} Daily workout and routines</summary><div class="doc">
     <p><b>Today's workout</b> on the Today tab suggests a routine every day. Tap the shuffle icon for a different one. On days tagged <i>Post-shift</i>, <i>Night shift</i>, <i>Tired</i> or <i>Sore</i>, it suggests the gentle Post-shift reset. Once you make your own routines, it rotates through those.</p>
-    <p>The <b>Workout</b> tab has <b>Start Empty Workout</b>, <b>New Routine</b> and <b>Explore</b> (ready-made nurse-friendly routines you can copy and edit). Open a routine to see its exercises, rest timers, set targets and a progress chart for volume, reps and duration.</p>
+    <p>The <b>Workout</b> tab has <b>Start empty workout</b>, <b>New routine</b> and <b>Explore</b> (ready-made nurse-friendly routines you can copy and edit). Open a routine to see its exercises, rest timers, set targets and a progress chart for volume, reps and duration.</p>
     <p>While a workout is running, each exercise shows a table: <b>Set · Previous · Weight · Reps · RPE · ✓</b>. "Previous" is what you did last time. Tap it to copy those numbers. Tick ✓ to finish a set and start that exercise's rest timer. Tap the set number to remove a set. Tap <b>Rest</b> to change the rest time.</p>
     <p>Minimize the workout with the arrow; a bar at the bottom keeps the timer running. Tap <b>Finish</b> to save the ticked sets and see your summary, then update the routine with today's numbers if you like.</p></div></details>
   <details><summary>${ic('save')} Your data and backups</summary><div class="doc">
@@ -3171,10 +3178,10 @@ function dailyCardHTML(p){
     <div class="btns" style="grid-template-columns:2fr 1fr;margin-top:14px"><button class="btn" data-act="rt-start" data-id="${r.id}">Start</button><button class="btn secondary" data-act="rt-view" data-id="${r.id}">View</button></div></div>`;
 }
 function routineCard(r){
-  return `<div class="card rtcard"><div class="row between"><button class="tap grow" style="text-align:left" data-act="rt-view" data-id="${r.id}"><h3>${esc(r.name)}</h3></button>
-    <button class="iconbtn sm" data-act="rt-menu" data-id="${r.id}" aria-label="Routine options">${ic('dots')}</button></div>
-    <div class="row between" style="margin-top:2px"><span class="small muted">~${estMin(r)} min · ${r.items.length} exercise${r.items.length!==1?'s':''}</span>
-    <button class="btn secondary sm" style="width:auto;padding:8px 18px;min-height:0" data-act="rt-start" data-id="${r.id}">Start</button></div></div>`;
+  return `<div class="card rtcard rtc2"><button class="tap grow" style="text-align:left;min-width:0" data-act="rt-view" data-id="${r.id}"><h3>${esc(r.name)}</h3>
+    <div class="small muted" style="margin-top:3px">~${estMin(r)} min · ${r.items.length} exercise${r.items.length!==1?'s':''}</div></button>
+    <button class="x rtdots" data-act="rt-menu" data-id="${r.id}" aria-label="Routine options">${ic('dots')}</button>
+    <button class="btn secondary sm" style="width:auto;padding:9px 18px;min-height:0;flex:none" data-act="rt-start" data-id="${r.id}">Start</button></div>`;
 }
 /* v45: one-line summary of a routine exercise, e.g. "3 × 12 reps · 40 lb" or "5 min" */
 function setSummary(ex,sets){
@@ -3211,9 +3218,9 @@ function chartHTML(r){
 function rtViewHTML(r){
   return `<div class="row between"><h2>${esc(r.name)}</h2></div>
   <p class="small muted" style="margin:4px 0 12px">${r.builtin?'Shift Fit routine':'Your routine'} · ~${estMin(r)} min${r.desc?` · ${esc(r.desc)}`:''}</p>
-  <button class="btn" data-act="rt-start" data-id="${r.id}">Start Routine</button>
+  <button class="btn" data-act="rt-start" data-id="${r.id}">Start routine</button>
   ${chartHTML(r)}
-  <div class="row between" style="margin:20px 0 8px"><h2 style="font-size:17px">${r.items.length} exercises</h2><button class="linkbtn" style="font-size:15px" data-act="rt-edit" data-id="${r.id}">${r.builtin?'Copy & edit':'Edit Routine'}</button></div>
+  <div class="row between" style="margin:20px 0 8px"><h2 style="font-size:17px">${r.items.length} exercises</h2><button class="linkbtn" style="font-size:15px" data-act="rt-edit" data-id="${r.id}">${r.builtin?'Copy & edit':'Edit routine'}</button></div>
   <div class="rt-list">${r.items.map(it=>{const ex=exById(it.ex),v=videosFor(it.ex),rs=restShort(it.rest??defRest(it.ex));return `<div class="rt-ex2"><div class="ico">${exPic(ex)}</div>
     <div class="grow" style="min-width:0"><div class="t">${esc(ex.n)}</div><div class="s">${esc(setSummary(ex,it.sets||tmplSets(it.ex)))}${rs?` <span class="dot2">·</span> ${rs}`:''}</div></div>
     ${v.length?`<button class="formbtn tap" data-act="watch" data-v="${v[0][0]}" data-ex="${it.ex}" aria-label="Watch form video for ${esc(ex.n)}">${ic('play')}</button>`:''}</div>`;}).join('')}</div>`;
