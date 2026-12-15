@@ -846,7 +846,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v45';sfStep('script');
+window.SF_VER='v46';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2922,6 +2922,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
+  ['Dec 15','Cleaner look',['A softer glow on cards in dark and light mode, and a one-line summary for each exercise when you view a workout','Hide the workout card from Today: <b>Settings → Workout card on Today → Hide</b>']],
   ['Dec 14','Weeks ahead',['Today\'s week card has arrows: step forward up to 8 weeks to see your shifts and the training days picked around them. <b>Rota</b> opens on the week you\'re looking at']],
   ['Dec 12','Saved meals',['<b>Saved meals</b> on the Food tab: tap one to log your usual meal. Change amounts, remove or add foods first if today is different, then save the changes or save it as a new meal','Save any meal you\'ve logged with <b>Save as a meal</b>, or start one with <b>+ New meal</b>']],
   ['Dec 12','A calmer app',['Today\'s workout, routines, Quick log, stats and PRs now take far less space. Exercise lists live behind View','Comment on your partner\'s exercises with the speech-bubble icon']],
@@ -3157,6 +3158,7 @@ function planCardHTML(p){
 }
 function dailyCardHTML(p){
   if(p.active)return `<button class="btn startbtn" data-act="wo-open" style="margin-bottom:10px">${ic('play')} Resume ${esc(p.active.name||'workout')}</button>`;
+  if(S.hideWo)return '';
   if(planOn())return planCardHTML(p);
   const r=dailyRoutine(),done=p.sessions.some(x=>x.date===today()&&x.routineId===r.id);
   const tags=p.moods[today()]?.tags||[];
@@ -3409,6 +3411,8 @@ function settingsHTML(){
   <div class="setcard"><div class="lab">Beginner Start</div>
     ${planOn()?`<p class="small muted" style="margin:0 0 10px">Week ${planWeek()} of 4 · ${Math.min(12,planDone())} of 12 workouts done.</p><div class="btns"><button class="btn secondary" data-act="plan-start">Restart</button><button class="btn danger" data-act="plan-stop">Turn off</button></div>`
       :`<p class="small muted" style="margin:0 0 10px">A 4-week beginner gym plan: 12 full-body sessions with machines, dumbbells and cables.</p><button class="btn secondary" data-act="plan-start">Start the plan</button>`}</div>
+  <div class="setcard"><div class="lab">Workout card on Today</div><p class="small muted" style="margin:0 0 10px">Hide it if you plan your own sessions</p>
+    <div class="seg" style="box-shadow:none;background:var(--bg);margin:0">${[[0,'Show'],[1,'Hide']].map(([v,l])=>`<button class="${(S.hideWo?1:0)===v?'on':''}" data-act="set-hidewo" data-v="${v}">${l}</button>`).join('')}</div></div>
   <div class="setcard"><div class="lab">Backup</div><p class="small muted" style="margin:0 0 10px">Save a file with all your data. Use it to restore or move to a new phone.</p>
     <div class="btns"><button class="btn secondary" data-act="backup">Back up</button><button class="btn secondary" data-act="restore">Restore</button></div>
     <input type="file" id="restore-file" accept=".json,application/json" hidden></div>
@@ -4159,6 +4163,8 @@ const ACT={
   paste:async()=>{try{$('#imp').value=await navigator.clipboard.readText();}catch(e){toast('Long-press the box and tap Paste');}},
   'do-import':()=>doImport($('#imp').value),
   'set-color':d=>{me().color=d.c;document.querySelectorAll('[data-act="set-color"]').forEach(b=>b.classList.toggle('on',b.dataset.c===d.c));},
+  'set-hidewo':d=>{S.hideWo=d.v==='1';save();document.querySelectorAll('[data-act="set-hidewo"]').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));render();
+    toast(S.hideWo?'Workout card hidden from Today':'Workout card back on Today','check');},
   'set-units':d=>{S.units=d.u;document.querySelectorAll('[data-act="set-units"]').forEach(b=>b.classList.toggle('on',b.dataset.u===d.u));},
   'set-save':()=>{const n=$('#set-name').value.trim();if(n)me().name=n;save();closeSheet();render();toast('Saved');},
   backup:()=>backup(),
