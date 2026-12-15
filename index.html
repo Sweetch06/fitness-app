@@ -839,6 +839,14 @@ nav button.on svg{filter:drop-shadow(0 0 6px currentColor)}
 .rpdesc{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .lbstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 2px}
 .lbstats div{display:flex;flex-direction:column;line-height:1.15}.lbstats b{font-size:15px}.lbstats span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+/* v53 rota sheet: centred grid, tidy legend */
+.rgrid.ro{grid-template-columns:repeat(7,1fr);gap:6px}
+.rgrid.ro .rcell{padding:8px 0 7px;border-radius:12px}
+.rrange{font-size:16px;white-space:nowrap}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.rlegend>span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:4px 10px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.rlegend .shc{min-width:26px;height:20px;font-size:10px}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -902,7 +910,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v52';sfStep('script');
+window.SF_VER='v53';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -4155,10 +4163,10 @@ function rotaCardHTML(p){if(!worksShifts())return '';const ws=weekStart(),hasAny
 function rotaSheetHTML(){const p=ui.rotaO&&S.profiles[ui.rotaO]||me(),mine=p===me(),w0=ui.rotaW||weekStart(),br=ui.rotaBrush||'o',t=today();
   const weeks=[0,1,2,3].map(i=>shiftD(w0,i*7));
   return `<h2>${mine?'Your rota':esc(p.name)+"'s shifts"}</h2>${mine?`<p class="small muted" style="margin:2px 0 14px">Pick a shift, then tap the days</p>
-  <div class="brushes">${SHIFTS.map(([k,n,a,c])=>`<button class="brush ${br===k?'on':''}" style="--sc:${c}" data-act="rota-brush" data-k="${k}"><span class="shc" style="--sc:${c}">${a}</span>${n}</button>`).join('')}</div>`:`<div class="wrapchips" style="margin:-2px 0 6px">${SHIFTS.map(([k,n,a,c])=>`<span class="small" style="display:inline-flex;align-items:center;gap:6px"><span class="shc" style="--sc:${c}">${a}</span>${n}</span>`).join('')}</div>`}
-  <div class="row between" style="margin:14px 0 6px"><button class="iconbtn" data-act="rota-w" data-d="-28" aria-label="Earlier">${ic('chevL')}</button><b>${esc(fmtDate(weeks[0]).replace(/^\w+, /,''))} – ${esc(fmtDate(shiftD(weeks[3],6)).replace(/^\w+, /,''))}</b><button class="iconbtn" data-act="rota-w" data-d="28" aria-label="Later">${ic('chevR')}</button></div>
-  <div class="rgrid"><span></span>${'MTWTFSS'.split('').map(c=>`<span class="small muted" style="text-align:center">${c}</span>`).join('')}
-  ${weeks.map(ws=>(mine?`<button class="rcopy" data-act="rota-copy" data-w="${ws}" aria-label="Copy this week to the next">${ic('copy')}</button>`:'<span></span>')+[0,1,2,3,4,5,6].map(i=>{const d=shiftD(ws,i),k=shiftOn(p,d);
+  <div class="brushes">${SHIFTS.map(([k,n,a,c])=>`<button class="brush ${br===k?'on':''}" style="--sc:${c}" data-act="rota-brush" data-k="${k}"><span class="shc" style="--sc:${c}">${a}</span>${n}</button>`).join('')}</div>`:`<div class="rlegend">${SHIFTS.map(([k,n,a,c])=>`<span><span class="shc" style="--sc:${c}">${a}</span>${n}</span>`).join('')}</div>`}
+  <div class="row between" style="margin:14px 0 6px"><button class="iconbtn" data-act="rota-w" data-d="-28" aria-label="Earlier">${ic('chevL')}</button><b class="rrange">${(d=>parseD(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}))(weeks[0])} – ${(d=>parseD(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}))(shiftD(weeks[3],6))}</b><button class="iconbtn" data-act="rota-w" data-d="28" aria-label="Later">${ic('chevR')}</button></div>
+  <div class="rgrid ${mine?'':'ro'}">${mine?'<span></span>':''}${'MTWTFSS'.split('').map(c=>`<span class="small muted" style="text-align:center">${c}</span>`).join('')}
+  ${weeks.map(ws=>(mine?`<button class="rcopy" data-act="rota-copy" data-w="${ws}" aria-label="Copy this week to the next">${ic('copy')}</button>`:'')+[0,1,2,3,4,5,6].map(i=>{const d=shiftD(ws,i),k=shiftOn(p,d);
     return `<button class="rcell ${d===t?'today':''}" ${mine?`data-act="rota-set" data-d="${d}"`:'disabled'}><span class="small">${parseD(d).getDate()}</span>${shiftChip(k)}</button>`;}).join('')).join('')}</div>
   ${mine?`<p class="small muted" style="margin:10px 0 14px">${ic('copy','',"width:13px;height:13px;vertical-align:-2px")} copies a week to the next</p>`:'<div style="height:14px"></div>'}
   <button class="btn" data-act="close">Done</button>`;}
