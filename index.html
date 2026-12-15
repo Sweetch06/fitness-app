@@ -820,6 +820,25 @@ nav button.on svg{filter:drop-shadow(0 0 6px currentColor)}
 .lbup{color:#10b981;font-weight:700}.lbdn{color:#ef4444;font-weight:700}
 .lbzones{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11px;color:var(--muted)}
 .lbzones span{display:inline-flex;align-items:center;gap:4px}.lbzones i{width:7px;height:7px;border-radius:50%;background:var(--rc);display:inline-block}
+
+/* v50 premium resistance profile card */
+.rpcard2{position:relative;margin:12px 0;padding:16px 16px 14px;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rc) 10%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--rc) 22%,var(--line))}
+.rpcard2 .lab{white-space:nowrap}
+.rppill{font-size:12px;font-weight:700;color:var(--rc);padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--rc) 14%,transparent);border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);white-space:nowrap}
+.rpplot{position:relative;margin:14px -2px 0;height:96px}
+.rpchart{display:block;width:100%;height:96px;overflow:visible}
+.rpline{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 70%,transparent))}
+.rpgrid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+.rpbase{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.rppeak{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.rppeak i{display:block;width:11px;height:11px;border-radius:50%;background:var(--rc);border:2px solid var(--card);box-shadow:0 0 0 5px color-mix(in srgb,var(--rc) 22%,transparent),0 0 14px var(--rc)}
+.rppeak em{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--rc);white-space:nowrap}
+.rppeak[style*="left:4.4"] em{left:0;transform:none}.rppeak[style*="left:95.6"] em{left:auto;right:0;transform:none}
+.rpax2{display:flex;justify-content:space-between;margin-top:6px;padding:0 6px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);opacity:.8}
+.rpdesc{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.lbstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 2px}
+.lbstats div{display:flex;flex-direction:column;line-height:1.15}.lbstats b{font-size:15px}.lbstats span{font-size:10.5px;color:var(--muted);white-space:nowrap}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -883,7 +902,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v49';sfStep('script');
+window.SF_VER='v50';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -2962,7 +2981,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
-  ['Dec 15','How-to steps & leaderboard',['Form now has step-by-step how-to text, with the hardest point of each rep highlighted in its resistance-profile colour.','New leaderboard (Together and Progress → Charts): ranks you and your partner in each resistance zone, with a tier from Rookie to Diamond based on all your sets plus double for the last 4 weeks.']],
+  ['Dec 15','How-to steps & leaderboard',['Form now has step-by-step how-to text, with the hardest point of each rep highlighted in its resistance-profile colour.','New leaderboard (Together and Progress → Charts) ranks you and your partner, with a tier from Rookie to Diamond based on your whole training history plus double for the last 4 weeks.']],
   ['Dec 15','Resistance profiles & better videos',['Every exercise now shows where it is hardest: at the stretch, mid-range or at the squeeze.','Each routine shows its resistance profile mix, with a tip if a part of the range is missing.','Form videos checked and replaced where they showed the wrong exercise or machine.']],
   ['Dec 15','Cleaner look',['A softer glow on cards in dark and light mode, and a one-line summary for each exercise when you view a workout','Hide the workout card from Today: <b>Settings → Workout card on Today → Hide</b>']],
   ['Dec 14','Weeks ahead',['Today\'s week card has arrows: step forward up to 8 weeks to see your shifts and the training days picked around them. <b>Rota</b> opens on the week you\'re looking at']],
@@ -3266,7 +3285,8 @@ const RP_INFO={
   E:['Even tension','The cable keeps the load about the same the whole way. Use the full range on every rep.','#0ea5e9','Even'],
   H:['Static hold','No movement, so the effort is constant. Breathe steadily and hold good position.','#a855f7','Hold']};
 // resistance (0..1) across the range, from stretched (x=0) to squeezed (x=1)
-const RP_CURVE={L:x=>.92-.7*x,M:x=>.2+.75*Math.sin(Math.PI*x),S:x=>.22+.7*x,E:x=>.6,H:x=>.6};
+const RP_CURVE={L:x=>.18+.77*Math.pow(1-x,1.7),M:x=>.18+.77*Math.pow(Math.sin(Math.PI*x),1.4),S:x=>.18+.77*Math.pow(x,1.7),E:x=>.62,H:x=>.62};
+const RP_PEAK={L:0,M:.5,S:1};
 function rpOf(id){return RP[id]||null;}
 function rpSVG(k,w=64,h=28,lbl=false){
   const f=RP_CURVE[k],c=RP_INFO[k][2],pts=[];for(let i=0;i<=20;i++){const x=i/20;pts.push([4+x*(w-8),h-4-f(x)*(h-10)]);}
@@ -3275,8 +3295,26 @@ function rpSVG(k,w=64,h=28,lbl=false){
   return `<svg class="rpsvg" viewBox="0 0 ${w} ${lbl?h+14:h}" width="${w}" height="${lbl?h+14:h}" aria-hidden="true"><path d="${area}" fill="${c}" opacity=".16"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="${h-2}" x2="${w-4}" y2="${h-2}" stroke="currentColor" opacity=".18"/>${lbl?`<text x="4" y="${h+11}" font-size="9" fill="currentColor" opacity=".6">${k==='H'?'Start':'Stretch'}</text><text x="${w-4}" y="${h+11}" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${k==='H'?'End':'Squeeze'}</text>`:''}</svg>`;
 }
 function rpTag(id){const k=rpOf(id);if(!k)return '';return `<span class="rptag" style="--rc:${RP_INFO[k][2]}">${rpSVG(k,28,16)}${esc(RP_INFO[k][0])}</span>`;}
-function rpCardHTML(id){const k=rpOf(id);if(!k)return '';const [t,d]=RP_INFO[k];
-  return `<div class="rpcard"><div class="rpgraph">${rpSVG(k,112,46)}<div class="rpax"><span>${k==='H'?'Start':'Stretch'}</span><span>${k==='H'?'End':'Squeeze'}</span></div></div><div class="grow"><div class="lab" style="margin:0 0 2px">Resistance profile</div><div style="font-weight:700">${esc(t)}</div><div class="small muted" style="margin-top:2px">${esc(d)}</div></div></div>`;}
+function rpChart(k){
+  const W=320,H=96,P=14,f=RP_CURVE[k],c=RP_INFO[k][2],g='rpg'+k,pts=[];
+  for(let i=0;i<=48;i++){const x=i/48;pts.push([P+x*(W-2*P),H-10-f(x)*(H-30)]);}
+  const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  const pk=RP_PEAK[k],px=pk==null?null:P+pk*(W-2*P),py=pk==null?null:H-10-f(pk)*(H-30);
+  const grid=[.25,.5,.75].map(x=>`<line x1="${P+x*(W-2*P)}" y1="12" x2="${P+x*(W-2*P)}" y2="${H-10}" class="rpgrid"/>`).join('');
+  return `<svg class="rpchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" style="--rc:${c}">
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<line x1="${P}" y1="${H-10}" x2="${W-P}" y2="${H-10}" class="rpbase"/>
+    <path d="${d} L${W-P} ${H-10} L${P} ${H-10} Z" fill="url(#${g})" stroke="none"/>
+    <path d="${d}" class="rpline" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </svg>${px!=null?`<span class="rppeak" style="left:${(px/W*100).toFixed(1)}%;top:${(py/H*100).toFixed(1)}%;--rc:${c}"><i></i><em>Hardest</em></span>`:''}`;
+}
+function rpCardHTML(id){const k=rpOf(id);if(!k)return '';const [t,d,c]=RP_INFO[k];
+  const ax=k==='H'?['Start','','End']:['Stretch','Mid','Squeeze'];
+  return `<div class="rpcard2" style="--rc:${c}">
+    <div class="row between" style="gap:10px"><div class="lab" style="margin:0">Resistance profile</div><span class="rppill">${esc(t)}</span></div>
+    <div class="rpplot">${rpChart(k)}</div>
+    <div class="rpax2">${ax.map(x=>`<span>${x}</span>`).join('')}</div>
+    <p class="rpdesc">${esc(d)}</p></div>`;}
 function rpWorkoutHTML(items){
   const ks=items.map(it=>rpOf(it.ex)).filter(Boolean);if(ks.length<2)return '';
   const n={L:0,M:0,S:0,E:0,H:0};ks.forEach(k=>n[k]++);
@@ -3434,38 +3472,37 @@ function howtoHTML(id){
   return `<div class="howto"><div class="lab" style="margin:0 0 8px">How to do it</div><ol class="htsteps">${h.steps.map((s,i)=>`<li><span class="htn">${i+1}</span><div>${esc(s)}</div></li>${i===at?hardRow:''}`).join('')}${at<0||at>=h.steps.length?hardRow:''}</ol></div>`;
 }
 
-/* ============ Resistance-profile leaderboard ============
-   Points per zone = every set ever logged in that zone + double for the last 4 weeks.
-   Tier comes from points, so it reflects both history and current form. */
-const RP_TIERS=[[0,'Rookie','#9ca3af'],[25,'Bronze','#b07a4a'],[75,'Silver','#94a3b8'],[175,'Gold','#d4a72c'],[350,'Platinum','#5eb8c9'],[700,'Diamond','#7c8cf8']];
-const tierOf=pts=>{let t=0;RP_TIERS.forEach((x,i)=>{if(pts>=x[0])t=i;});return t;};
-function rpStatsOf(p){
-  const t=today(),c0=shiftD(t,-27),p0=shiftD(t,-55),z={};
-  ['L','M','S','E','H'].forEach(k=>z[k]={all:0,cur:0,prev:0});
-  for(const l of p?.logs||[]){const k=RP[l.ex];if(!k||!l.sets)continue;const n=l.sets.length;z[k].all+=n;
-    if(l.date>=c0&&l.date<=t)z[k].cur+=n;else if(l.date>=p0&&l.date<c0)z[k].prev+=n;}
-  for(const k in z)z[k].pts=z[k].all+2*z[k].cur;
-  const o={all:0,cur:0,prev:0,pts:0};for(const k in z)for(const f in o)o[f]+=z[k][f];z.O=o;return z;
+/* ============ Leaderboard (per person) ============
+   Each person's points come from their whole history plus their current form:
+   1 pt per set + 10 per workout day, ever; the last 4 weeks count double. Tier comes from points. */
+const LB_TIERS=[[0,'Rookie','#9ca3af'],[150,'Bronze','#b07a4a'],[500,'Silver','#94a3b8'],[1200,'Gold','#d4a72c'],[2500,'Platinum','#5eb8c9'],[5000,'Diamond','#7c8cf8']];
+const lbTier=pts=>{let t=0;LB_TIERS.forEach((x,i)=>{if(pts>=x[0])t=i;});return t;};
+function personStats(p){
+  const t=today(),c0=shiftD(t,-27),p0=shiftD(t,-55);
+  const o={sets:0,days:new Set(),cSets:0,cDays:new Set(),pSets:0,pDays:new Set()};
+  for(const l of p?.logs||[]){if(l.ex==='rest')continue;const n=l.sets?l.sets.length:(l.c?1:0);
+    o.sets+=n;o.days.add(l.date);
+    if(l.date>=c0&&l.date<=t){o.cSets+=n;o.cDays.add(l.date);}else if(l.date>=p0&&l.date<c0){o.pSets+=n;o.pDays.add(l.date);}}
+  const all=o.sets+10*o.days.size,cur=o.cSets+10*o.cDays.size,prev=o.pSets+10*o.pDays.size;
+  return {sets:o.sets,days:o.days.size,cSets:o.cSets,cDays:o.cDays.size,all,cur,prev,pts:all+cur,streak:streakOf(daysOf(p))};
 }
 function lbHTML(){
-  const ppl=[me(),partner()].filter(Boolean);if(!ppl.some(p=>p.logs?.some(l=>RP[l.ex]&&l.sets)))return '';
-  const k=ui.lbk||'O',st=ppl.map(p=>({p,s:rpStatsOf(p)}));
-  const sc=x=>k==='O'?x.s.O.pts/2.5:x.s[k].pts; // overall tier uses a scaled total so 5 zones don't inflate it
-  st.sort((a,b)=>(k==='O'?b.s.O.pts-a.s.O.pts:b.s[k].pts-a.s[k].pts)||b.s[k].cur-a.s[k].cur);
-  const chips=[['O','Overall'],...['L','M','S','E','H'].map(x=>[x,RP_INFO[x][3]])].map(([x,l])=>`<button class="chip ${k===x?'on':''}" data-act="lbk" data-k="${x}">${x!=='O'?`<i class="lbdot" style="background:${RP_INFO[x][2]}"></i>`:''}${l}</button>`).join('');
-  const rows=st.map((x,i)=>{const z=x.s[k],ti=tierOf(sc(x)),T=RP_TIERS[ti],N=RP_TIERS[ti+1];
-    const d=z.cur-z.prev,trend=d>0?`<span class="lbup">▲ ${d}</span>`:d<0?`<span class="lbdn">▼ ${-d}</span>`:'';
-    const pct=N?Math.min(100,Math.round((sc(x)-T[0])/(N[0]-T[0])*100)):100;
-    const zones=k==='O'?`<div class="lbzones">${['L','M','S','E','H'].filter(y=>x.s[y].all).map(y=>{const tt=RP_TIERS[tierOf(x.s[y].pts)];return `<span style="--rc:${RP_INFO[y][2]}"><i></i>${RP_INFO[y][3]} <b style="color:${tt[2]}">${tt[1]}</b></span>`;}).join('')}</div>`:'';
-    return `<div class="lbrow ${i===0&&ppl.length>1?'lead':''}"><div class="lbrank">${ppl.length>1?['🥇','🥈'][i]||i+1:'★'}</div>${avatar(x.p,38)}
-      <div class="grow" style="min-width:0"><div class="row between"><b class="lbname">${esc(x.p===me()?'You':x.p.name)}</b><span class="lbtier" style="--tc:${T[2]}">${T[1]}</span></div>
-      <div class="small muted">${z.all} sets all-time · ${z.cur} last 4 wks ${trend}</div>
+  const ppl=[me(),partner()].filter(Boolean);if(!ppl.some(p=>p.logs?.some(l=>l.ex!=='rest')))return '';
+  const k=ui.lbk||'O',key={O:'pts',C:'cur',A:'all'}[k]||'pts';
+  const st=ppl.map(p=>({p,s:personStats(p)})).sort((a,b)=>b.s[key]-a.s[key]||b.s.cur-a.s.cur);
+  const chips=[['O','Overall'],['C','Last 4 weeks'],['A','All-time']].map(([x,l])=>`<button class="chip ${k===x?'on':''}" data-act="lbk" data-k="${x}">${l}</button>`).join('');
+  const rows=st.map((x,i)=>{const s=x.s,ti=lbTier(s.pts),T=LB_TIERS[ti],N=LB_TIERS[ti+1];
+    const d=s.cur-s.prev,trend=d>0?`<span class="lbup">▲ ${d.toLocaleString()}</span>`:d<0?`<span class="lbdn">▼ ${(-d).toLocaleString()}</span>`:'';
+    const pct=N?Math.min(100,Math.round((s.pts-T[0])/(N[0]-T[0])*100)):100;
+    return `<div class="lbrow ${i===0&&ppl.length>1?'lead':''}"><div class="lbrank">${ppl.length>1?['🥇','🥈'][i]||i+1:'★'}</div>${avatar(x.p,40)}
+      <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${esc(x.p===me()?'You':x.p.name)}</b><span class="lbtier" style="--tc:${T[2]}">${T[1]}</span></div>
+      <div class="lbstats"><div><b>${s[key].toLocaleString()}</b><span>${k==='C'?'4-wk pts':k==='A'?'all-time pts':'points'}</span></div><div><b>${s.cDays}</b><span>4-wk days</span></div><div><b>${s.days}</b><span>all days</span></div><div><b>${s.streak}</b><span>streak</span></div></div>
       <div class="lbbar"><span style="width:${pct}%;background:${T[2]}"></span></div>
-      <div class="small muted" style="font-size:11px">${N?`${Math.ceil(N[0]-sc(x))} pts to ${N[1]}`:'Top tier'} · ${Math.round(sc(x))} pts</div>${zones}</div></div>`;}).join('');
-  const lead=st.length>1&&k!=='O'?(()=>{const [a,b]=st;const g=a.s[k].pts-b.s[k].pts;return g?`${esc(a.p===me()?'You lead':a.p.name+' leads')} ${esc(RP_INFO[k][3].toLowerCase())} by ${g} pts.`:'Dead level here.';})():'';
-  return `<div class="card lbcard"><div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${ic('bars','',"color:var(--accent)")} Leaderboard</h2><span class="small muted">by resistance profile</span></div>
+      <div class="small muted" style="font-size:11.5px">${N?`${(N[0]-s.pts).toLocaleString()} pts to ${N[1]}`:'Top tier'}${trend?` · ${trend} vs prior 4 wks`:''}</div></div></div>`;}).join('');
+  const lead=st.length>1?(()=>{const [a,b]=st,g=a.s[key]-b.s[key];return g?`${a.p===me()?'You lead':esc(a.p.name)+' leads'} by ${g.toLocaleString()} pts.`:'Dead level.';})():'';
+  return `<div class="card lbcard"><h2 style="margin:0 0 10px">${ic('bars','',"color:var(--accent)")} Leaderboard</h2>
     <div class="chips lbchips">${chips}</div>${rows}
-    <div class="small muted" style="margin-top:10px">${lead?lead+' ':''}${k==='O'?'Tier is from all your sets across every zone.':esc(RP_INFO[k][1].split('.')[0])+'.'} Points: every set ever in this zone, plus double for the last 4 weeks.</div></div>`;
+    <div class="small muted" style="margin-top:10px">${lead?lead+' ':''}Points: 1 per set and 10 per workout day, across your whole history, with the last 4 weeks counting double. Your tier comes from your points.</div></div>`;
 }
 function rtViewHTML(r){
   return `<div class="row between"><h2>${esc(r.name)}</h2></div>
