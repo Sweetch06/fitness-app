@@ -738,6 +738,27 @@ nav .plus span.p{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 24px -4px rgba
 .streak .dot.today,.weekplain .dot.today{box-shadow:0 0 14px -2px color-mix(in srgb,var(--c-orange) 70%,transparent)}
 }
 .btn{transition:transform .12s ease,opacity .12s}.btn:active{transform:scale(.97)}
+.rt-list{display:flex;flex-direction:column}
+.rt-ex2{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.rt-ex2:first-child{border-top:0}
+.rt-ex2 .ico{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none}
+.rt-ex2 .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-ex2 .s{font-size:13px;color:var(--muted);margin-top:2px}.rt-ex2 .dot2{opacity:.5}
+.formbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.formbtn svg{width:14px;height:14px;margin-left:2px}
+/* v45: premium glow in light mode (the dark-mode block below overrides this) */
+.card,.streak,.together,.stat,.person{position:relative;isolation:isolate;border-color:transparent!important}
+.card::before,.streak::before,.together::before,.stat::before,.person::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
+  background:linear-gradient(160deg,var(--ga,rgba(0,0,0,.05)),rgba(0,0,0,.07) 45%,var(--gb,rgba(0,0,0,.11)));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card,.stat,.person{box-shadow:0 1px 2px rgba(30,25,15,.04),0 10px 28px -18px rgba(30,25,15,.22)}
+.streak{--ga:rgba(255,149,0,.55);--gb:rgba(255,204,0,.35);box-shadow:0 14px 40px -20px rgba(255,149,0,.45)}
+.card.daily{--ga:rgba(0,122,255,.7);--gb:rgba(168,131,74,.5);box-shadow:0 14px 44px -18px rgba(0,122,255,.38),0 4px 22px -14px rgba(175,82,222,.3)}
+.card.daily::before{background:linear-gradient(140deg,var(--ga),rgba(175,82,222,.45) 38%,rgba(0,0,0,.06) 62%,var(--gb))}
+.card:has(>.fbar),.card:has(>.row+.fbar){--ga:rgba(52,199,89,.6);--gb:rgba(50,173,230,.3);box-shadow:0 14px 40px -20px rgba(52,199,89,.42)}
+.card:has(>.calnav){--ga:rgba(88,86,214,.6);--gb:rgba(0,122,255,.3);box-shadow:0 14px 40px -20px rgba(88,86,214,.4)}
+.together{--ga:rgba(255,45,85,.6);--gb:rgba(175,82,222,.35);box-shadow:0 14px 40px -18px rgba(255,45,85,.4)}
+.sheet{box-shadow:0 -12px 40px -18px rgba(30,25,15,.35)}
+.btn:not(.secondary):not(.danger){box-shadow:0 8px 22px -12px rgba(0,0,0,.55)}
+nav button.on svg{filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 45%,transparent))}
 /* v44: premium glow everywhere — a lit gradient edge on every card, a coloured glow on each tab's main card */
 @media (prefers-color-scheme:dark){
 .card,.streak,.together,.stat,.person{position:relative;isolation:isolate}
@@ -825,7 +846,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v44';sfStep('script');
+window.SF_VER='v45';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -3153,6 +3174,17 @@ function routineCard(r){
     <div class="row between" style="margin-top:2px"><span class="small muted">~${estMin(r)} min · ${r.items.length} exercise${r.items.length!==1?'s':''}</span>
     <button class="btn secondary sm" style="width:auto;padding:8px 18px;min-height:0" data-act="rt-start" data-id="${r.id}">Start</button></div></div>`;
 }
+/* v45: one-line summary of a routine exercise, e.g. "3 × 12 reps · 40 lb" or "5 min" */
+function setSummary(ex,sets){
+  if(!sets?.length)return '';
+  if(ex.k==='c'){const x=sets[0];return `${x.min||'–'} min${x.dist?` · ${x.dist} ${unitD()}`:''}`;}
+  const k=ex.k==='t'?'sec':'reps',u=ex.k==='t'?'s':' reps',vs=sets.map(x=>x[k]||'–');
+  const same=vs.every(v=>v===vs[0]);
+  let t=same?`${sets.length} × ${vs[0]}${u}`:`${vs.join(' · ')}${u}`;
+  if(ex.k!=='t'&&!ex.nw){const ws=sets.map(x=>x.w).filter(Boolean);if(ws.length)t+=` · ${ws.every(w=>w===ws[0])?ws[0]:Math.min(...ws)+'–'+Math.max(...ws)} ${wU(ex)}`;}
+  return t;
+}
+const restShort=t=>!t?'':t<60?`${t}s rest`:`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} rest`;
 function setTable(ex,sets){
   const cols=exFields(ex).map(f=>f[1]);
   const val=x=>exFields(ex).map(([k])=>x[k]||'–');
@@ -3179,10 +3211,10 @@ function rtViewHTML(r){
   <p class="small muted" style="margin:4px 0 12px">${r.builtin?'Shift Fit routine':'Your routine'} · ~${estMin(r)} min${r.desc?` · ${esc(r.desc)}`:''}</p>
   <button class="btn" data-act="rt-start" data-id="${r.id}">Start Routine</button>
   ${chartHTML(r)}
-  <div class="row between" style="margin:18px 0 4px"><h2 style="font-size:18px">Exercises</h2><button class="linkbtn" style="font-size:15px" data-act="rt-edit" data-id="${r.id}">${r.builtin?'Copy & edit':'Edit Routine'}</button></div>
-  ${r.items.map(it=>{const ex=exById(it.ex);return `<div class="rt-ex"><div class="row"><div class="ico">${exPic(ex)}</div><b class="grow" style="color:var(--brand)">${esc(ex.n)}</b>
-     ${videosFor(it.ex).length?`<button class="linkbtn" data-act="watch" data-v="${videosFor(it.ex)[0][0]}" data-ex="${it.ex}">${ic('play')} Form</button>`:''}</div>
-    <div class="small muted" style="margin:8px 0">${ic('timer')} Rest timer: ${fmtRest(it.rest??defRest(it.ex))}</div>${setTable(ex,it.sets||tmplSets(it.ex))}</div>`;}).join('')}`;
+  <div class="row between" style="margin:20px 0 8px"><h2 style="font-size:17px">${r.items.length} exercises</h2><button class="linkbtn" style="font-size:15px" data-act="rt-edit" data-id="${r.id}">${r.builtin?'Copy & edit':'Edit Routine'}</button></div>
+  <div class="rt-list">${r.items.map(it=>{const ex=exById(it.ex),v=videosFor(it.ex),rs=restShort(it.rest??defRest(it.ex));return `<div class="rt-ex2"><div class="ico">${exPic(ex)}</div>
+    <div class="grow" style="min-width:0"><div class="t">${esc(ex.n)}</div><div class="s">${esc(setSummary(ex,it.sets||tmplSets(it.ex)))}${rs?` <span class="dot2">·</span> ${rs}`:''}</div></div>
+    ${v.length?`<button class="formbtn tap" data-act="watch" data-v="${v[0][0]}" data-ex="${it.ex}" aria-label="Watch form video for ${esc(ex.n)}">${ic('play')}</button>`:''}</div>`;}).join('')}</div>`;
 }
 function rtEditHTML(){
   const r=ui.rt;
