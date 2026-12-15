@@ -902,7 +902,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v51';sfStep('script');
+window.SF_VER='v52';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -3490,32 +3490,32 @@ function howtoHTML(id){
    1 pt per set + 10 per workout day, ever; the last 4 weeks count double. Tier comes from points. */
 const LB_TIERS=[[0,'Rookie','#9ca3af'],[150,'Bronze','#b07a4a'],[500,'Silver','#94a3b8'],[1200,'Gold','#d4a72c'],[2500,'Platinum','#5eb8c9'],[5000,'Diamond','#7c8cf8']];
 const lbTier=pts=>{let t=0;LB_TIERS.forEach((x,i)=>{if(pts>=x[0])t=i;});return t;};
+const LB_WIN=[['7','7 days',7],['14','14 days',14],['90','90 days',90],['A','All-time',0]];
 function personStats(p){
-  const t=today(),c0=shiftD(t,-27),p0=shiftD(t,-55);
-  const o={sets:0,days:new Set(),cSets:0,cDays:new Set(),pSets:0,pDays:new Set()};
-  for(const l of p?.logs||[]){if(l.ex==='rest')continue;const n=l.sets?l.sets.length:(l.c?1:0);
-    o.sets+=n;o.days.add(l.date);
-    if(l.date>=c0&&l.date<=t){o.cSets+=n;o.cDays.add(l.date);}else if(l.date>=p0&&l.date<c0){o.pSets+=n;o.pDays.add(l.date);}}
-  const all=o.sets+10*o.days.size,cur=o.cSets+10*o.cDays.size,prev=o.pSets+10*o.pDays.size;
-  return {sets:o.sets,days:o.days.size,cSets:o.cSets,cDays:o.cDays.size,all,cur,prev,pts:all+cur,streak:streakOf(daysOf(p))};
+  const t=today(),logs=(p?.logs||[]).filter(l=>l.ex!=='rest'),n=l=>l.sets?l.sets.length:(l.c?1:0);
+  const win=(from,to)=>{let s=0;const d=new Set();for(const l of logs)if(l.date>=from&&l.date<=to){s+=n(l);d.add(l.date);}return {sets:s,days:d.size,pts:s+10*d.size};};
+  const o={all:win('0000',t)};
+  for(const [k,,N] of LB_WIN)if(N){o[k]=win(shiftD(t,-(N-1)),t);o[k].prev=win(shiftD(t,-(2*N-1)),shiftD(t,-N)).pts;}
+  o.A=o.all;o.rank=o.all.pts+win(shiftD(t,-27),t).pts; // tier: whole history + last 4 weeks counted again
+  o.streak=streakOf(daysOf(p));return o;
 }
 function lbHTML(){
   const ppl=[me(),partner()].filter(Boolean);if(!ppl.some(p=>p.logs?.some(l=>l.ex!=='rest')))return '';
-  const k=ui.lbk||'O',key={O:'pts',C:'cur',A:'all'}[k]||'pts';
-  const st=ppl.map(p=>({p,s:personStats(p)})).sort((a,b)=>b.s[key]-a.s[key]||b.s.cur-a.s.cur);
-  const chips=[['O','Overall'],['C','Last 4 weeks'],['A','All-time']].map(([x,l])=>`<button class="chip ${k===x?'on':''}" data-act="lbk" data-k="${x}">${l}</button>`).join('');
-  const rows=st.map((x,i)=>{const s=x.s,ti=lbTier(s.pts),T=LB_TIERS[ti],N=LB_TIERS[ti+1];
-    const d=s.cur-s.prev,trend=d>0?`<span class="lbup">▲ ${d.toLocaleString()}</span>`:d<0?`<span class="lbdn">▼ ${(-d).toLocaleString()}</span>`:'';
-    const pct=N?Math.min(100,Math.round((s.pts-T[0])/(N[0]-T[0])*100)):100;
+  const k=LB_WIN.some(w=>w[0]===ui.lbk)?ui.lbk:'7',W=LB_WIN.find(w=>w[0]===k);
+  const st=ppl.map(p=>({p,s:personStats(p)})).sort((a,b)=>b.s[k].pts-a.s[k].pts||b.s.all.pts-a.s.all.pts);
+  const chips=LB_WIN.map(([x,l])=>`<button class="chip ${k===x?'on':''}" data-act="lbk" data-k="${x}">${l}</button>`).join('');
+  const rows=st.map((x,i)=>{const s=x.s,w=s[k],ti=lbTier(s.rank),T=LB_TIERS[ti],N=LB_TIERS[ti+1];
+    const d=w.prev==null?0:w.pts-w.prev,trend=d>0?`<span class="lbup">▲ ${d.toLocaleString()}</span>`:d<0?`<span class="lbdn">▼ ${(-d).toLocaleString()}</span>`:'';
+    const pct=N?Math.min(100,Math.round((s.rank-T[0])/(N[0]-T[0])*100)):100;
     return `<div class="lbrow ${i===0&&ppl.length>1?'lead':''}"><div class="lbrank">${ppl.length>1?['🥇','🥈'][i]||i+1:'★'}</div>${avatar(x.p,40)}
       <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${esc(x.p===me()?'You':x.p.name)}</b><span class="lbtier" style="--tc:${T[2]}">${T[1]}</span></div>
-      <div class="lbstats"><div><b>${s[key].toLocaleString()}</b><span>${k==='C'?'4-wk pts':k==='A'?'all-time pts':'points'}</span></div><div><b>${s.cDays}</b><span>4-wk days</span></div><div><b>${s.days}</b><span>all days</span></div><div><b>${s.streak}</b><span>streak</span></div></div>
+      <div class="lbstats"><div><b>${w.pts.toLocaleString()}</b><span>points</span></div><div><b>${w.days}</b><span>workout days</span></div><div><b>${w.sets.toLocaleString()}</b><span>sets</span></div><div><b>${s.streak}</b><span>streak</span></div></div>
       <div class="lbbar"><span style="width:${pct}%;background:${T[2]}"></span></div>
-      <div class="small muted" style="font-size:11.5px">${N?`${(N[0]-s.pts).toLocaleString()} pts to ${N[1]}`:'Top tier'}${trend?` · ${trend} vs prior 4 wks`:''}</div></div></div>`;}).join('');
-  const lead=st.length>1?(()=>{const [a,b]=st,g=a.s[key]-b.s[key];return g?`${a.p===me()?'You lead':esc(a.p.name)+' leads'} by ${g.toLocaleString()} pts.`:'Dead level.';})():'';
+      <div class="small muted" style="font-size:11.5px">${N?`${(N[0]-s.rank).toLocaleString()} pts to ${N[1]}`:'Top tier'}${trend?` · ${trend} vs previous ${W[2]} days`:''}</div></div></div>`;}).join('');
+  const lead=st.length>1?(()=>{const [a,b]=st,g=a.s[k].pts-b.s[k].pts;return g?`${a.p===me()?'You lead':esc(a.p.name)+' leads'} ${W[2]?`the last ${W[2]} days`:'all-time'} by ${g.toLocaleString()} pts.`:'Dead level.';})():'';
   return `<div class="card lbcard"><h2 style="margin:0 0 10px">${ic('bars','',"color:var(--accent)")} Leaderboard</h2>
     <div class="chips lbchips">${chips}</div>${rows}
-    <div class="small muted" style="margin-top:10px">${lead?lead+' ':''}Points: 1 per set and 10 per workout day, across your whole history, with the last 4 weeks counting double. Your tier comes from your points.</div></div>`;
+    <div class="small muted" style="margin-top:10px">${lead?lead+' ':''}Points: 1 per set and 10 per workout day in the period. Your tier comes from your whole history plus the last 4 weeks.</div></div>`;
 }
 function rtViewHTML(r){
   return `<div class="row between"><h2>${esc(r.name)}</h2></div>
