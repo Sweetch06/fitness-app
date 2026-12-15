@@ -874,6 +874,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px currentColor)}
 .lgseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .lgcount{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .lgcount span{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.lgsrc{display:flex;gap:12px;font-size:11.5px;color:var(--muted);white-space:nowrap}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -937,7 +938,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v54';sfStep('script');
+window.SF_VER='v55';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -3029,7 +3030,7 @@ function viewTogether(){
 }
 
 const UPDATES=[
-  ['Dec 15','Weekly league',['The leaderboard is now a weekly league: it resets every Monday, so every week is a fresh competition.','Each rank has its own badge, from Rookie to Diamond. Tap past weeks to see who won.']],
+  ['Dec 15','Weekly league',['The leaderboard is now a weekly league: it resets every Monday, so every week is a fresh competition. Logging food and posting photos earn points too.','Each rank has its own badge, from Rookie to Diamond. Tap past weeks to see who won.']],
   ['Dec 15','How-to steps & leaderboard',['Form now has step-by-step how-to text, with the hardest point of each rep highlighted in its resistance-profile colour.','New leaderboard (Together and Progress → Charts) ranks you and your partner, with a tier from Rookie to Diamond based on your whole training history plus double for the last 4 weeks.']],
   ['Dec 15','Resistance profiles & better videos',['Every exercise now shows where it is hardest: at the stretch, mid-range or at the squeeze.','Each routine shows its resistance profile mix, with a tip if a part of the range is missing.','Form videos checked and replaced where they showed the wrong exercise or machine.']],
   ['Dec 15','Cleaner look',['A softer glow on cards in dark and light mode, and a one-line summary for each exercise when you view a workout','Hide the workout card from Today: <b>Settings → Workout card on Today → Hide</b>']],
@@ -3540,9 +3541,13 @@ function badgeSVG(ti,size=36){
     <path style="fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:1.2" d="M20 2l16 7v13c0 10.5-7 18-16 21C11 40 4 32.5 4 22V9z"/>
     <path style="fill:#fff;opacity:.18;stroke:none" d="M20 4.5L33.5 10.4V16C27 13 13 13 6.5 16v-5.6z"/>${sym}</svg>`;
 }
-function weekStats(p,ws){const we=shiftD(ws,6);let s=0;const d=new Set();
-  for(const l of p?.logs||[]){if(l.ex==='rest'||l.date<ws||l.date>we)continue;s+=l.sets?l.sets.length:(l.c?1:0);d.add(l.date);}
-  return {sets:s,days:d.size,pts:s+10*d.size};}
+// Points: 1 per set, 10 per workout day, 2 per food item (up to 10 a day), 5 per shared photo post (up to 2 a day)
+function weekStats(p,ws){const we=shiftD(ws,6),inW=d=>d>=ws&&d<=we;let s=0;const d=new Set();
+  for(const l of p?.logs||[]){if(l.ex==='rest'||!inW(l.date))continue;s+=l.sets?l.sets.length:(l.c?1:0);d.add(l.date);}
+  let food=0,fd=0;for(const [dt,es] of Object.entries(p?.food||{}))if(inW(dt)&&es?.length){fd++;food+=Math.min(10,2*es.length);}
+  const pd={};for(const po of p?.posts||[])if(!po.priv&&inW(po.date))pd[po.date]=(pd[po.date]||0)+1;
+  let ph=0,posts=0;for(const n of Object.values(pd)){posts+=n;ph+=5*Math.min(2,n);}
+  return {sets:s,days:d.size,fd,posts,pts:s+10*d.size+food+ph};}
 function lbAllHTML(ppl,nm){
   const first=ppl.flatMap(p=>(p.logs||[]).filter(l=>l.ex!=='rest').map(l=>l.date)).sort()[0];
   const ws0=MON0(first),w0=weekStart(),weeks=[];for(let w=ws0;w<=w0;w=shiftD(w,7))weeks.push(w);
@@ -3556,7 +3561,7 @@ function lbAllHTML(ppl,nm){
       <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${nm(x.p)}${clear?' <span class="lgcrown">👑</span>':''}</b><b class="lgpts">${x.won}<span> week${x.won!==1?'s':''} won</span></b></div>
       <div class="small muted">${x.tot.pts.toLocaleString()} pts · ${x.tot.days} days · best <b style="color:${LB_TIERS[bt][3]}">${LB_TIERS[bt][1]}</b></div>
       <div class="lgcount">${LB_TIERS.map((T,t)=>x.top[t]?`<span>${badgeSVG(t,16)}×${x.top[t]}</span>`:'').join('')}</div></div></div>`;}).join('');
-  return `${rows}<div class="small muted" style="margin-top:10px">Since ${parseD(ws0).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}. Ranked by weeks won, then total points. Badges show how many weeks each person finished at each rank.</div>`;
+  return `${rows}<div class="small muted" style="margin-top:10px">Since ${parseD(ws0).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}. Ranked by weeks won, then total points. Shared food syncs for the last 30 days. Badges show how many weeks each person finished at each rank.</div>`;
 }
 function lbHTML(){
   const ppl=[me(),partner()].filter(Boolean);if(!ppl.some(p=>p.logs?.some(l=>l.ex!=='rest')))return '';
@@ -3573,8 +3578,9 @@ function lbHTML(){
     const pos=ppl.length>1?(s.pts===st[0].s.pts?1:i+1):1,clear=ppl.length>1&&i===0&&s.pts>0&&s.pts>(st[1]?.s.pts??0);
     return `<div class="lgrow ${clear?'win':''}"><div class="lgpos">${pos}</div>${badgeSVG(ti,38)}
       <div class="grow" style="min-width:0"><div class="row between" style="gap:8px"><b class="lbname">${nm(x.p)}${clear?' <span class="lgcrown">👑</span>':''}</b><b class="lgpts">${s.pts}<span> pts</span></b></div>
-      <div class="row between small muted" style="gap:8px"><span><b style="color:${T[3]}">${T[1]}</b> · ${s.days} day${s.days!==1?'s':''} · ${s.sets} sets</span>${N&&cur?`<span>${N[0]-s.pts} to ${N[1]}</span>`:''}</div>
-      <div class="lbbar"><span style="width:${pct}%;background:linear-gradient(90deg,${T[2]},${T[3]})"></span></div></div></div>`;}).join('');
+      <div class="small muted"><b style="color:${T[3]}">${T[1]}</b>${N&&cur?` · ${N[0]-s.pts} to ${N[1]}`:''}</div>
+      <div class="lbbar"><span style="width:${pct}%;background:linear-gradient(90deg,${T[2]},${T[3]})"></span></div>
+      <div class="lgsrc"><span>🏋️ ${s.days}d · ${s.sets} sets</span><span>🍽️ ${s.fd}d</span><span>📸 ${s.posts}</span></div></div></div>`;}).join('');
   // past weeks: each person's badge, crown for the week's winner
   const hist=[1,2,3,4,5,6].map(i=>{const w=shiftD(w0,-7*i),r=ppl.map(p=>weekStats(p,w).pts),top=Math.max(...r);return {w,r,top};});
   const wins=ppl.map((_,j)=>hist.filter(h=>h.top>0&&h.r[j]===h.top&&h.r.filter(v=>v===h.top).length===1).length);
@@ -3593,7 +3599,7 @@ function lbHTML(){
     ${lead?`<div class="lglead">${lead}</div>`:''}
     <div class="lab" style="margin:16px 0 8px">Past weeks</div>${histHTML}
     <div class="lab" style="margin:16px 0 8px">Ranks</div>${ladder}
-    <div class="small muted" style="margin-top:10px">Resets every Monday. 1 point per set, 10 per workout day.</div></div>`;
+    <div class="small muted" style="margin-top:10px">Resets every Monday. Points: 1 per set, 10 per workout day, 2 per food logged (up to 10 a day), 5 per photo post (up to 2 a day).</div></div>`;
 }
 function rtViewHTML(r){
   return `<div class="row between"><h2>${esc(r.name)}</h2></div>
