@@ -724,6 +724,20 @@ p.clip.open::after{transform:rotate(-135deg);top:.7em}
 .entry .cmtic{flex:none;color:var(--muted);background:transparent;border:0}
 .wknav{display:flex;align-items:center;gap:2px;flex:none}.wknav .x{padding:6px;color:var(--muted);display:inline-flex}.wknav .x svg{width:20px;height:20px}.wknav .x:disabled{opacity:.25}.wknav .wkrota{font-size:14px;font-weight:600;color:var(--ink);padding:6px 4px 6px 10px}
 .pkrow{gap:8px}.pkrow .pkq{width:62px;flex:none;margin:0;padding:8px 6px;text-align:center;font-weight:700}.pkrow .pku{width:54px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v43: premium edges — soft top light on every card, a glowing gradient edge on today's workout */
+@media (prefers-color-scheme:dark){
+.card,.streak{background-image:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 55%);border-color:rgba(255,255,255,.075)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 14px 34px -22px #000}
+.card.daily{position:relative;border-color:transparent!important;
+  background:linear-gradient(180deg,#1a1a1c,#131314) padding-box,
+    linear-gradient(140deg,rgba(10,132,255,.85),rgba(191,90,242,.5) 38%,rgba(255,255,255,.07) 62%,rgba(214,180,126,.55)) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 44px -14px rgba(10,132,255,.38),0 2px 22px -12px rgba(191,90,242,.35)}
+.card.daily .btn:not(.secondary){box-shadow:0 8px 26px -10px rgba(255,255,255,.45)}
+.btn.secondary{border-color:rgba(255,255,255,.09)}
+nav{border-top:1px solid rgba(255,255,255,.06)}
+nav .plus span.p{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 24px -4px rgba(255,255,255,.3)}
+.streak .dot.today,.weekplain .dot.today{box-shadow:0 0 14px -2px color-mix(in srgb,var(--c-orange) 70%,transparent)}
+}
+.btn{transition:transform .12s ease,opacity .12s}.btn:active{transform:scale(.97)}
 </style>
 <script>
 /* Safety net: if the app ever fails to start or draw, show what went wrong instead of a blank screen. Saved data is never touched. */
@@ -787,7 +801,7 @@ const VIDEOS={"goblet-squat":[["C3b0lvMH0gk","Girls Gone Strong","Goblet Squat -
 const FOLLOW=[["Nurse life",[["P7RIIr_c2GE","Abby O'Driscoll","How Nurses Should Work Out With 12-Hour Shifts","7:33",1],["-Iyda3PY2ug","Nurse Sunny","How I Stay Fit Working 12-Hour Nursing Shifts","8:38",1],["PAsdHQhIWNs","Anastasia Vlassov","8 Min Full Body Stretch for Nurses After Shift","9:24",1],["jOhZWC9ftlc","Well With Hels","Full Body Stretch for Healthcare Workers","13:42",1],["0YOVefGsZ1I","AskDoctorJo","On Your Feet All Day? Stretches to Relieve Pain","5:45",0]]],["Full body",[["GViX8riaHX4","Caroline Girvan","30 Min Full Body Dumbbell Workout","36:28",1],["l9_SoClAO5g","Caroline Girvan","20 Min Dumbbell Full Body, No Repeat","24:02",1],["CYD7f5b_qj4","Natacha Océane","20 Min Full Body Home Workout, No Equipment","22:27",1],["xCSaHRtgw1w","MadFit","15 Min Total Beginner Full Body","16:28",1]]],["Built With Science",[["B12MXF0bSFo","Built With Science","The #1 Full Body Routine to Build Muscle & Lose Fat","18:41",0],["5JmWguyvu7Y","Built With Science","The Best Science-Based Full Body Workout","11:13",0],["n_YW24F5HGc","Built With Science","The Only Workout You Need (3x/Week)","12:59",0]]],["Legs & glutes",[["UpWTwUUO7w4","Heather Robertson","30 Min Lower Body Strength & Power","30:19",1],["kOLYzZU7kJ0","Whitney Simmons","Dumbbell Booty & Leg Workout for Beginners","8:20",1],["1oTCEZupsFU","Whitney Simmons","15 Min Home Leg Workout, Low Impact","26:11",1]]],["Upper body & abs",[["wUOBow4rsSY","Krissy Cela","Chest, Shoulder & Tricep Workout for Women","21:02",1],["OoA7a2lRxz8","Krissy Cela","Upper Body Workout for Women","21:40",1],["j_wMAXCUr_I","Krissy Cela","10 Minute Ab Workout, No Equipment","13:02",1]]],["Cardio & HIIT",[["Mvo2snJGhtM","Natacha Océane","20 Min Home HIIT, No Impact","22:22",1],["j6uyuZYiTGk","MadFit","15 Min Full Body HIIT, All Standing","17:41",1],["u2GwfCmfUrY","IBX Running","12-3-30 Treadmill Follow Along","30:43",0]]],["Yoga & recovery",[["2137wAXvufE","Yoga With Adriene","Yoga for Tired Legs","26:59",1],["XeXz8fIZDCE","Yoga With Adriene","Yoga for Lower Back Pain","15:47",1],["KrUnq66qn_k","Yoga With Adriene","Yoga Stretch for Recovery Days","12:25",1],["UIRTPXj1Q1U","Juice & Toya","10 Min Lower Body Stretch Routine","11:45",1]]]];
 </script>
 <script>
-window.SF_VER='v42';sfStep('script');
+window.SF_VER='v43';sfStep('script');
 /* ============ Data ============ */
 /* ============ Icons (line icons, 24px grid) ============ */
 const ICN={
@@ -3092,7 +3106,7 @@ function planCardHTML(p){
   return `<div class="card daily"><div class="row between" style="align-items:flex-start"><div class="grow"><div class="lab" style="margin:0">Beginner Start · ${done+1} of 12</div>
       <h2 style="font-size:21px;margin:3px 0 0">${esc(r.name)}</h2></div>
       <button class="iconbtn sm" data-act="daily-next" aria-label="Show a different workout">${ic('shuffle')}</button></div>
-    <div class="small muted" style="margin-top:4px">~${estMin(r)} min · ${r.items.length} exercises · Week ${wk} of 4${doneToday?' · one done today 🎉':''}</div>
+    <div class="small muted" style="margin-top:4px">~${estMin(r)} min · ${r.items.length} exercises${doneToday?' · one done today 🎉':''}</div>
     ${tired?`<div class="small" style="margin-top:8px">Rough day? <button class="linkbtn" style="font-size:13px;text-decoration:underline" data-act="rt-start" data-id="b1">Do the 10-min post-shift stretch instead</button></div>`:''}
     <div class="btns" style="grid-template-columns:2fr 1fr;margin-top:14px"><button class="btn" data-act="rt-start" data-id="${r.id}">Start</button><button class="btn secondary" data-act="rt-view" data-id="${r.id}">View</button></div></div>`;
 }
